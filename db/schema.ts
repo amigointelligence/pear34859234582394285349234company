@@ -66,3 +66,25 @@ export const devices = pgTable(
 )
 
 export type DeviceRow = typeof devices.$inferSelect
+
+/**
+ * Pear Accounts table for secure user registration and sign-in.
+ */
+export const users = pgTable(
+  'users',
+  {
+    id: text().primaryKey(),
+    email: text().notNull(),
+    passwordHash: text('password_hash').notNull(),
+    name: text().notNull(),
+    firstName: text('first_name'),
+    lastName: text('last_name'),
+    confirmedAt: timestamp('confirmed_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index('users_email_idx').on(t.email)],
+)
+
+export type UserRow = typeof users.$inferSelect
+

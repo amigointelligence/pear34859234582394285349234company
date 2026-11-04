@@ -13,6 +13,21 @@ const toAccount = (u: { id: string; email?: string; name?: string }): AccountUse
 
 export const getAccountUser = createServerFn({ method: 'GET' }).handler(async (): Promise<AccountUser | null> => {
   try {
+    const { getCookie } = await import('@tanstack/react-start/server')
+    const token = getCookie('nf_jwt')
+    if (token) {
+      const { verifySessionToken, findUserById } = await import('./auth')
+      const claims = verifySessionToken(token)
+      if (claims?.sub) {
+        const u = await findUserById(claims.sub)
+        if (u) return { id: u.id, email: u.email, name: u.name }
+      }
+    }
+  } catch {
+    // Continue to netlify fallback
+  }
+
+  try {
     const user = await getUser()
     return user ? toAccount(user) : null
   } catch {
@@ -21,9 +36,9 @@ export const getAccountUser = createServerFn({ method: 'GET' }).handler(async ()
 })
 
 export const requireAccount = createMiddleware({ type: 'function' }).server(async ({ next }) => {
-  const user = await getUser()
+  const user = await getAccountUser()
   if (!user) throw new Error('Sign in to your Pear Account to continue.')
-  return next({ context: { user: toAccount(user) } })
+  return next({ context: { user } })
 })
 
 export interface AccountOrder {

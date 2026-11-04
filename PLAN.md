@@ -6,7 +6,7 @@ Lumen is an original premium consumer-electronics brand: a cinematic marketing s
 - Home page with full-bleed product heroes, product tiles and services band
 - Store with search, category shelf and scrolling "latest" / "why buy" shelves
 - Product pages: overview, highlights, tech specs, and a color + configuration picker
-- Bag with quantity editing (saved in the browser) and Stripe Checkout for the whole bag
+- Bag with quantity editing (saved in the browser) and checkout for the whole bag
 - Support page with topics and FAQ
 - Original AI-generated product photography served through the Netlify Image CDN
 
@@ -17,7 +17,7 @@ Move `src/data/products.ts` into Netlify Database (products, colors, configs, sp
 Netlify Identity sign-up/sign-in, an account page, and saving the bag per account across devices.
 
 ## Milestone 4 — Orders
-Stripe webhook (a Netlify Function) that records paid orders, an Order Status page, and confirmation emails.
+Order processing that records paid orders, an Order Status page, and confirmation emails.
 
 ## Milestone 5 — Shopping tools
 Compare-models page, accessories catalog with "works with" filters, trade-in estimator, and Lumen Care+ add-on at checkout.

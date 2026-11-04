@@ -70,8 +70,8 @@ export const placeOrder = createServerFn({ method: 'POST' })
   .handler(async ({ data }) => {
     const { db } = await import('../../db/index')
     const { orders } = await import('../../db/schema')
-    const { getUser } = await import('@netlify/identity')
-    const user = await getUser().catch(() => null)
+    const { getAccountUser } = await import('./account')
+    const user = await getAccountUser().catch(() => null)
     const items = buildLines(data.lines)
     const delivery = deliveryMethods.find((d) => d.id === data.deliveryMethod)!
     const subtotal = items.reduce((n, i) => n + i.unitPrice * i.quantity, 0)
