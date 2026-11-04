@@ -84,14 +84,16 @@ function matchesOrder(order: Order, condition: any): boolean {
 
 let dbInstance: any
 
-// Use a dedicated development database when DEV_DATABASE_URL is provided;
-// never connect to production Netlify database in dev.
-if (process.env.DEV_DATABASE_URL) {
+// Connect to database if DEV_DATABASE_URL, DATABASE_URL, or POSTGRES_URL (Vercel) is provided.
+// Never connects to production Netlify database.
+const connectionString = process.env.DEV_DATABASE_URL || process.env.DATABASE_URL || process.env.POSTGRES_URL
+
+if (connectionString) {
   try {
     const { drizzle } = await import('drizzle-orm/node-postgres')
-    dbInstance = drizzle(process.env.DEV_DATABASE_URL, { schema })
+    dbInstance = drizzle(connectionString, { schema })
   } catch (err) {
-    console.warn('[AI Studio] Dedicated DEV_DATABASE_URL connection failed, using local store', err)
+    console.warn('[DB] Database connection failed, falling back to local store', err)
   }
 }
 

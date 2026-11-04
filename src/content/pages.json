@@ -224,6 +224,11 @@
        "type": "button",
        "label": "Learn more",
        "href": "/events"
+      },
+      {
+       "type": "button",
+       "label": "Watch Live",
+       "href": "https://www.youtube.com/watch?v=HOHn7KQZpwo"
       }
      ],
      "bg": {

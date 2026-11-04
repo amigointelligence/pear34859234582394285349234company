@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from 'vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import viteReact from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { nitro } from 'nitro/vite'
 
 function netlifyIdentityDevPlugin(): Plugin {
   return {
@@ -35,6 +36,7 @@ const config = defineConfig({
     tailwindcss(),
     netlifyIdentityDevPlugin(),
     tanstackStart(),
+    nitro(),
     viteReact(),
   ],
 })

@@ -1,0 +1,13 @@
+# Dependencies
+node_modules
+
+# Build artifacts
+.output
+.vercel
+dist
+
+# Local development data & environment files
+.dev_data
+.env
+.env.local
+.netlify
