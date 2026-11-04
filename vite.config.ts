@@ -11,7 +11,7 @@ function netlifyIdentityDevPlugin(): Plugin {
       server.middlewares.use(async (req, res, next) => {
         if (req.url && req.url.startsWith('/.netlify/identity')) {
           try {
-            const { handleIdentityApi } = await import('./src/lib/auth')
+            const { handleIdentityApi } = await import('./src/lib/auth.ts')
             const handled = await handleIdentityApi(req, res)
             if (!handled) next()
           } catch (e) {
