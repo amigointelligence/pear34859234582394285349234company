@@ -1,6 +1,6 @@
 import { createMiddleware, createServerFn } from '@tanstack/react-start'
 import { getUser } from '@netlify/identity'
-import type { OrderLine } from '../../db/schema'
+import type { Order, OrderLine } from '../../db/schema'
 import { getBuyProduct } from '@/data/catalog'
 
 export interface AccountUser {
@@ -49,7 +49,7 @@ export interface AccountDevice {
 }
 
 /** Orders placed while signed in, plus earlier orders placed with the same (confirmed) account email. */
-async function loadOrders(user: AccountUser) {
+async function loadOrders(user: AccountUser): Promise<Array<Order>> {
   const { db } = await import('../../db/index')
   const { orders } = await import('../../db/schema')
   const { desc, eq, or } = await import('drizzle-orm')

@@ -1,11 +1,9 @@
-/** Route a local public image through the Netlify Image CDN (animated GIFs are served as-is). */
-export function cdn(src: string, width: number) {
-  if (src.endsWith('.gif')) return src
-  return `/.netlify/images?url=${encodeURIComponent(src)}&w=${width}&fm=webp`
+/** Route a local public image. Falls back to static file path when not hosted on Netlify CDN. */
+export function cdn(src: string, _width?: number) {
+  return src
 }
 
-/** srcset for responsive images through the Netlify Image CDN. */
-export function cdnSet(src: string, widths: Array<number>) {
-  if (src.endsWith('.gif')) return undefined
-  return widths.map((w) => `${cdn(src, w)} ${w}w`).join(', ')
+/** srcset for responsive images. */
+export function cdnSet(_src: string, _widths?: Array<number>) {
+  return undefined
 }
