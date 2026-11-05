@@ -12,19 +12,22 @@ export interface AccountUser {
 const toAccount = (u: { id: string; email?: string; name?: string }): AccountUser => ({ id: u.id, email: u.email ?? '', name: u.name ?? '' })
 
 export const getAccountUser = createServerFn({ method: 'GET' }).handler(async (): Promise<AccountUser | null> => {
-  try {
-    const { getCookie } = await import('@tanstack/react-start/server')
-    const token = getCookie('nf_jwt')
-    if (token) {
-      const { verifySessionToken, findUserById } = await import('./auth')
-      const claims = verifySessionToken(token)
-      if (claims?.sub) {
-        const u = await findUserById(claims.sub)
-        if (u) return { id: u.id, email: u.email, name: u.name }
+  // Local dev sign-in emulator (see src/lib/auth.ts). Never trusted outside dev.
+  if (import.meta.env.DEV) {
+    try {
+      const { getCookie } = await import('@tanstack/react-start/server')
+      const token = getCookie('nf_jwt')
+      if (token) {
+        const { verifySessionToken, findUserById } = await import('./auth')
+        const claims = verifySessionToken(token)
+        if (claims?.sub) {
+          const u = await findUserById(claims.sub)
+          if (u) return { id: u.id, email: u.email, name: u.name }
+        }
       }
+    } catch {
+      // Continue to Netlify Identity
     }
-  } catch {
-    // Continue to netlify fallback
   }
 
   try {
