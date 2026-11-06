@@ -285,145 +285,33 @@ export async function handleIdentityApi(req: IncomingMessage, res: ServerRespons
   const url = req.url || ''
   if (!url.startsWith('/.netlify/identity')) return false
 
-  const path = url.replace('/.netlify/identity', '').split('?')[0] || '/'
-  const method = req.method?.toUpperCase() || 'GET'
-
-  const sendJson = (status: number, data: any, setCookieToken?: string, clearCookie = false) => {
-    const headers: Record<string, string | string[]> = {
-      'Content-Type': 'application/json',
-      'Vary': 'Origin',
+  const target = `https://pearcompany.netlify.app${url}`
+  
+  const headers: Record<string, string> = {}
+  for (const [key, value] of Object.entries(req.headers)) {
+    if (key.toLowerCase() !== 'host' && typeof value === 'string') {
+      headers[key] = value
     }
-    if (setCookieToken) {
-      headers['Set-Cookie'] = [
-        `nf_jwt=${encodeURIComponent(setCookieToken)}; Path=/; SameSite=Lax`,
-        `nf_refresh_token=${encodeURIComponent(setCookieToken)}; Path=/; SameSite=Lax`,
-      ]
-    } else if (clearCookie) {
-      headers['Set-Cookie'] = [
-        `nf_jwt=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax`,
-        `nf_refresh_token=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax`,
-      ]
-    }
-    res.writeHead(status, headers)
-    res.end(JSON.stringify(data))
   }
 
-  try {
-    // 1. Settings
-    if (path === '/settings' && method === 'GET') {
-      sendJson(200, {
-        autoconfirm: true,
-        disable_signup: false,
-        external: { google: false, github: false },
-      })
-      return true
-    }
-
-    // 2. Signup
-    if (path === '/signup' && method === 'POST') {
-      const body = await parseRequestBody(req)
-      const email = String(body.email || '').trim()
-      const password = String(body.password || '')
-      const data = body.data || {}
-
-      if (!email || !password) {
-        sendJson(400, { code: 400, msg: 'Email and password are required.' })
-        return true
-      }
-
-      try {
-        const { user, token } = await createUser({
-          email,
-          password,
-          firstName: data.first_name,
-          lastName: data.last_name,
-          fullName: data.full_name,
-        })
-        sendJson(200, toGoTrueUser(user, token), token)
-      } catch (err: any) {
-        sendJson(400, { code: 400, msg: err.message || 'Signup failed' })
-      }
-      return true
-    }
-
-    // 3. Login / Token
-    if (path === '/token' && method === 'POST') {
-      const body = await parseRequestBody(req)
-      const username = String(body.username || body.email || '').trim()
-      const password = String(body.password || '')
-
-      try {
-        const { user, token } = await authenticateUser(username, password)
-        sendJson(200, {
-          access_token: token,
-          token_type: 'bearer',
-          expires_in: 7 * 86400,
-          refresh_token: token,
-          user: toGoTrueUser(user),
-        }, token)
-      } catch (err: any) {
-        sendJson(400, {
-          error: 'invalid_grant',
-          error_description: err.message || 'Invalid email or password.',
-        })
-      }
-      return true
-    }
-
-    // 4. Current User (GET) or Update User (PUT)
-    if (path === '/user') {
-      const token = extractToken(req)
-      if (!token) {
-        sendJson(401, { code: 401, msg: 'Unauthorized' })
-        return true
-      }
-      const claims = verifySessionToken(token)
-      if (!claims) {
-        sendJson(401, { code: 401, msg: 'Invalid or expired token' }, undefined, true)
-        return true
-      }
-      const user = await findUserById(claims.sub)
-      if (!user) {
-        sendJson(401, { code: 401, msg: 'User not found' }, undefined, true)
-        return true
-      }
-
-      if (method === 'GET') {
-        sendJson(200, toGoTrueUser(user))
-        return true
-      }
-
-      if (method === 'PUT') {
-        const body = await parseRequestBody(req)
-        if (body.data?.full_name) {
-          await updateUserName(user.id, body.data.full_name)
-        }
-        if (body.password) {
-          await updateUserPassword(user.id, body.password)
-        }
-        const updated = await findUserById(user.id)
-        sendJson(200, toGoTrueUser(updated || user))
-        return true
-      }
-    }
-
-    // 5. Logout
-    if (path === '/logout' && method === 'POST') {
-      sendJson(200, {}, undefined, true)
-      return true
-    }
-
-    // 6. Password recovery
-    if (path === '/recover' && method === 'POST') {
-      sendJson(200, {})
-      return true
-    }
-
-    // Fallback for any other identity route
-    sendJson(404, { code: 404, msg: 'Not found' })
-    return true
-  } catch (err: any) {
-    sendJson(500, { code: 500, msg: err?.message || 'Internal server error' })
-    return true
+  const options: RequestInit = {
+    method: req.method,
+    headers,
   }
+
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    options.body = await new Promise((resolve) => {
+      const chunks: Buffer[] = []
+      req.on('data', (chunk) => chunks.push(chunk))
+      req.on('end', () => resolve(Buffer.concat(chunks)))
+    })
+  }
+
+  const response = await fetch(target, options)
+  
+  res.writeHead(response.status, Object.fromEntries(response.headers.entries()))
+  const buffer = await response.arrayBuffer()
+  res.end(Buffer.from(buffer))
+  
+  return true
 }
