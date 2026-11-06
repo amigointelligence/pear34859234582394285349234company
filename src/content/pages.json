@@ -6544,17 +6544,8 @@
         {
           "blocks": [
             {
-              "type": "button",
-              "label": "View Pricing",
-              "href": "/buy/pearpod"
-            }
-          ]
-        },
-        {
-          "blocks": [
-            {
               "type": "img",
-              "src": "/assets/aistudio/Midnight_003d7609.png",
+              "src": "/assets/aistudio/unnamed_61c184a7.png",
               "w": 1280,
               "h": 720,
               "tone": "light",
@@ -6614,9 +6605,9 @@
           "blocks": [
             {
               "type": "img",
-              "src": "/img/pear/pear-tv-pearpod.png",
-              "w": 638,
-              "h": 361,
+              "src": "/assets/aistudio/unnamed_57af94f7.png",
+              "w": 1280,
+              "h": 720,
               "tone": "light",
               "alt": "Connect with PearPhone"
             },
