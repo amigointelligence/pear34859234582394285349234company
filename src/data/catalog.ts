@@ -53,6 +53,8 @@ export interface BuyProduct {
   care?: CareFamily
   inBox?: Array<string>
   isNew?: boolean
+  isPreorder?: boolean
+  preorderDate?: string
 }
 
 const $ = (dollars: number) => Math.round(dollars * 100)
@@ -419,6 +421,128 @@ export const buyProducts: Array<BuyProduct> = [
     learnMore: '/pear/ipear',
     gallery: ['/img/pear/d69c87effc48.png'],
     groups: [],
+  },
+  {
+    id: 'pear-tv',
+    name: 'Pear TV',
+    kind: 'accessory',
+    tagline: 'Stunningly Simple.',
+    price: $(499),
+    learnMore: '/audio-home/pear-tv',
+    care: 'Pear',
+    isNew: true,
+    isPreorder: true,
+    preorderDate: 'November 20',
+    gallery: [
+      '/assets/aistudio/Pear_TV___5__eb613aa3.png',
+      '/assets/aistudio/Pear_TV___6__a7cd8378.png',
+      '/img/pear/pear-remote.png',
+      '/img/pear/pear-tv-pearpod.png',
+    ],
+    inBox: [
+      'Pear TV',
+      'Pear Remote',
+      'Power cord',
+      'Documentation',
+    ],
+    groups: [
+      {
+        id: 'colour',
+        title: 'Colour.',
+        subtitle: 'Pick your favourite.',
+        options: [
+          {
+            id: 'midnight-black',
+            label: 'Midnight Black',
+            swatch: '#19191b',
+            image: '/assets/aistudio/Pear_TV___5__eb613aa3.png',
+          },
+          {
+            id: 'twilight-blue',
+            label: 'Twilight Blue',
+            swatch: '#243753',
+            image: '/assets/aistudio/Pear_TV___6__a7cd8378.png',
+          },
+        ],
+      },
+      {
+        id: 'storage',
+        title: 'Storage.',
+        subtitle: 'How much space do you need?',
+        options: [
+          { id: '256gb', label: '256GB', detail: 'High-speed NVMe flash storage', upcharge: 0 },
+          { id: '512gb', label: '512GB', detail: 'High-speed NVMe flash storage', upcharge: $(100) },
+        ],
+        help: {
+          title: 'How much storage is right for your Pear TV?',
+          body: '256GB offers plenty of room for all your favourite streaming apps, 4K HDR downloads, and family games. If you enjoy downloading extensive Pear Arcade game libraries, 4K screen savers, and offline movie collections, 512GB gives you expansive room to spare.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'pearpod',
+    name: 'PearPod',
+    kind: 'accessory',
+    tagline: 'Sound in living colour.',
+    price: $(499),
+    learnMore: '/audio-home/pearpod',
+    care: 'Pear',
+    isNew: true,
+    isPreorder: true,
+    preorderDate: 'November 20',
+    gallery: [
+      '/assets/aistudio/Cloud_10b22572.png',
+      '/assets/aistudio/Midnight_003d7609.png',
+      '/assets/aistudio/Mist_eb3cb803.png',
+      '/assets/aistudio/Forest_53849a2a.png',
+      '/assets/aistudio/Bubble_Gum_318af64d.png',
+    ],
+    inBox: [
+      'PearPod',
+      'Power adapter',
+      'Braided power cable',
+      'Documentation',
+    ],
+    groups: [
+      {
+        id: 'colour',
+        title: 'Colour.',
+        subtitle: 'Pick your favourite.',
+        options: [
+          {
+            id: 'cloud',
+            label: 'Cloud',
+            swatch: '#c9c9c9',
+            image: '/assets/aistudio/Cloud_10b22572.png',
+          },
+          {
+            id: 'midnight',
+            label: 'Midnight',
+            swatch: '#232323',
+            image: '/assets/aistudio/Midnight_003d7609.png',
+          },
+          {
+            id: 'mist',
+            label: 'Mist',
+            swatch: '#839eb7',
+            image: '/assets/aistudio/Mist_eb3cb803.png',
+          },
+          {
+            id: 'forest',
+            label: 'Forest',
+            swatch: '#2b5438',
+            image: '/assets/aistudio/Forest_53849a2a.png',
+          },
+          {
+            id: 'bubble-gum',
+            label: 'Bubble Gum',
+            swatch: '#c08685',
+            image: '/assets/aistudio/Bubble_Gum_318af64d.png',
+          },
+        ],
+      },
+    ],
   },
 ]
 

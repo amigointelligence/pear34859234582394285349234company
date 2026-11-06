@@ -35,30 +35,35 @@ const quickLinks = [
 ]
 
 function MenuPanel({ item, onNavigate }: { item: NavItem; onNavigate: () => void }) {
+  const hasGroups = item.groups && item.groups.length > 0
   return (
-    <div className="mx-auto flex max-w-[1024px] gap-16 px-5 pt-10 pb-16">
-      {item.groups!.map((g, gi) => (
-        <div key={g.title} className="menu-col" style={{ animationDelay: `${gi * 40}ms` }}>
-          <h3 className="mb-3 text-[12px] text-[#6e6e73]">{g.title}</h3>
-          <ul className={g.primary ? 'space-y-2.5' : 'space-y-2'}>
-            {g.links.map((l) => (
-              <li key={l.label}>
-                <SmartLink
-                  href={l.href}
-                  onClick={onNavigate}
-                  className={
-                    g.primary
-                      ? 'text-[24px] leading-tight font-semibold text-[#1d1d1f] hover:text-[#0066cc]'
-                      : 'text-[12px] font-semibold text-[#333336] hover:text-[#0066cc]'
-                  }
-                >
-                  {l.label}
-                </SmartLink>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+    <div className="mx-auto flex min-h-[300px] max-w-[1024px] gap-16 px-5 pt-10 pb-16">
+      {hasGroups ? (
+        item.groups!.map((g, gi) => (
+          <div key={g.title} className="menu-col" style={{ animationDelay: `${gi * 40}ms` }}>
+            <h3 className="mb-3 text-[12px] text-[#6e6e73]">{g.title}</h3>
+            <ul className={g.primary ? 'space-y-2.5' : 'space-y-2'}>
+              {g.links.map((l) => (
+                <li key={l.label}>
+                  <SmartLink
+                    href={l.href}
+                    onClick={onNavigate}
+                    className={
+                      g.primary
+                        ? 'text-[24px] leading-tight font-semibold text-[#1d1d1f] hover:text-[#0066cc]'
+                        : 'text-[12px] font-semibold text-[#333336] hover:text-[#0066cc]'
+                    }
+                  >
+                    {l.label}
+                  </SmartLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      ) : (
+        <div className="w-full" aria-hidden="true" />
+      )}
     </div>
   )
 }
@@ -253,20 +258,24 @@ export function Nav() {
                 <button onClick={() => setMobileSub(null)} className="mb-6 -ml-1 flex items-center text-[#6e6e73]" aria-label="Back">
                   <ChevronLeft className="h-6 w-6" />
                 </button>
-                {sub.groups!.map((g) => (
-                  <div key={g.title} className="mb-8">
-                    <h3 className="mb-3 text-[14px] text-[#6e6e73]">{g.title}</h3>
-                    <ul className={g.primary ? 'space-y-3' : 'space-y-2.5'}>
-                      {g.links.map((l) => (
-                        <li key={l.label}>
-                          <SmartLink href={l.href} onClick={close} className={g.primary ? 'text-[28px] font-semibold text-[#1d1d1f]' : 'text-[17px] font-semibold text-[#333336]'}>
-                            {l.label}
-                          </SmartLink>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+                {sub.groups && sub.groups.length > 0 ? (
+                  sub.groups.map((g) => (
+                    <div key={g.title} className="mb-8">
+                      <h3 className="mb-3 text-[14px] text-[#6e6e73]">{g.title}</h3>
+                      <ul className={g.primary ? 'space-y-3' : 'space-y-2.5'}>
+                        {g.links.map((l) => (
+                          <li key={l.label}>
+                            <SmartLink href={l.href} onClick={close} className={g.primary ? 'text-[28px] font-semibold text-[#1d1d1f]' : 'text-[17px] font-semibold text-[#333336]'}>
+                              {l.label}
+                            </SmartLink>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))
+                ) : (
+                  <div className="py-8" aria-hidden="true" />
+                )}
               </div>
             ) : (
               <ul className="menu-col space-y-3">

@@ -30,6 +30,7 @@ export const Route = createRootRoute({
       { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
       { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap' },
       { rel: 'icon', href: '/favicon.ico' },
+      { rel: 'icon', type: 'image/png', href: '/img/pear/logo.png' },
       { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
     ],
     scripts: [{ children: "document.documentElement.classList.add('js')" }],

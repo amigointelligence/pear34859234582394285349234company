@@ -79,5 +79,5 @@ function ContentPage() {
       />
     )
   }
-  return <PageSections key={data.slug} sections={data.page!.sections} />
+  return <PageSections key={data.slug} sections={data.page!.sections} pageSlug={data.slug} />
 }

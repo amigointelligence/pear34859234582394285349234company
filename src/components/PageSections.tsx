@@ -3,6 +3,7 @@ import type { Block, InlineLink, Section } from '@/content'
 import { SmartLink } from './SmartLink'
 import { cdn, cdnSet } from '@/lib/img'
 import { isExternal } from '@/data/site'
+import { PhoneColourPicker } from './PhoneColourPicker'
 
 type Theme = 'light' | 'paper' | 'dark' | 'bg-dark' | 'bg-light'
 type ImgBlock = Extract<Block, { type: 'img' }>
@@ -92,8 +93,12 @@ function Buttons({ items, dark }: { items: Array<Extract<Block, { type: 'button'
   return (
     <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
       {items.map((b, i) => {
-        const buy = isExternal(b.href) && !b.href.startsWith('mailto:')
-        const cls = buy
+        const isPrimary =
+          (isExternal(b.href) && !b.href.startsWith('mailto:')) ||
+          b.href.startsWith('/buy/') ||
+          b.label === 'Buy' ||
+          b.label === 'View Pricing'
+        const cls = isPrimary
           ? 'bg-[#0071e3] text-white hover:bg-[#0077ed]'
           : dark
             ? 'border border-[#2997ff] text-[#2997ff] hover:bg-[#2997ff] hover:text-black'
@@ -163,13 +168,13 @@ function Stack({ blocks, dark, compact, hero }: { blocks: Array<Block>; dark: bo
         )
       } else if (lastWasTitle) {
         nodes.push(
-          <p key={key} className={`mt-2 ${compact ? 'text-[19px]' : 'text-[21px] md:text-[28px]'} leading-tight font-semibold text-balance ${dark ? 'text-white/85' : 'text-[#1d1d1f]/85'}`}>
+          <p key={key} className={`mt-2 ${compact ? 'text-[19px]' : 'text-[21px] md:text-[28px]'} leading-tight font-semibold text-balance ${dark ? 'text-white/85' : 'text-[#1d1d1f]'}`}>
             {text}
           </p>,
         )
       } else {
         nodes.push(
-          <h3 key={key} className={`mt-10 ${compact ? 'text-[24px]' : 'text-[28px] md:text-[40px]'} leading-[1.1] font-semibold tracking-tight text-balance`}>
+          <h3 key={key} className={`mt-10 ${compact ? 'text-[24px]' : 'text-[28px] md:text-[40px]'} leading-[1.1] font-semibold tracking-tight text-balance ${dark ? 'text-white' : 'text-[#1d1d1f]'}`}>
             {text}
           </h3>,
         )
@@ -180,9 +185,9 @@ function Stack({ blocks, dark, compact, hero }: { blocks: Array<Block>; dark: bo
     lastWasTitle = false
     if (b.type === 'h3') {
       nodes.push(
-        <p key={key} className={`mx-auto mt-3 max-w-3xl text-[19px] md:text-[24px] leading-snug font-semibold ${dark ? 'text-[#a1a1a6]' : 'text-[#6e6e73]'}`}>
+        <p key={key} className={`mx-auto mt-3 max-w-3xl text-[19px] md:text-[24px] leading-snug font-semibold ${dark ? 'text-[#a1a1a6]' : 'text-[#1d1d1f]'}`}>
           {text}
-        </p>,
+        </p>
       )
       continue
     }
@@ -195,7 +200,7 @@ function Stack({ blocks, dark, compact, hero }: { blocks: Array<Block>; dark: bo
       )
     } else if (PRICE.test(t) && t.length < 60) {
       nodes.push(
-        <p key={key} className="mt-3 text-[17px] md:text-[21px]">
+        <p key={key} className="mt-3 text-[17px] md:text-[21px] font-semibold text-[#1d1d1f]">
           {text}
         </p>,
       )
@@ -209,13 +214,13 @@ function Stack({ blocks, dark, compact, hero }: { blocks: Array<Block>; dark: bo
       seenTitle = true
       lastWasTitle = true
       nodes.push(
-        <h2 key={key} className={`${compact ? 'text-[28px] md:text-[32px]' : 'text-[40px] md:text-[56px]'} leading-[1.08] font-semibold tracking-[-0.015em] text-balance`}>
+        <h2 key={key} className={`${compact ? 'text-[28px] md:text-[32px]' : 'text-[40px] md:text-[56px]'} leading-[1.08] font-semibold tracking-[-0.015em] text-balance text-[#1d1d1f]`}>
           {text}
         </h2>,
       )
     } else if (t.length <= 44 && !seenTitle) {
       nodes.push(
-        <p key={key} className={`mb-1 text-[19px] md:text-[24px] font-semibold ${dark ? 'text-white/80' : 'text-[#6e6e73]'}`}>
+        <p key={key} className={`mb-1 text-[19px] md:text-[24px] font-semibold ${dark ? 'text-white/80' : 'text-[#1d1d1f]'}`}>
           {text}
         </p>,
       )
@@ -225,7 +230,7 @@ function Stack({ blocks, dark, compact, hero }: { blocks: Array<Block>; dark: bo
         <p
           key={key}
           className={`mx-auto mt-4 max-w-[760px] ${long ? 'text-[17px] md:text-[19px] leading-[1.5]' : 'text-[19px] md:text-[21px] leading-snug'} ${
-            dark ? 'text-[#d2d2d7]' : 'text-[#1d1d1f]/80'
+            dark ? 'text-[#d2d2d7]' : 'text-[#1d1d1f]'
           } ${compact ? '!text-[17px]' : ''}`}
         >
           {text}
@@ -334,12 +339,25 @@ export function PageSection({ section, index, tile, hero }: { section: Section; 
   )
 }
 
-export function PageSections({ sections }: { sections: Array<Section> }) {
+export function PageSections({ sections, pageSlug: _pageSlug }: { sections: Array<Section>; pageSlug?: string }) {
   return (
     <>
-      {sections.map((s, i) => (
-        <PageSection key={i} section={s} index={i} hero={i === 0} />
-      ))}
+      {sections.map((s, i) => {
+        const isOrangeSection = s.blocks.some(
+          (b) =>
+            'text' in b &&
+            typeof b.text === 'string' &&
+            (b.text.toLowerCase().includes('orange, you special') ||
+              b.text.toLowerCase().includes('orange you special')),
+        )
+
+        return (
+          <div key={i}>
+            <PageSection section={s} index={i} hero={i === 0} />
+            {isOrangeSection && <PhoneColourPicker />}
+          </div>
+        )
+      })}
     </>
   )
 }

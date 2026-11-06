@@ -91,7 +91,7 @@ function BuyPage() {
   }, [])
 
   const addToBag = () => {
-    if (!complete) return
+    if (product.isPreorder || !complete) return
     add({ productId: product.id, selection, care: care === 'none' ? undefined : care })
     navigate({ to: '/bag', search: { added: product.id } })
   }
@@ -114,7 +114,14 @@ function BuyPage() {
 
       <div className="mx-auto max-w-[1180px] px-5 pt-10 md:pt-14">
         {product.isNew && <p className="text-[17px] font-semibold text-[#bf4800]">New</p>}
-        <h1 className="text-[32px] leading-[1.1] font-semibold tracking-tight md:text-[48px]">Buy {name}</h1>
+        <h1 className="text-[32px] leading-[1.1] font-semibold tracking-tight md:text-[48px]">
+          {product.isPreorder ? `Explore ${name}` : `Buy ${name}`}
+        </h1>
+        {product.isPreorder && (
+          <p className="mt-1 text-[17px] font-medium text-[#0066cc]">
+            Pre-orders open {product.preorderDate}. Configure finishes and storage below to view pricing.
+          </p>
+        )}
         <p className="mt-2 text-[17px] text-[#1d1d1f]">
           {isComplete(product, selection) ? usd(priceFor(product, selection)) : `From ${usd(fromPrice(product))}`}
         </p>
@@ -246,25 +253,59 @@ function BuyPage() {
               {care && care !== 'none' && <p className="mt-1 text-[15px]">{pearCarePlans.find((p) => p.id === care)?.label}</p>}
               <p className="mt-6 text-[28px] font-semibold">{usd(unit)}</p>
               <div className="mt-6 space-y-3 text-[14px]">
-                <p className="flex items-start gap-3">
-                  <Truck className="mt-0.5 h-5 w-5 shrink-0 text-[#6e6e73]" />
-                  <span>
-                    <span className="font-semibold">Delivery:</span> Order today, delivers by {arrival}. Free standard delivery.
-                  </span>
-                </p>
-                <p className="flex items-start gap-3">
-                  <Package className="mt-0.5 h-5 w-5 shrink-0 text-[#6e6e73]" />
-                  <span>Available in the USA, Canada and UK.</span>
-                </p>
+                {product.isPreorder ? (
+                  <>
+                    <p className="flex items-start gap-3">
+                      <Truck className="mt-0.5 h-5 w-5 shrink-0 text-[#0066cc]" />
+                      <span>
+                        <span className="font-semibold text-[#1d1d1f]">Pre-order launch:</span> Pre-orders open {product.preorderDate}. Free standard delivery.
+                      </span>
+                    </p>
+                    <p className="flex items-start gap-3">
+                      <Package className="mt-0.5 h-5 w-5 shrink-0 text-[#6e6e73]" />
+                      <span>Available in the USA, Canada and UK upon official release.</span>
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="flex items-start gap-3">
+                      <Truck className="mt-0.5 h-5 w-5 shrink-0 text-[#6e6e73]" />
+                      <span>
+                        <span className="font-semibold">Delivery:</span> Order today, delivers by {arrival}. Free standard delivery.
+                      </span>
+                    </p>
+                    <p className="flex items-start gap-3">
+                      <Package className="mt-0.5 h-5 w-5 shrink-0 text-[#6e6e73]" />
+                      <span>Available in the USA, Canada and UK.</span>
+                    </p>
+                  </>
+                )}
               </div>
-              <button
-                onClick={addToBag}
-                disabled={!complete}
-                className="mt-8 w-full rounded-[12px] bg-[#0071e3] px-6 py-4 text-[17px] text-white transition-colors hover:bg-[#0077ed] disabled:cursor-not-allowed disabled:bg-[#0071e3]/40 md:w-auto md:min-w-[280px]"
-              >
-                Add to Bag
-              </button>
-              {!complete && <p className="mt-3 text-[12px] text-[#6e6e73]">Make a selection for every option above to continue.</p>}
+              {product.isPreorder ? (
+                <>
+                  <button
+                    type="button"
+                    disabled
+                    className="mt-8 w-full rounded-[12px] bg-[#e8e8ed] px-6 py-4 text-[17px] font-semibold text-[#86868b] cursor-not-allowed md:w-auto md:min-w-[280px]"
+                  >
+                    Pre-orders open {product.preorderDate}
+                  </button>
+                  <p className="mt-3 text-[13px] text-[#6e6e73]">
+                    Pre-orders open on {product.preorderDate}. You can explore colour and storage options now; orders will open on launch day.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <button
+                    onClick={addToBag}
+                    disabled={!complete}
+                    className="mt-8 w-full rounded-[12px] bg-[#0071e3] px-6 py-4 text-[17px] text-white transition-colors hover:bg-[#0077ed] disabled:cursor-not-allowed disabled:bg-[#0071e3]/40 md:w-auto md:min-w-[280px]"
+                  >
+                    Add to Bag
+                  </button>
+                  {!complete && <p className="mt-3 text-[12px] text-[#6e6e73]">Make a selection for every option above to continue.</p>}
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -285,11 +326,23 @@ function BuyPage() {
             </p>
           </div>
           <button
-            onClick={() => (complete ? addToBag() : summaryRef.current?.scrollIntoView({ behavior: 'smooth' }))}
+            onClick={() => {
+              if (product.isPreorder) {
+                summaryRef.current?.scrollIntoView({ behavior: 'smooth' })
+              } else if (complete) {
+                addToBag()
+              } else {
+                summaryRef.current?.scrollIntoView({ behavior: 'smooth' })
+              }
+            }}
             tabIndex={showBar ? 0 : -1}
-            className="shrink-0 rounded-full bg-[#0071e3] px-5 py-2 text-[14px] text-white hover:bg-[#0077ed]"
+            className={`shrink-0 rounded-full px-5 py-2 text-[14px] ${
+              product.isPreorder
+                ? 'bg-[#e8e8ed] text-[#86868b] cursor-not-allowed'
+                : 'bg-[#0071e3] text-white hover:bg-[#0077ed]'
+            }`}
           >
-            {complete ? 'Add to Bag' : 'Review'}
+            {product.isPreorder ? `Pre-orders open ${product.preorderDate}` : complete ? 'Add to Bag' : 'Review'}
           </button>
         </div>
       </div>

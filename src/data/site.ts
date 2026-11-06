@@ -203,6 +203,30 @@ export const products: Array<Product> = [
     buy: '/buy/magsnap-charger',
     image: '/img/pear/d69c87effc48.png',
   },
+  {
+    id: 'pear-tv',
+    name: 'Pear TV',
+    category: 'accessories',
+    tagline: 'Stunningly Simple.',
+    price: '$499',
+    href: '/audio-home/pear-tv',
+    buy: '/buy/pear-tv',
+    buyLabel: 'View Pricing',
+    image: '/img/pear/pear-tv-hero.png',
+    isNew: true,
+  },
+  {
+    id: 'pearpod',
+    name: 'PearPod',
+    category: 'accessories',
+    tagline: 'Sound in living colour.',
+    price: '$499',
+    href: '/audio-home/pearpod',
+    buy: '/buy/pearpod',
+    buyLabel: 'View Pricing',
+    image: '/assets/aistudio/Cloud_10b22572.png',
+    isNew: true,
+  },
 ]
 
 export interface NavLink {
@@ -367,6 +391,37 @@ export const nav: Array<NavItem> = [
     ],
   },
   {
+    id: 'audio-home',
+    label: 'Audio & Home',
+    href: '/audio-home',
+    groups: [
+      {
+        title: 'Explore Audio & Home',
+        primary: true,
+        links: [
+          { label: 'Explore Audio & Home', href: '/audio-home' },
+          { label: 'Pear TV', href: '/audio-home/pear-tv' },
+          { label: 'PearPod', href: '/audio-home/pearpod' },
+        ],
+      },
+      {
+        title: 'Shop Audio & Home',
+        links: [
+          { label: 'Pear TV Pricing', href: '/buy/pear-tv' },
+          { label: 'PearPod Pricing', href: '/buy/pearpod' },
+          { label: 'PearPod Headphones', href: '/buy/pearpod-headphones' },
+        ],
+      },
+      {
+        title: 'Entertainment & Services',
+        links: [
+          { label: 'PearTV+', href: '/pearos/services' },
+          { label: 'Pear Music', href: '/pearos/services' },
+        ],
+      },
+    ],
+  },
+  {
     id: 'pearos',
     label: 'pearOS',
     href: '/pearos',
@@ -491,6 +546,11 @@ export const pageTitles: Record<string, string> = {
   'pearos/services': 'Services',
   'pearos/chatneo': 'ChatNeo',
   'accessories/peartag': 'PearTag',
+  'audio-home': 'Audio & Home',
+  'audio-home/pear-tv': 'Pear TV',
+  'audio-home/pearpod': 'PearPod',
+  'buy/pear-tv': 'Pear TV - View Pricing',
+  'buy/pearpod': 'PearPod - View Pricing',
 }
 
 /** Category landing pages generated for menus that had no page on the original site. */
