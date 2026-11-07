@@ -15,6 +15,7 @@ const categories: Array<{ id: CategoryId; label: string; title: string; accent: 
   { id: 'pear', label: 'Pear', title: 'Pear.', accent: 'Revolutionary personal computers.', image: '/img/pear/d7630c0f7ae7.png' },
   { id: 'phone', label: 'PearPhone', title: 'PearPhone.', accent: 'Powerfuly private. Endlessly personal.', image: '/img/pear/176712ed99f3.png' },
   { id: 'pad', label: 'PearPad', title: 'PearPad.', accent: 'Super. Power.', image: '/img/pear/93424071ff73.png' },
+  { id: 'audio-home', label: 'Audio & Home', title: 'Audio & Home.', accent: 'Sound in colour.', image: '/assets/aistudio/Case_-_Group_f05c5bc7.png' },
   { id: 'accessories', label: 'Accessories', title: 'Accessories.', accent: 'Displays, trackers and more.', image: '/img/pear/ab36f1c0eacb.png' },
 ]
 

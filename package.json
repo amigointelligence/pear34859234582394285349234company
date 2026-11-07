@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev --host 0.0.0.0 --port 3000",
+    "start": "vite dev --host 0.0.0.0 --port 3000",
     "postinstall": "node scripts/patch-identity.mjs",
     "build": "node scripts/patch-identity.mjs && NODE_ENV=production vite build && node scripts/build-dist.mjs",
     "preview": "vite preview",
