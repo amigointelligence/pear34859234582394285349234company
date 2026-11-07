@@ -272,13 +272,14 @@ export async function parseRequestBody(req: IncomingMessage): Promise<any> {
   })
 }
 
-function extractToken(req: IncomingMessage): string | null {
+export function extractToken(req: IncomingMessage): string | null {
   const auth = req.headers['authorization']
   if (auth?.startsWith('Bearer ')) return auth.slice(7).trim()
   const cookies = req.headers['cookie'] || ''
   const match = cookies.match(/(?:^|;\s*)nf_jwt=([^;]+)/)
   return match ? decodeURIComponent(match[1]) : null
 }
+
 
 // HTTP handler for /.netlify/identity endpoints
 export async function handleIdentityApi(req: IncomingMessage, res: ServerResponse): Promise<boolean> {
