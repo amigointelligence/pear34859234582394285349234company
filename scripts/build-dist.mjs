@@ -106,6 +106,7 @@ async function run() {
     'magsnap-charger',
     'pear-tv',
     'pearpod',
+    'airbuds',
   ]
   for (const slug of productSlugs) {
     routes.add(`/buy/${slug}`)

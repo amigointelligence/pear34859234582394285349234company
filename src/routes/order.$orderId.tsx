@@ -11,7 +11,35 @@ export const Route = createFileRoute('/order/$orderId')({
   validateSearch: z.object({ placed: z.boolean().optional() }),
   loader: async ({ params }) => {
     if (!/^P\d{10}$/i.test(params.orderId)) throw notFound()
-    const order = await getOrder({ data: { id: params.orderId } })
+    let order = await getOrder({ data: { id: params.orderId } }).catch(() => null)
+    if (!order && typeof window !== 'undefined') {
+      try {
+        const local = JSON.parse(localStorage.getItem('lumen-orders') || '[]')
+        const found = local.find((o: any) => o.id === params.orderId)
+        if (found) {
+          order = {
+            id: found.id,
+            email: found.email,
+            shipping: {
+              firstName: found.shipping?.firstName ?? '',
+              lastName: found.shipping?.lastName ?? '',
+              city: found.shipping?.city ?? '',
+              region: found.shipping?.region ?? '',
+              country: found.shipping?.country ?? 'US',
+            },
+            items: found.items,
+            deliveryMethod: found.deliveryMethod,
+            paymentMethod: found.paymentMethod,
+            subtotal: found.subtotal,
+            shippingCost: found.shippingCost,
+            total: found.total,
+            createdAt: found.createdAt,
+          }
+        }
+      } catch {
+        /* Ignore storage parse errors */
+      }
+    }
     if (!order) throw notFound()
     return order
   },

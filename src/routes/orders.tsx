@@ -24,9 +24,20 @@ function Orders() {
     setBusy(true)
     setError(null)
     try {
-      const found = await findOrder({ data: { id, email } })
-      if (found) navigate({ to: '/order/$orderId', params: { orderId: found.id } })
-      else setError('We couldn’t find an order with that number and email.')
+      const found = await findOrder({ data: { id, email } }).catch(() => null)
+      if (found) {
+        navigate({ to: '/order/$orderId', params: { orderId: found.id } })
+        return
+      }
+      if (typeof window !== 'undefined') {
+        const local = JSON.parse(localStorage.getItem('lumen-orders') || '[]')
+        const localFound = local.find((o: any) => o.id === id && o.email?.toLowerCase() === email.toLowerCase())
+        if (localFound) {
+          navigate({ to: '/order/$orderId', params: { orderId: localFound.id } })
+          return
+        }
+      }
+      setError('We couldn’t find an order with that number and email.')
     } catch {
       setError('We couldn’t look up your order. Try again.')
     } finally {

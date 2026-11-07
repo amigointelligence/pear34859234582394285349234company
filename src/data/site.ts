@@ -5,7 +5,7 @@
 
 export const CONTACT_EMAIL = 'pearllcoffical@gmail.com'
 
-export type CategoryId = 'pear' | 'phone' | 'pad' | 'accessories'
+export type CategoryId = 'pear' | 'phone' | 'pad' | 'accessories' | 'audio-home'
 
 export interface Product {
   id: string
@@ -188,7 +188,7 @@ export const products: Array<Product> = [
   {
     id: 'pearpod-headphones',
     name: 'PearPod Headphones',
-    category: 'accessories',
+    category: 'audio-home',
     tagline: 'Wired sound for every Pear.',
     price: '$39',
     buy: '/buy/pearpod-headphones',
@@ -206,7 +206,7 @@ export const products: Array<Product> = [
   {
     id: 'pear-tv',
     name: 'Pear TV',
-    category: 'accessories',
+    category: 'audio-home',
     tagline: 'Stunningly Simple.',
     price: '$499',
     href: '/audio-home/pear-tv',
@@ -218,13 +218,25 @@ export const products: Array<Product> = [
   {
     id: 'pearpod',
     name: 'PearPod',
-    category: 'accessories',
+    category: 'audio-home',
     tagline: 'Sound in living colour.',
     price: '$499',
     href: '/audio-home/pearpod',
     buy: '/buy/pearpod',
     buyLabel: 'View Pricing',
     image: '/assets/aistudio/Cloud_10b22572.png',
+    isNew: true,
+  },
+  {
+    id: 'airbuds',
+    name: 'AirBuds',
+    category: 'audio-home',
+    tagline: 'The best thing you’ve never heard.',
+    price: '$399',
+    href: '/audio-home/airbuds',
+    buy: '/buy/airbuds',
+    buyLabel: 'View Pricing',
+    image: '/assets/aistudio/Case_-_Group_f05c5bc7.png',
     isNew: true,
   },
 ]
@@ -402,6 +414,7 @@ export const nav: Array<NavItem> = [
           { label: 'Explore Audio & Home', href: '/audio-home' },
           { label: 'Pear TV', href: '/audio-home/pear-tv' },
           { label: 'PearPod', href: '/audio-home/pearpod' },
+          { label: 'AirBuds', href: '/audio-home/airbuds' },
         ],
       },
       {
@@ -409,6 +422,7 @@ export const nav: Array<NavItem> = [
         links: [
           { label: 'Pear TV Pricing', href: '/buy/pear-tv' },
           { label: 'PearPod Pricing', href: '/buy/pearpod' },
+          { label: 'AirBuds Pricing', href: '/buy/airbuds' },
           { label: 'PearPod Headphones', href: '/buy/pearpod-headphones' },
         ],
       },
@@ -549,8 +563,10 @@ export const pageTitles: Record<string, string> = {
   'audio-home': 'Audio & Home',
   'audio-home/pear-tv': 'Pear TV',
   'audio-home/pearpod': 'PearPod',
+  'audio-home/airbuds': 'AirBuds',
   'buy/pear-tv': 'Pear TV - View Pricing',
   'buy/pearpod': 'PearPod - View Pricing',
+  'buy/airbuds': 'AirBuds - View Pricing',
 }
 
 /** Category landing pages generated for menus that had no page on the original site. */

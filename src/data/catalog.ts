@@ -544,6 +544,65 @@ export const buyProducts: Array<BuyProduct> = [
       },
     ],
   },
+  {
+    id: 'airbuds',
+    name: 'AirBuds',
+    kind: 'accessory',
+    tagline: 'The best thing you’ve never heard.',
+    price: $(399),
+    learnMore: '/audio-home/airbuds',
+    care: 'Pear',
+    isNew: true,
+    isPreorder: true,
+    preorderDate: 'November 20',
+    gallery: [
+      '/assets/aistudio/Case_-_Group_f05c5bc7.png',
+      '/assets/aistudio/Case_3d4b2c79.png',
+      '/assets/aistudio/Case_-_Ice_8f857644.png',
+      '/assets/aistudio/Case_-_Sage_c9381fae.png',
+      '/assets/aistudio/Case_-_Rose_63590ae0.png',
+    ],
+    inBox: [
+      'AirBuds',
+      'Wireless Charging Case',
+      'Braided USB-C Charge Cable',
+      'Silicone Ear Tips (four sizes)',
+      'Documentation',
+    ],
+    groups: [
+      {
+        id: 'colour',
+        title: 'Colour.',
+        subtitle: 'Pick your favourite.',
+        options: [
+          {
+            id: 'rock-grey',
+            label: 'Rock Grey',
+            swatch: '#7a7d81',
+            image: '/assets/aistudio/Case_3d4b2c79.png',
+          },
+          {
+            id: 'ice',
+            label: 'Ice',
+            swatch: '#d8ecf8',
+            image: '/assets/aistudio/Case_-_Ice_8f857644.png',
+          },
+          {
+            id: 'sage',
+            label: 'Sage',
+            swatch: '#d4e4d1',
+            image: '/assets/aistudio/Case_-_Sage_c9381fae.png',
+          },
+          {
+            id: 'rose',
+            label: 'Rose',
+            swatch: '#f7dbd7',
+            image: '/assets/aistudio/Case_-_Rose_63590ae0.png',
+          },
+        ],
+      },
+    ],
+  },
 ]
 
 /** Buy-page aliases: /buy/pearpad-pro opens PearPad with the Pro model selected. */

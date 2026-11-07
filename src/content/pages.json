@@ -39,7 +39,7 @@
             },
             {
               "type": "p",
-              "text": "Pre-Order opening November 20 · $499"
+              "text": "Pre-Order opening November 20 \u00b7 $499"
             },
             {
               "type": "button",
@@ -73,7 +73,7 @@
             },
             {
               "type": "p",
-              "text": "Pre-order starting November 20 · $499"
+              "text": "Pre-order starting November 20 \u00b7 $499"
             },
             {
               "type": "button",
@@ -437,7 +437,7 @@
             },
             {
               "type": "p",
-              "text": "Sound in Colour. Join us for a special event on November 15, 2026 at 1PM ET. Watch live on YouTube."
+              "text": "Introducing our new home collection of products with Pear TV, PearPod and AirBuds, new and amazing products that will make your life better"
             }
           ]
         },
@@ -521,12 +521,7 @@
             },
             {
               "type": "p",
-              "text": "Join us for a special event on November 15, 2026 at 1PM ET"
-            },
-            {
-              "type": "button",
-              "label": "Learn more",
-              "href": "/events"
+              "text": "Introducing our new home collection of products with PearPod, Pear TV and AirBuds"
             },
             {
               "type": "button",
@@ -544,11 +539,113 @@
           "blocks": [
             {
               "type": "img",
+              "src": "/assets/aistudio/unnamed_ddffd051.png",
+              "w": 1280,
+              "h": 720,
+              "tone": "light",
+              "alt": "PearPod"
+            },
+            {
+              "type": "h",
+              "text": "PearPod"
+            },
+            {
+              "type": "p",
+              "text": "Sound in living colour."
+            },
+            {
+              "type": "p",
+              "text": "$499"
+            },
+            {
+              "type": "button",
+              "label": "Learn More",
+              "href": "/audio-home/pearpod"
+            },
+            {
+              "type": "button",
+              "label": "View Pricing",
+              "href": "/buy/pearpod"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "img",
+              "src": "/img/pear/pear-tv-hero.png",
+              "w": 1274,
+              "h": 720,
+              "tone": "dark",
+              "alt": "Pear TV"
+            },
+            {
+              "type": "h",
+              "text": "Pear TV"
+            },
+            {
+              "type": "p",
+              "text": "Stunningly Simple."
+            },
+            {
+              "type": "p",
+              "text": "$499"
+            },
+            {
+              "type": "button",
+              "label": "Learn More",
+              "href": "/audio-home/pear-tv"
+            },
+            {
+              "type": "button",
+              "label": "View Pricing",
+              "href": "/buy/pear-tv"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "img",
+              "src": "/assets/aistudio/Case_-_Group_f05c5bc7.png",
+              "w": 1920,
+              "h": 1080,
+              "tone": "light",
+              "alt": "AirBuds"
+            },
+            {
+              "type": "h",
+              "text": "AirBuds"
+            },
+            {
+              "type": "p",
+              "text": "The best thing you’ve never heard."
+            },
+            {
+              "type": "p",
+              "text": "$399"
+            },
+            {
+              "type": "button",
+              "label": "Learn More",
+              "href": "/audio-home/airbuds"
+            },
+            {
+              "type": "button",
+              "label": "View Pricing",
+              "href": "/buy/airbuds"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "img",
               "src": "/img/pear/92944fdce4c0.png",
               "w": 1280,
               "h": 720,
               "tone": "dark",
-              "alt": ""
+              "alt": "PearPhone 11 Pro"
             },
             {
               "type": "h",
@@ -607,36 +704,6 @@
         {
           "blocks": [
             {
-              "type": "img",
-              "src": "/img/pear/a5dc01cfcee9.png",
-              "w": 666,
-              "h": 364,
-              "tone": "clear",
-              "alt": ""
-            },
-            {
-              "type": "h",
-              "text": "Meet PearBook Pro powered by N2 Pro"
-            },
-            {
-              "type": "p",
-              "text": "From $1199"
-            },
-            {
-              "type": "button",
-              "label": "Buy",
-              "href": "/buy/pearbook-pro"
-            },
-            {
-              "type": "button",
-              "label": "Learn More",
-              "href": "/pear/pearbook-pro"
-            }
-          ]
-        },
-        {
-          "blocks": [
-            {
               "type": "p",
               "text": "Hello, Mini"
             },
@@ -661,6 +728,36 @@
               "h": 720,
               "tone": "clear",
               "alt": ""
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "img",
+              "src": "/img/pear/a5dc01cfcee9.png",
+              "w": 666,
+              "h": 364,
+              "tone": "clear",
+              "alt": ""
+            },
+            {
+              "type": "h",
+              "text": "Meet PearBook Pro powered by N2 Pro"
+            },
+            {
+              "type": "p",
+              "text": "From $1199"
+            },
+            {
+              "type": "button",
+              "label": "Buy",
+              "href": "/buy/pearbook-pro"
+            },
+            {
+              "type": "button",
+              "label": "Learn More",
+              "href": "/pear/pearbook-pro"
             }
           ]
         },
@@ -2894,7 +2991,7 @@
             },
             {
               "type": "p",
-              "text": "15” Vision display with support for 1 billion colours."
+              "text": "15\u201d Vision display with support for 1 billion colours."
             },
             {
               "type": "p",
@@ -4254,7 +4351,7 @@
             },
             {
               "type": "p",
-              "text": "Introducing the outstanding PearPhone 5 Air it is the world's Thinnest Smartphone. It has a amazing Camera System 1.5X Better than the PearPhone Ultra 1’s Camera System. There is also a new feature to the Phone and that is a Button called the Life Button.It is a breakthrough safety feature. When you press it it will signal SOS Emergency services if you are in trouble so you no longer have to call 911 you just have to press the life button and help will be on the way. The PearPhone 5 Air Is an Extraordinary smartphone and is only $1,200 a Great deal. For a Incredible device It also has Dynamic Scrolling."
+              "text": "Introducing the outstanding PearPhone 5 Air it is the world's Thinnest Smartphone. It has a amazing Camera System 1.5X Better than the PearPhone Ultra 1\u2019s Camera System. There is also a new feature to the Phone and that is a Button called the Life Button.It is a breakthrough safety feature. When you press it it will signal SOS Emergency services if you are in trouble so you no longer have to call 911 you just have to press the life button and help will be on the way. The PearPhone 5 Air Is an Extraordinary smartphone and is only $1,200 a Great deal. For a Incredible device It also has Dynamic Scrolling."
             }
           ]
         },
@@ -4891,7 +4988,7 @@
             },
             {
               "type": "p",
-              "text": "Capture stunningly smooth 4K 60 fps video in Dolby Vision, even when you’re in action."
+              "text": "Capture stunningly smooth 4K 60 fps video in Dolby Vision, even when you\u2019re in action."
             },
             {
               "type": "p",
@@ -4903,7 +5000,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "PearPhone 11 has a 48MP Hybrid Main camera with a 2x optical-quality telephoto, and a 48MP Hybrid Ultra Wide camera with 4x the resolution of the Ultra Wide camera on PearPhone X. And now Ultra Wide photos are 24MP by default, the perfect file size for high‑quality storing and sharing. So you’ll get stunning, super-high-resolution shots — up close or far away, indoors and out, in conditions that go from bright to low light. And at 256GB, it has double the starting storage of the previous model.7 So you can capture to your heart’s content — and beyond."
+              "text": "PearPhone 11 has a 48MP Hybrid Main camera with a 2x optical-quality telephoto, and a 48MP Hybrid Ultra Wide camera with 4x the resolution of the Ultra Wide camera on PearPhone X. And now Ultra Wide photos are 24MP by default, the perfect file size for high\u2011quality storing and sharing. So you\u2019ll get stunning, super-high-resolution shots \u2014 up close or far away, indoors and out, in conditions that go from bright to low light. And at 256GB, it has double the starting storage of the previous model.7 So you can capture to your heart\u2019s content \u2014 and beyond."
             }
           ]
         },
@@ -6589,15 +6686,15 @@
           "blocks": [
             {
               "type": "h3",
-              "text": "“When is mom's flight landing?”"
+              "text": "\u201cWhen is mom's flight landing?\u201d"
             },
             {
               "type": "h3",
-              "text": "“Play the podcast I was listening too earlier”"
+              "text": "\u201cPlay the podcast I was listening too earlier\u201d"
             },
             {
               "type": "h3",
-              "text": "“What's Drakes Latest Single?”"
+              "text": "\u201cWhat's Drakes Latest Single?\u201d"
             }
           ]
         },
@@ -6689,6 +6786,162 @@
               "type": "button",
               "label": "View Pricing",
               "href": "/buy/pearpod"
+            }
+          ]
+        }
+      ]
+    },
+    "audio-home/airbuds": {
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "img",
+              "src": "/img/airbuds/hero.png",
+              "w": 1280,
+              "h": 720,
+              "tone": "light",
+              "alt": "AirBuds Wireless Headphones"
+            },
+            {
+              "type": "h",
+              "text": "Meet AirBuds.",
+              "size": "xl"
+            },
+            {
+              "type": "h",
+              "text": "The best thing you've never heard."
+            },
+            {
+              "type": "p",
+              "text": "Pre-order opening 11. 20. 26"
+            },
+            {
+              "type": "p",
+              "text": "$399"
+            },
+            {
+              "type": "button",
+              "label": "View Pricing",
+              "href": "/buy/airbuds"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "img",
+              "src": "/img/airbuds/loud_in_colour.png",
+              "w": 1280,
+              "h": 720,
+              "tone": "light",
+              "alt": "Loud in colour"
+            },
+            {
+              "type": "h",
+              "text": "Loud in colour.",
+              "size": "lg"
+            },
+            {
+              "type": "p",
+              "text": "AirBuds are the first premeir headphones that come in four stunning colours. A rocky grey, a cold Ice, a forest sage and a light rose. All colours allow for style and taste depending on the user's preference."
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "img",
+              "src": "/img/airbuds/ultrasonic_mics.png",
+              "w": 1280,
+              "h": 720,
+              "tone": "light",
+              "alt": "Ultrasonic Mics"
+            },
+            {
+              "type": "h",
+              "text": "Ultrasonic Mics. A total voice-changer.",
+              "size": "lg"
+            },
+            {
+              "type": "p",
+              "text": "AirBuds comes with Ultrasonic microphones on each earbud that allow you to speak clearly and easily so you can dictate, talk to ChatNeo and so much more directly from your headphones. Along with the mics are volume sliders on the side that you can use to easily change the volume with a swipe."
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "img",
+              "src": "/img/airbuds/v1_chip.png",
+              "w": 1280,
+              "h": 720,
+              "tone": "light",
+              "alt": "Introducing V1 Processor"
+            },
+            {
+              "type": "h",
+              "text": "Introducing V1. The sound of science.",
+              "size": "lg"
+            },
+            {
+              "type": "p",
+              "text": "V1 is the new prosessor at the heart of AirBuds that powers your entire headset experience. It works to create three-dimentional sound and an experience that works for you. A new multiport accustic architecture and more persice airflow control allows air to flow through the mics and to the chip to cool it for a unique thermal design."
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "img",
+              "src": "/img/airbuds/personalized_hearing.png",
+              "w": 1280,
+              "h": 720,
+              "tone": "light",
+              "alt": "Personalized Hearing"
+            },
+            {
+              "type": "h",
+              "text": "Personalized Hearing. For your ears only.",
+              "size": "lg"
+            },
+            {
+              "type": "p",
+              "text": "AirBuds has next generation EQ for a personalized experience which customizes the sound signature to your ears geomerty to secure a nice comfort and fit. And AI is used to figure out your listening styles and preferences along with sound styles to get your comfort level."
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "h",
+              "text": "The worlds first ZERO radiation headphones.",
+              "size": "lg"
+            },
+            {
+              "type": "p",
+              "text": "AirBuds are the first headphones in the world to reduce raditation by 100%. Instead of previous techniques, we have reduced the bluetooth sensor size and moved it directly away from your head and a new coating ensures that your body does not absorb any radiation and material created by the headset."
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "img",
+              "src": "/img/airbuds/zero_radiation.png",
+              "w": 1280,
+              "h": 720,
+              "tone": "light",
+              "alt": "Zero radiation headphones"
+            },
+            {
+              "type": "h",
+              "text": "PearPhone and AirBuds. The perfect Pear.",
+              "size": "lg"
+            },
+            {
+              "type": "p",
+              "text": "AirBuds work great with your PearPhone. You can connect your PearPhone to your AirBuds simply by holding them near and when done so your PearPhone will regonize your AirBuds and connect them easily. You can give them a name and add them to your bluetooth and start using them right out of the box."
             }
           ]
         }

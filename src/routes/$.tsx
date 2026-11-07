@@ -35,6 +35,16 @@ const explorePages: Record<string, { category: CategoryId; title: string; taglin
       { label: 'Shop PearPhone', href: '/store' },
     ],
   },
+  'audio-home': {
+    category: 'audio-home',
+    title: 'Audio & Home',
+    tagline: 'Sound in colour. Cinematic entertainment for every room.',
+    skip: 1,
+    extras: [
+      { label: 'Accessories', href: '/accessories' },
+      { label: 'Shop Audio & Home', href: '/store' },
+    ],
+  },
 }
 
 export const Route = createFileRoute('/$')({

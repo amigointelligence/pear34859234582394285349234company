@@ -31,13 +31,13 @@ const placeOrderInput = z.object({
 })
 
 /** Order numbers look like "P0412345678": P + 10 random digits. */
-function newOrderId() {
+export function newOrderId() {
   const digits = crypto.getRandomValues(new Uint32Array(2))
   return 'P' + ((digits[0] % 100000) * 100000 + (digits[1] % 100000)).toString().padStart(10, '0')
 }
 
 /** Rebuild every line from the catalog. Client-sent prices and labels are never trusted. */
-function buildLines(lines: z.infer<typeof lineInput>[]): Array<OrderLine> {
+export function buildLines(lines: z.infer<typeof lineInput>[]): Array<OrderLine> {
   const out: Array<OrderLine> = []
   for (const l of lines) {
     const product = getBuyProduct(l.productId)
