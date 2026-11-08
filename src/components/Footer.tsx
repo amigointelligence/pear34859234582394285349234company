@@ -39,7 +39,7 @@ export function Footer() {
     <footer className="bg-[#f5f5f7] text-[12px] text-[#6e6e73]">
       <div className="mx-auto max-w-[1024px] px-5 pt-5 pb-10">
         <p className="border-b border-black/10 pb-4 leading-relaxed">
-          Pear is part of the Fictional Tech Universe (FTU). It's a fictional technology company created for a Jurassic World Evolution universe project and is not a real company.
+          Pear is part of the Fictional Tech Universe (FTU). It's a fictional technology company in the FTU and is not a real company.
           Products, Pear Accounts, orders and deliveries are all pretend. You're never charged and nothing is shipped.
         </p>
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 py-8 sm:grid-cols-3 lg:grid-cols-4">
