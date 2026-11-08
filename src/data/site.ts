@@ -239,6 +239,17 @@ export const products: Array<Product> = [
     image: '/assets/aistudio/Case_-_Group_f05c5bc7.png',
     isNew: true,
   },
+  {
+    id: 'universal-disk-drive',
+    name: 'Pear Universal Disk Drive',
+    category: 'accessories',
+    tagline: 'Old disks. New life. Plug in and retrieve lost data.',
+    price: '$79',
+    buy: '/buy/universal-disk-drive',
+    buyLabel: 'View Pricing',
+    image: '/assets/aistudio/26_White_Front_d1d07533.png',
+    isNew: true,
+  },
 ]
 
 export interface NavLink {
@@ -567,6 +578,7 @@ export const pageTitles: Record<string, string> = {
   'buy/pear-tv': 'Pear TV - View Pricing',
   'buy/pearpod': 'PearPod - View Pricing',
   'buy/airbuds': 'AirBuds - View Pricing',
+  'buy/universal-disk-drive': 'Pear Universal Disk Drive - View Pricing',
 }
 
 /** Category landing pages generated for menus that had no page on the original site. */

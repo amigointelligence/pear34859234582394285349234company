@@ -833,6 +833,35 @@
             "src": "/img/pear/b1b4f54ae742.jpg",
             "mean": 0.77
           }
+        },
+        {
+          "blocks": [
+            {
+              "type": "img",
+              "src": "/assets/aistudio/26_White_Front_d1d07533.png",
+              "w": 1920,
+              "h": 1080,
+              "tone": "clear",
+              "alt": "Pear Universal Disk Drive"
+            },
+            {
+              "type": "h",
+              "text": "Pear Universal Disk Drive"
+            },
+            {
+              "type": "p",
+              "text": "A new accessory for your Pear computer. Plug in and insert old disks and CDs to retrieve lost or old data from outdated computers. Supported on Pear, Orange, and Banana computers, with more brands coming soon."
+            },
+            {
+              "type": "p",
+              "text": "$79"
+            },
+            {
+              "type": "button",
+              "label": "View Pricing",
+              "href": "/buy/universal-disk-drive"
+            }
+          ]
         }
       ]
     },
@@ -855,29 +884,119 @@
           "blocks": [
             {
               "type": "img",
-              "src": "/img/pear/sound-in-colour.png",
-              "w": 1280,
-              "h": 720,
-              "tone": "mixed",
-              "alt": "Sound in Colour. Get ready for a special Pear Event. November 15, 2026 - 1PM ET. Watch on YouTube Live."
+              "src": "/assets/aistudio/26_White_Front_d1d07533.png",
+              "w": 1920,
+              "h": 1080,
+              "tone": "clear",
+              "alt": "Pear Universal Disk Drive"
             },
             {
               "type": "h",
-              "text": "Sound in Colour.",
+              "text": "Introducing Pear Universal Disk Drive.",
               "size": "xl"
             },
             {
               "type": "p",
-              "text": "November 4, 2026"
+              "text": "November 15, 2026"
             },
             {
               "type": "p",
-              "text": "Join us for a special event on November 15, 2026 at 1PM ET. Watch live on YouTube."
+              "text": "Pear today introduced the Pear Universal Disk Drive, an all-new accessory designed for your Pear computer, Orange computers, and Banana computers. Plug it in to read and retrieve lost data from vintage disks and CDs. Available in 26' White and 84' Beige starting at $79. Pre-orders open November 20 with official release on November 30."
+            },
+            {
+              "type": "button",
+              "label": "View Pricing",
+              "href": "/buy/universal-disk-drive"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "img",
+              "src": "/assets/aistudio/unnamed_ddffd051.png",
+              "w": 1280,
+              "h": 720,
+              "tone": "clear",
+              "alt": "PearPod"
+            },
+            {
+              "type": "h",
+              "text": "Introducing PearPod.",
+              "size": "xl"
+            },
+            {
+              "type": "p",
+              "text": "November 15, 2026"
+            },
+            {
+              "type": "p",
+              "text": "PearPod delivers room-filling sound in living colour. With deep bass, crystal-clear acoustics, and seamless integration across all your Pear devices, PearPod reimagines home audio."
             },
             {
               "type": "button",
               "label": "Learn more",
-              "href": "/events"
+              "href": "/audio-home/pearpod"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "img",
+              "src": "/img/pear/pear-tv-hero.png",
+              "w": 1274,
+              "h": 720,
+              "tone": "dark",
+              "alt": "Pear TV"
+            },
+            {
+              "type": "h",
+              "text": "Introducing Pear TV.",
+              "size": "xl"
+            },
+            {
+              "type": "p",
+              "text": "November 15, 2026"
+            },
+            {
+              "type": "p",
+              "text": "Stunningly simple entertainment arrives with Pear TV. Powered by the P11 chip, Pear TV brings pearOS 11 to your biggest screen, complete with Pear Remote, casting from PearBook, and stereo speaker pairing."
+            },
+            {
+              "type": "button",
+              "label": "Learn more",
+              "href": "/audio-home/pear-tv"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "img",
+              "src": "/assets/aistudio/Case_-_Group_f05c5bc7.png",
+              "w": 1920,
+              "h": 1080,
+              "tone": "clear",
+              "alt": "AirBuds"
+            },
+            {
+              "type": "h",
+              "text": "Introducing AirBuds.",
+              "size": "xl"
+            },
+            {
+              "type": "p",
+              "text": "November 15, 2026"
+            },
+            {
+              "type": "p",
+              "text": "Meet AirBuds, the ultimate wireless headphones created by Pear. Featuring high-fidelity wireless audio, incredible battery life, and four stunning colour finishes: Rock Grey, Ice, Sage, and Rose."
+            },
+            {
+              "type": "button",
+              "label": "Learn more",
+              "href": "/audio-home/airbuds"
             }
           ]
         },

@@ -9,7 +9,7 @@
  * This module is shared by the browser and the server. The server always recomputes prices from it.
  */
 
-export type GroupId = 'model' | 'colour' | 'storage' | 'memory' | 'carrier' | 'sim' | 'glass' | 'pack' | 'tint'
+export type GroupId = 'model' | 'colour' | 'storage' | 'memory' | 'carrier' | 'sim' | 'glass' | 'pack' | 'tint' | 'compatibility'
 
 export interface Option {
   id: string
@@ -24,6 +24,7 @@ export interface Option {
   swatch?: string
   /** Image to show when this option is selected */
   image?: string
+  link?: { label: string; href: string }
 }
 
 export interface OptionGroup {
@@ -35,6 +36,8 @@ export interface OptionGroup {
   options: Array<Option>
   /** Optional help link under the step */
   help?: { title: string; body: string }
+  /** Optional footnote under the options */
+  footnote?: string
 }
 
 export type CareFamily = 'PearPhone' | 'PearPad' | 'Pear'
@@ -603,6 +606,87 @@ export const buyProducts: Array<BuyProduct> = [
       },
     ],
   },
+  {
+    id: 'universal-disk-drive',
+    name: 'Pear Universal Disk Drive',
+    kind: 'accessory',
+    tagline: 'Retrieve lost data and old files from disks and CDs.',
+    price: $(79),
+    isNew: true,
+    isPreorder: true,
+    preorderDate: 'November 20',
+    gallery: [
+      '/assets/aistudio/26_White_Front_d1d07533.png',
+      '/assets/aistudio/84_Beige_Front_f5ce1497.png',
+      '/assets/aistudio/26_White_Top_e75c8deb.png',
+      '/assets/aistudio/84_Beige_Top_a7e2b23e.png',
+      '/assets/aistudio/26_White_Back_cbe8c621.png',
+      '/assets/aistudio/84_Beige_Back_d35af3d9.png',
+      '/assets/aistudio/Cords_063b9c0e.png',
+    ],
+    inBox: [
+      'Pear Universal Disk Drive',
+      'USB-C High-Speed Data Cable',
+      'Legacy Power & Connector Cord',
+      'Documentation',
+    ],
+    groups: [
+      {
+        id: 'colour',
+        title: 'Colour.',
+        subtitle: 'Pick your favourite finish.',
+        options: [
+          {
+            id: '26-white',
+            label: "26' White",
+            swatch: '#f5f5f7',
+            image: '/assets/aistudio/26_White_Front_d1d07533.png',
+          },
+          {
+            id: '84-beige',
+            label: "84' Beige",
+            swatch: '#c4beaa',
+            image: '/assets/aistudio/84_Beige_Front_f5ce1497.png',
+          },
+        ],
+      },
+      {
+        id: 'compatibility',
+        title: 'Compatibility.',
+        subtitle: 'Which computer are you buying this for?',
+        footnote: 'Support for more computers and brands coming later.',
+        options: [
+          {
+            id: 'pear',
+            label: 'Pear Computers',
+            detail: 'Full plug-and-play support across all PearBook, iPear, and Pear desktop models.',
+          },
+          {
+            id: 'orange',
+            label: 'Orange Computers',
+            detail: 'Plug-and-play data retrieval for all Orange computers.',
+            link: {
+              label: 'Learn more about Orange computers',
+              href: 'https://payhip.com/orongeinc/computers',
+            },
+          },
+          {
+            id: 'banana',
+            label: 'Banana Computers',
+            detail: 'Plug-and-play data retrieval for Banana computer systems.',
+            link: {
+              label: 'Learn more about Banana computers',
+              href: 'https://bananainc.framer.website/computer',
+            },
+          },
+        ],
+        help: {
+          title: 'How does universal compatibility work?',
+          body: 'The Pear Universal Disk Drive connects via high-speed USB-C and the included legacy data adapter cables to retrieve data from older disks and CDs across supported computer systems.',
+        },
+      },
+    ],
+  },
 ]
 
 /** Buy-page aliases: /buy/pearpad-pro opens PearPad with the Pro model selected. */
@@ -713,6 +797,7 @@ export function optionSummary(product: BuyProduct, selection: Selection): Array<
     if (!o || (g.id === 'model' && product.id === 'pearpad')) continue
     if (g.id === 'memory') out.push(`${o.label} unified memory`)
     else if (g.id === 'storage') out.push(`${o.label} storage`)
+    else if (g.id === 'compatibility') out.push(`For ${o.label}`)
     else out.push(o.label)
   }
   return out

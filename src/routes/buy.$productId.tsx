@@ -1,5 +1,5 @@
 import { Link, createFileRoute, notFound, useNavigate } from '@tanstack/react-router'
-import { Box, ChevronLeft, ChevronRight, CircleHelp, Package, ShieldCheck, Truck } from 'lucide-react'
+import { Box, ChevronLeft, ChevronRight, CircleHelp, ExternalLink, Package, ShieldCheck, Truck } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Logo } from '@/components/Logo'
 import { FtuNotice } from '@/components/FtuNotice'
@@ -389,6 +389,17 @@ function Step({ group: g, disabled, value, onChoose, priceOf }: { group: OptionG
                 <span>
                   <span className="block text-[17px] font-semibold">{o.label}</span>
                   {o.detail && <span className="mt-0.5 block text-[14px] text-[#6e6e73]">{o.detail}</span>}
+                  {o.link && (
+                    <a
+                      href={o.link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="mt-2 inline-flex items-center gap-1 text-[13px] text-[#0066cc] hover:underline"
+                    >
+                      {o.link.label} <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
                 </span>
                 {priced && (
                   <span className="shrink-0 text-right text-[14px]">
@@ -400,6 +411,9 @@ function Step({ group: g, disabled, value, onChoose, priceOf }: { group: OptionG
             </OptionCard>
           ))}
         </div>
+      )}
+      {g.footnote && (
+        <p className="mt-3 text-[13px] text-[#6e6e73]">{g.footnote}</p>
       )}
       {g.help && (
         <details className="group mt-5 rounded-[18px] bg-[#f5f5f7] px-5 py-4 text-[14px]">

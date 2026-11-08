@@ -107,6 +107,7 @@ async function run() {
     'pear-tv',
     'pearpod',
     'airbuds',
+    'universal-disk-drive',
   ]
   for (const slug of productSlugs) {
     routes.add(`/buy/${slug}`)
