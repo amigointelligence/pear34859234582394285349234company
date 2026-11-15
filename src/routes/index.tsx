@@ -24,7 +24,7 @@ function Home() {
       {ribbonText && 'text' in ribbonText && (
         <div className="bg-[#f5f5f7] px-6 py-4 text-center text-[14px] text-[#1d1d1f]">
           {ribbonText.text}.{' '}
-          <SmartLink href="/store" className="text-[#0066cc] hover:underline">
+          <SmartLink href="/audio-home" className="text-[#0066cc] hover:underline">
             Shop now ›
           </SmartLink>
         </div>

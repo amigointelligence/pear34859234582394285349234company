@@ -1,15 +1,32 @@
 import { Link, createFileRoute, redirect, useRouter } from '@tanstack/react-router'
-import { ChevronRight, KeyRound, LogOut, Package, ShieldCheck, Smartphone, User as UserIcon } from 'lucide-react'
+import {
+  ChevronRight,
+  CreditCard,
+  KeyRound,
+  LogOut,
+  Package,
+  ShieldCheck,
+  Smartphone,
+  User as UserIcon,
+} from 'lucide-react'
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { z } from 'zod'
 import { logout, updateUser } from '@netlify/identity'
 import { FtuNotice } from '@/components/FtuNotice'
 import { usd } from '@/data/catalog'
 import { getAccountOverview, getAccountUser, type AccountDevice, type AccountOrder } from '@/lib/account'
+import { formatPriceCents, getService } from '@/data/subscriptions'
+import {
+  cancelSubscriptionFn,
+  reactivateSubscriptionFn,
+  updateSubscriptionPaymentFn,
+  updateSubscriptionPlanFn,
+  type AccountSubscription,
+} from '@/lib/subscriptions'
 import { cdn } from '@/lib/img'
 import { currentStage, deliveryDate, fmtDate, stagesFor } from '@/lib/orderStatus'
 
-const tabs = ['overview', 'orders', 'devices', 'personal', 'security'] as const
+const tabs = ['overview', 'orders', 'subscriptions', 'devices', 'personal', 'security'] as const
 type Tab = (typeof tabs)[number]
 
 export const Route = createFileRoute('/account/')({
@@ -26,6 +43,7 @@ export const Route = createFileRoute('/account/')({
 const nav: Array<{ id: Tab; label: string; icon: typeof UserIcon }> = [
   { id: 'overview', label: 'Overview', icon: UserIcon },
   { id: 'orders', label: 'Orders', icon: Package },
+  { id: 'subscriptions', label: 'Subscriptions', icon: CreditCard },
   { id: 'devices', label: 'Devices', icon: Smartphone },
   { id: 'personal', label: 'Personal Information', icon: UserIcon },
   { id: 'security', label: 'Sign-In and Security', icon: KeyRound },
@@ -37,7 +55,7 @@ function initials(name: string, email: string) {
 }
 
 function AccountPage() {
-  const { user, orders, devices } = Route.useLoaderData()
+  const { user, orders, devices, subscriptions = [] } = Route.useLoaderData()
   const { tab = 'overview' } = Route.useSearch()
   const router = useRouter()
   const navigate = Route.useNavigate()
@@ -85,8 +103,17 @@ function AccountPage() {
         </aside>
 
         <main className="min-w-0">
-          {tab === 'overview' && <Overview name={user.name} orders={orders} devices={devices} go={(t) => navigate({ search: { tab: t }, replace: true })} />}
+          {tab === 'overview' && (
+            <Overview
+              name={user.name}
+              orders={orders}
+              devices={devices}
+              subscriptions={subscriptions}
+              go={(t) => navigate({ search: { tab: t }, replace: true })}
+            />
+          )}
           {tab === 'orders' && <Orders orders={orders} />}
+          {tab === 'subscriptions' && <Subscriptions subscriptions={subscriptions} />}
           {tab === 'devices' && <Devices devices={devices} />}
           {tab === 'personal' && <Personal name={user.name} email={user.email} />}
           {tab === 'security' && <Security />}
@@ -112,15 +139,58 @@ function Card({ title, subtitle, children, action }: { title: string; subtitle?:
   )
 }
 
-function Overview({ name, orders, devices, go }: { name: string; orders: Array<AccountOrder>; devices: Array<AccountDevice>; go: (t: Tab) => void }) {
+function Overview({
+  name,
+  orders,
+  devices,
+  subscriptions,
+  go,
+}: {
+  name: string
+  orders: Array<AccountOrder>
+  devices: Array<AccountDevice>
+  subscriptions: Array<AccountSubscription>
+  go: (t: Tab) => void
+}) {
   const first = name.split(' ')[0]
+  const activeSubs = subscriptions.filter((s) => s.status === 'active')
   return (
     <div className="space-y-6">
       <h1 className="text-[32px] font-semibold tracking-tight md:text-[40px]">{first ? `Hi, ${first}.` : 'Welcome.'}</h1>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-3">
         <Tile icon={Package} title="Orders" value={orders.length ? `${orders.length} order${orders.length > 1 ? 's' : ''}` : 'No orders yet'} onClick={() => go('orders')} />
+        <Tile icon={CreditCard} title="Subscriptions" value={activeSubs.length ? `${activeSubs.length} active service${activeSubs.length > 1 ? 's' : ''}` : 'No subscriptions'} onClick={() => go('subscriptions')} />
         <Tile icon={Smartphone} title="Devices" value={devices.length ? `${devices.length} device${devices.length > 1 ? 's' : ''}` : 'No devices yet'} onClick={() => go('devices')} />
       </div>
+      {subscriptions[0] && (
+        <Card
+          title="Active subscription"
+          subtitle={`${getService(subscriptions[0].serviceId)?.name || 'Pear Service'} · ${subscriptions[0].planId} plan`}
+          action={
+            <button onClick={() => go('subscriptions')} className="shrink-0 text-[14px] text-[#0066cc] hover:underline">
+              Manage ›
+            </button>
+          }
+        >
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p className="text-[17px] font-semibold text-[#1d1d1f]">
+                {getService(subscriptions[0].serviceId)?.name} ({subscriptions[0].planId})
+              </p>
+              <p className="text-[14px] text-[#6e6e73]">
+                {formatPriceCents(subscriptions[0].priceCents)} billed {subscriptions[0].term} · Next renewal{' '}
+                {fmtDate(new Date(subscriptions[0].renewsAt))}
+              </p>
+            </div>
+            <button
+              onClick={() => go('subscriptions')}
+              className="rounded-full bg-[#f5f5f7] px-4 py-2 text-[13px] font-medium text-[#1d1d1f] hover:bg-black/5"
+            >
+              Change Payment Terms
+            </button>
+          </div>
+        </Card>
+      )}
       {orders[0] && (
         <Card title="Latest order" subtitle={`Order ${orders[0].id}`} action={<Link to="/order/$orderId" params={{ orderId: orders[0].id }} className="shrink-0 text-[14px] text-[#0066cc] hover:underline">View ›</Link>}>
           <OrderRow order={orders[0]} />
@@ -350,5 +420,383 @@ function Security() {
         {state === 'error' && <p className="text-[14px] text-[#e30000]">{msg}</p>}
       </form>
     </Card>
+  )
+}
+
+function Subscriptions({ subscriptions }: { subscriptions: Array<AccountSubscription> }) {
+  const router = useRouter()
+  const [managingId, setManagingId] = useState<string | null>(null)
+  const [editTerm, setEditTerm] = useState<'monthly' | 'annual'>('monthly')
+  const [editPlanId, setEditPlanId] = useState<string>('')
+  const [editPayment, setEditPayment] = useState<'pearpay' | 'card' | 'balance'>('pearpay')
+  const [busy, setBusy] = useState(false)
+  const [message, setMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null)
+
+  const openManage = (sub: AccountSubscription) => {
+    setManagingId(sub.id)
+    setEditTerm(sub.term)
+    setEditPlanId(sub.planId)
+    setEditPayment(sub.paymentMethod)
+    setMessage(null)
+  }
+
+  const handleUpdatePlanOrTerm = async (sub: AccountSubscription) => {
+    setBusy(true)
+    setMessage(null)
+    try {
+      await updateSubscriptionPlanFn({
+        data: {
+          id: sub.id,
+          planId: editPlanId,
+          term: editTerm,
+        },
+      })
+      if (editPayment !== sub.paymentMethod) {
+        await updateSubscriptionPaymentFn({
+          data: {
+            id: sub.id,
+            paymentMethod: editPayment,
+          },
+        })
+      }
+      await router.invalidate()
+      setMessage({ text: 'Your payment term, plan, and payment method were updated successfully.', type: 'success' })
+    } catch {
+      setMessage({ text: 'Could not update subscription. Please try again.', type: 'error' })
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const handleCancel = async (sub: AccountSubscription) => {
+    if (!confirm(`Are you sure you want to cancel your ${getService(sub.serviceId)?.name || 'Pear'} subscription? You will retain access until ${fmtDate(new Date(sub.renewsAt))}.`)) {
+      return
+    }
+    setBusy(true)
+    setMessage(null)
+    try {
+      await cancelSubscriptionFn({ data: { id: sub.id } })
+      await router.invalidate()
+      setMessage({
+        text: `Your subscription will cancel on ${fmtDate(new Date(sub.renewsAt))}. You will not be charged again.`,
+        type: 'success',
+      })
+    } catch {
+      setMessage({ text: 'Could not cancel subscription. Try again in a moment.', type: 'error' })
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const handleReactivate = async (sub: AccountSubscription) => {
+    setBusy(true)
+    setMessage(null)
+    try {
+      await reactivateSubscriptionFn({ data: { id: sub.id } })
+      await router.invalidate()
+      setMessage({ text: 'Your subscription has been renewed and is now active.', type: 'success' })
+    } catch {
+      setMessage({ text: 'Could not reactivate subscription. Please try again.', type: 'error' })
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="space-y-8">
+      <Card
+        title="Your Subscriptions"
+        subtitle="Manage billing terms, switch plans, or cancel subscriptions on your Pear Account."
+        action={
+          <Link
+            to="/subscribe"
+            className="rounded-full bg-[#0071e3] px-4 py-1.5 text-[13px] font-semibold text-white hover:bg-[#0077ed]"
+          >
+            + Add Subscription
+          </Link>
+        }
+      >
+        {subscriptions.length === 0 ? (
+          <div className="py-8 text-center">
+            <p className="text-[15px] text-[#6e6e73]">You do not have any active Pear subscriptions right now.</p>
+            <div className="mt-4">
+              <Link
+                to="/subscribe"
+                className="inline-block rounded-full bg-[#0071e3] px-6 py-2.5 text-[14px] font-semibold text-white hover:bg-[#0077ed]"
+              >
+                Explore Pear Subscriptions
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-6">
+            {subscriptions.map((sub) => {
+              const service = getService(sub.serviceId)
+              const currentPlan = service?.plans.find((p) => p.id === sub.planId)
+              const isManaging = managingId === sub.id
+              const isCancelled = sub.status === 'cancelled'
+              const renewDate = fmtDate(new Date(sub.renewsAt))
+
+              return (
+                <div
+                  key={sub.id}
+                  className="rounded-[18px] border border-black/10 bg-white p-5 transition shadow-sm"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div className="flex items-start gap-4">
+                      {service && (
+                        <img
+                          src={cdn(service.image, 160)}
+                          alt={service.name}
+                          className="h-14 w-14 rounded-[12px] object-contain bg-[#f5f5f7] p-1.5"
+                        />
+                      )}
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <h3 className="text-[18px] font-semibold text-[#1d1d1f]">
+                            {service?.name || sub.serviceId}
+                          </h3>
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                              isCancelled
+                                ? 'bg-[#fff4e5] text-[#b25e00]'
+                                : 'bg-[#e8f5ec] text-[#1d8e3e]'
+                            }`}
+                          >
+                            {isCancelled ? `Cancels ${renewDate}` : 'Active'}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-[14px] text-[#6e6e73]">
+                          {currentPlan?.name || sub.planId} Plan · {formatPriceCents(sub.priceCents)} billed{' '}
+                          {sub.term}
+                        </p>
+                        <p className="mt-0.5 text-[12px] text-[#86868b]">
+                          {isCancelled ? 'Access expires' : 'Next renewal'}: {renewDate} · Billed to{' '}
+                          {sub.paymentMethod === 'pearpay'
+                            ? 'PearPay'
+                            : sub.paymentMethod === 'card'
+                              ? 'Credit Card'
+                              : 'Pear Account Balance'}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      {isCancelled ? (
+                        <button
+                          type="button"
+                          disabled={busy}
+                          onClick={() => handleReactivate(sub)}
+                          className="rounded-full bg-[#0071e3] px-4 py-1.5 text-[13px] font-semibold text-white hover:bg-[#0077ed] disabled:opacity-50"
+                        >
+                          Resume Subscription
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => (isManaging ? setManagingId(null) : openManage(sub))}
+                          className="rounded-full bg-[#f5f5f7] px-4 py-1.5 text-[13px] font-medium text-[#1d1d1f] hover:bg-black/5"
+                        >
+                          {isManaging ? 'Done' : 'Manage Terms ›'}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Interactive Management Panel */}
+                  {isManaging && service && (
+                    <div className="mt-6 border-t border-black/10 pt-6 space-y-6 bg-[#fbfbfd] -mx-5 -mb-5 p-6 rounded-b-[18px]">
+                      {message && (
+                        <div
+                          className={`rounded-[12px] p-3 text-[13px] ${
+                            message.type === 'success'
+                              ? 'bg-[#e8f5ec] text-[#1d8e3e]'
+                              : 'bg-[#fff2f2] text-[#e30000]'
+                          }`}
+                        >
+                          {message.text}
+                        </div>
+                      )}
+
+                      {/* Payment Term Selection */}
+                      <div>
+                        <h4 className="text-[14px] font-semibold text-[#1d1d1f]">Change Payment Term</h4>
+                        <p className="text-[12px] text-[#6e6e73]">
+                          Switch between paying monthly or annually.
+                        </p>
+
+                        <div className="mt-3 grid grid-cols-2 gap-3 max-w-md">
+                          <button
+                            type="button"
+                            onClick={() => setEditTerm('monthly')}
+                            className={`rounded-[12px] border p-3 text-left transition ${
+                              editTerm === 'monthly'
+                                ? 'border-[#0071e3] bg-white shadow-sm'
+                                : 'border-[#d2d2d7] bg-[#f5f5f7]'
+                            }`}
+                          >
+                            <span className="block text-[13px] font-semibold">Monthly</span>
+                            <span className="block text-[12px] text-[#6e6e73]">
+                              {formatPriceCents(
+                                (service.plans.find((p) => p.id === editPlanId) || currentPlan || service.plans[0])
+                                  .monthlyPriceCents,
+                              )}
+                              /month
+                            </span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => setEditTerm('annual')}
+                            className={`rounded-[12px] border p-3 text-left transition ${
+                              editTerm === 'annual'
+                                ? 'border-[#0071e3] bg-white shadow-sm'
+                                : 'border-[#d2d2d7] bg-[#f5f5f7]'
+                            }`}
+                          >
+                            <span className="block text-[13px] font-semibold">Annual</span>
+                            <span className="block text-[12px] text-[#6e6e73]">
+                              {formatPriceCents(
+                                (service.plans.find((p) => p.id === editPlanId) || currentPlan || service.plans[0])
+                                  .annualPriceCents,
+                              )}
+                              /year
+                            </span>
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Plan Tier Selection */}
+                      <div>
+                        <h4 className="text-[14px] font-semibold text-[#1d1d1f]">Change Plan Tier</h4>
+                        <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                          {service.plans.map((p) => {
+                            const isChosen = editPlanId === p.id
+                            const price = editTerm === 'annual' ? p.annualPriceCents : p.monthlyPriceCents
+                            return (
+                              <button
+                                key={p.id}
+                                type="button"
+                                onClick={() => setEditPlanId(p.id)}
+                                className={`rounded-[12px] border p-3 text-left transition ${
+                                  isChosen
+                                    ? 'border-[#0071e3] bg-white shadow-sm'
+                                    : 'border-[#d2d2d7] bg-[#f5f5f7]'
+                                }`}
+                              >
+                                <span className="block text-[14px] font-semibold">{p.name}</span>
+                                <span className="block text-[12px] text-[#6e6e73]">
+                                  {formatPriceCents(price)}/{editTerm === 'annual' ? 'yr' : 'mo'}
+                                </span>
+                                {p.storage && (
+                                  <span className="block text-[11px] text-[#86868b]">{p.storage}</span>
+                                )}
+                              </button>
+                            )
+                          })}
+                        </div>
+                      </div>
+
+                      {/* Payment Method */}
+                      <div>
+                        <h4 className="text-[14px] font-semibold text-[#1d1d1f]">Payment Method</h4>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {(['pearpay', 'card', 'balance'] as const).map((method) => (
+                            <button
+                              key={method}
+                              type="button"
+                              onClick={() => setEditPayment(method)}
+                              className={`rounded-full px-4 py-1.5 text-[12px] font-medium border transition ${
+                                editPayment === method
+                                  ? 'bg-[#0071e3] text-white border-[#0071e3]'
+                                  : 'bg-white text-[#1d1d1f] border-[#d2d2d7] hover:border-black'
+                              }`}
+                            >
+                              {method === 'pearpay'
+                                ? 'PearPay'
+                                : method === 'card'
+                                  ? 'Credit Card'
+                                  : 'Pear Account Balance'}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Action buttons */}
+                      <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-black/10">
+                        <div className="flex items-center gap-3">
+                          <button
+                            type="button"
+                            disabled={busy}
+                            onClick={() => handleUpdatePlanOrTerm(sub)}
+                            className="rounded-full bg-[#0071e3] px-5 py-2 text-[13px] font-semibold text-white hover:bg-[#0077ed] disabled:opacity-50"
+                          >
+                            {busy ? 'Saving…' : 'Save Changes'}
+                          </button>
+                          <button
+                            type="button"
+                            disabled={busy}
+                            onClick={() => setManagingId(null)}
+                            className="rounded-full bg-white px-4 py-2 text-[13px] font-medium text-[#1d1d1f] border border-[#d2d2d7] hover:bg-black/5"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+
+                        {!isCancelled && (
+                          <button
+                            type="button"
+                            disabled={busy}
+                            onClick={() => handleCancel(sub)}
+                            className="text-[13px] text-[#e30000] hover:underline"
+                          >
+                            Cancel Subscription
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        )}
+      </Card>
+
+      {/* Explore More Pear Subscriptions */}
+      <Card
+        title="More Services from Pear"
+        subtitle="Expand your Pear experience across music, originals, storage, and news."
+      >
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { id: 'pear-one', name: 'Pear One', tag: 'All-in-one bundle', price: '$19.95/mo', href: '/subscribe/pear-one' },
+            { id: 'pear-music', name: 'Pear Music', tag: '100M+ songs lossless', price: '$10.99/mo', href: '/subscribe/pear-music' },
+            { id: 'peartv', name: 'PearTV+', tag: '4K Pear Originals', price: '$9.99/mo', href: '/subscribe/peartv' },
+            { id: 'pearcloud', name: 'PearCloud Go', tag: 'Encrypted backup', price: '$2.99/mo', href: '/subscribe/pearcloud' },
+            { id: 'pearpodcasts', name: 'PearPodcasts+', tag: 'Ad-free shows', price: '$4.99/mo', href: '/subscribe/pearpodcasts' },
+            { id: 'pearnews', name: 'PearNews+', tag: '300+ magazines', price: '$12.99/mo', href: '/subscribe/pearnews' },
+            { id: 'pearbooks', name: 'PearBooks+', tag: 'eBooks & audiobooks', price: '$9.99/mo', href: '/subscribe/pearbooks' },
+            { id: 'upsmail', name: 'UPSMail Business', tag: 'Domain hosting', price: '$29.99/mo', href: '/subscribe/upsmail' },
+          ].map((item) => (
+            <Link
+              key={item.id}
+              to="/subscribe/$serviceId"
+              params={{ serviceId: item.id }}
+              className="flex flex-col justify-between rounded-[16px] border border-[#d2d2d7] p-4 transition hover:border-[#0071e3] hover:shadow-sm"
+            >
+              <div>
+                <p className="text-[15px] font-semibold text-[#1d1d1f]">{item.name}</p>
+                <p className="text-[12px] text-[#6e6e73]">{item.tag}</p>
+              </div>
+              <div className="mt-4 flex items-center justify-between pt-2 border-t border-black/5">
+                <span className="text-[12px] font-medium text-[#1d1d1f]">{item.price}</span>
+                <span className="text-[12px] font-semibold text-[#0066cc]">Subscribe ›</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </Card>
+    </div>
   )
 }

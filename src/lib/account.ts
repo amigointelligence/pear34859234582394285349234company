@@ -2,6 +2,7 @@ import { createMiddleware, createServerFn } from '@tanstack/react-start'
 import { getUser } from '@netlify/identity'
 import type { Order, OrderLine } from '../../db/schema'
 import { getBuyProduct } from '@/data/catalog'
+import { getAccountSubscriptions } from './subscriptions'
 
 export interface AccountUser {
   id: string
@@ -128,5 +129,6 @@ export const getAccountOverview = createServerFn({ method: 'GET' })
         }
       })
     }
-    return { user: context.user, orders, devices }
+    const subscriptions = await getAccountSubscriptions()
+    return { user: context.user, orders, devices, subscriptions }
   })

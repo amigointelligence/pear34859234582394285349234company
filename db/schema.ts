@@ -88,3 +88,28 @@ export const users = pgTable(
 
 export type UserRow = typeof users.$inferSelect
 
+/**
+ * Pear subscriptions table for managing services (Pear One, Music, TV+, Cloud, etc.)
+ */
+export const subscriptions = pgTable(
+  'subscriptions',
+  {
+    id: text().primaryKey(),
+    userId: text('user_id').notNull(),
+    userEmail: text('user_email').notNull(),
+    serviceId: text('service_id').notNull(),
+    planId: text('plan_id').notNull(),
+    term: text().notNull(), // 'monthly' | 'annual'
+    priceCents: integer('price_cents').notNull(),
+    status: text().notNull(), // 'active' | 'cancelled' | 'paused'
+    paymentMethod: text('payment_method').notNull(), // 'pearpay' | 'card' | 'balance'
+    startedAt: timestamp('started_at', { withTimezone: true }).defaultNow().notNull(),
+    renewsAt: timestamp('renews_at', { withTimezone: true }).notNull(),
+    cancelsAt: timestamp('cancels_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index('subscriptions_user_id_idx').on(t.userId), index('subscriptions_email_idx').on(t.userEmail)],
+)
+
+export type SubscriptionRow = typeof subscriptions.$inferSelect

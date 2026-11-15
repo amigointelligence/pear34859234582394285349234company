@@ -186,15 +186,6 @@ export const products: Array<Product> = [
     image: '/img/pear/72f1322d5b10.png',
   },
   {
-    id: 'pearpod-headphones',
-    name: 'PearPod Headphones',
-    category: 'audio-home',
-    tagline: 'Wired sound for every Pear.',
-    price: '$39',
-    buy: '/buy/pearpod-headphones',
-    image: '/img/pear/e1fe2fc6259a.png',
-  },
-  {
     id: 'magsnap-charger',
     name: 'MagSnap Charger',
     category: 'accessories',
@@ -238,6 +229,15 @@ export const products: Array<Product> = [
     buyLabel: 'View Pricing',
     image: '/assets/aistudio/Case_-_Group_f05c5bc7.png',
     isNew: true,
+  },
+  {
+    id: 'pearpod-headphones',
+    name: 'PearPod Headphones',
+    category: 'audio-home',
+    tagline: 'Wired sound for every Pear.',
+    price: '$39',
+    buy: '/buy/pearpod-headphones',
+    image: '/img/pear/e1fe2fc6259a.png',
   },
   {
     id: 'universal-disk-drive',
@@ -440,8 +440,10 @@ export const nav: Array<NavItem> = [
       {
         title: 'Entertainment & Services',
         links: [
-          { label: 'PearTV+', href: '/pearos/services' },
-          { label: 'Pear Music', href: '/pearos/services' },
+          { label: 'PearTV+', href: '/subscribe/peartv' },
+          { label: 'Pear Music', href: '/subscribe/pear-music' },
+          { label: 'Pear One', href: '/subscribe/pear-one' },
+          { label: 'All Subscriptions', href: '/subscribe' },
         ],
       },
     ],
@@ -458,6 +460,7 @@ export const nav: Array<NavItem> = [
           { label: 'pearOS 11', href: '/pearos' },
           { label: 'ChatNeo', href: '/pearos/chatneo' },
           { label: 'Services', href: '/pearos/services' },
+          { label: 'Subscriptions', href: '/subscribe' },
         ],
       },
       {
