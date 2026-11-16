@@ -31,7 +31,13 @@ const extra = [
 
 const shop = nav
   .filter((n) => ['pear', 'pad', 'phone', 'audio-home', 'pearos', 'accessories'].includes(n.id))
-  .map((n) => ({ title: n.label, links: n.groups![0].links }))
+  .map((n) => ({
+    title: n.label,
+    links:
+      n.id === 'pearos'
+        ? [...n.groups![0].links, { label: 'Developer', href: '/pearos/developer' }]
+        : n.groups![0].links,
+  }))
 
 export function Footer() {
   const columns = [...shop, ...extra]
