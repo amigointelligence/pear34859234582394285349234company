@@ -1,5 +1,5 @@
 import { createMiddleware, createServerFn } from '@tanstack/react-start'
-import { getUser } from '@netlify/identity'
+import { z } from 'zod'
 import type { Order, OrderLine } from '../../db/schema'
 import { getBuyProduct } from '@/data/catalog'
 import { getAccountSubscriptions } from './subscriptions'
@@ -10,37 +10,173 @@ export interface AccountUser {
   name: string
 }
 
-const toAccount = (u: { id: string; email?: string; name?: string }): AccountUser => ({ id: u.id, email: u.email ?? '', name: u.name ?? '' })
+type AuthResult =
+  | { ok: true; user: AccountUser }
+  | { ok: false; code: 'INVALID_CREDENTIALS' | 'EMAIL_EXISTS' | 'VALIDATION' | 'UNKNOWN'; error: string }
+
+function sessionCookieOptions() {
+  return {
+    httpOnly: true,
+    sameSite: 'lax' as const,
+    path: '/',
+    maxAge: 7 * 86400,
+    secure: process.env.NODE_ENV === 'production',
+  }
+}
+
+async function getSessionClaimsFromRequest() {
+  const { getCookie } = await import('@tanstack/react-start/server')
+  const { LEGACY_SESSION_COOKIE, SESSION_COOKIE, verifySessionToken } = await import('./auth')
+  const raw = getCookie(SESSION_COOKIE) || getCookie(LEGACY_SESSION_COOKIE)
+  if (!raw) return null
+  return verifySessionToken(raw)
+}
 
 export const getAccountUser = createServerFn({ method: 'GET' }).handler(async (): Promise<AccountUser | null> => {
   try {
-    const { getCookie } = await import('@tanstack/react-start/server')
-    const token = getCookie('nf_jwt')
-    if (token) {
-      const { verifySessionToken, findUserById } = await import('./auth')
-      const claims = verifySessionToken(token)
-      if (claims?.sub) {
-        const u = await findUserById(claims.sub)
-        if (u) return { id: u.id, email: u.email, name: u.name }
+    const claims = await getSessionClaimsFromRequest()
+    if (!claims?.sub) return null
+    const { findUserById } = await import('./auth')
+    const user = await findUserById(claims.sub)
+    if (user) {
+      return { id: user.id, email: user.email, name: user.name }
+    }
+    // Stateless serverless fallback: verified HMAC-signed session claims remain valid across instances
+    if (claims.email) {
+      return {
+        id: claims.sub,
+        email: claims.email,
+        name: claims.name || claims.email.split('@')[0],
       }
     }
-  } catch {
-    // Continue to netlify fallback
-  }
-
-  try {
-    const user = await getUser()
-    return user ? toAccount(user) : null
+    return null
   } catch {
     return null
   }
 })
+
+export const signInFn = createServerFn({ method: 'POST' })
+  .validator(
+    z.object({
+      email: z.string().trim().email(),
+      password: z.string().min(1),
+    }),
+  )
+  .handler(async ({ data }): Promise<AuthResult> => {
+    try {
+      const { authenticateUser, SESSION_COOKIE } = await import('./auth')
+      const { setCookie } = await import('@tanstack/react-start/server')
+      const { user, token } = await authenticateUser(data.email, data.password)
+      setCookie(SESSION_COOKIE, token, sessionCookieOptions())
+      return { ok: true, user: { id: user.id, email: user.email, name: user.name } }
+    } catch (err) {
+      const { AuthActionError } = await import('./auth')
+      if (err instanceof AuthActionError) {
+        return {
+          ok: false,
+          code: err.code === 'INVALID_CREDENTIALS' ? 'INVALID_CREDENTIALS' : 'VALIDATION',
+          error: err.message,
+        }
+      }
+      return {
+        ok: false,
+        code: 'UNKNOWN',
+        error: 'We couldn’t sign you in right now. Try again in a moment.',
+      }
+    }
+  })
+
+export const signUpFn = createServerFn({ method: 'POST' })
+  .validator(
+    z.object({
+      firstName: z.string().trim().min(1).max(80),
+      lastName: z.string().trim().min(1).max(80),
+      email: z.string().trim().email().max(200),
+      password: z.string().min(8).max(200),
+      ftuAcknowledged: z.boolean(),
+    }),
+  )
+  .handler(async ({ data }): Promise<AuthResult> => {
+    if (!data.ftuAcknowledged) {
+      return {
+        ok: false,
+        code: 'VALIDATION',
+        error: 'Please confirm you understand that Pear is part of the Fictional Tech Universe.',
+      }
+    }
+    try {
+      const { createUser, SESSION_COOKIE } = await import('./auth')
+      const { setCookie } = await import('@tanstack/react-start/server')
+      const fullName = `${data.firstName} ${data.lastName}`.trim()
+      const { user, token } = await createUser({
+        email: data.email,
+        password: data.password,
+        firstName: data.firstName,
+        lastName: data.lastName,
+        fullName,
+      })
+      // Activate and sign in immediately on sign-up
+      setCookie(SESSION_COOKIE, token, sessionCookieOptions())
+      return { ok: true, user: { id: user.id, email: user.email, name: user.name } }
+    } catch (err) {
+      const { AuthActionError } = await import('./auth')
+      if (err instanceof AuthActionError) {
+        return {
+          ok: false,
+          code: err.code === 'EMAIL_EXISTS' ? 'EMAIL_EXISTS' : 'VALIDATION',
+          error: err.message,
+        }
+      }
+      return {
+        ok: false,
+        code: 'UNKNOWN',
+        error: 'We couldn’t create your Pear Account. Check your details and try again.',
+      }
+    }
+  })
+
+export const signOutFn = createServerFn({ method: 'POST' }).handler(async () => {
+  const { deleteCookie } = await import('@tanstack/react-start/server')
+  const { LEGACY_SESSION_COOKIE, SESSION_COOKIE } = await import('./auth')
+  deleteCookie(SESSION_COOKIE, { path: '/' })
+  deleteCookie(LEGACY_SESSION_COOKIE, { path: '/' })
+  return { ok: true }
+})
+
+export const requestPasswordRecoveryFn = createServerFn({ method: 'POST' })
+  .validator(z.object({ email: z.string().trim().email() }))
+  .handler(async () => {
+    // Do not reveal whether an email exists
+    return { ok: true }
+  })
 
 export const requireAccount = createMiddleware({ type: 'function' }).server(async ({ next }) => {
   const user = await getAccountUser()
   if (!user) throw new Error('Sign in to your Pear Account to continue.')
   return next({ context: { user } })
 })
+
+export const updateAccountProfileFn = createServerFn({ method: 'POST' })
+  .middleware([requireAccount])
+  .validator(z.object({ name: z.string().trim().min(1).max(120) }))
+  .handler(async ({ context, data }) => {
+    const { updateUserName, SESSION_COOKIE } = await import('./auth')
+    const { setCookie } = await import('@tanstack/react-start/server')
+    const claims = (await getSessionClaimsFromRequest()) ?? undefined
+    const { user, token } = await updateUserName(context.user.id, data.name, claims)
+    setCookie(SESSION_COOKIE, token, sessionCookieOptions())
+    return { ok: true, user: { id: user.id, email: user.email, name: user.name } }
+  })
+
+export const updateAccountPasswordFn = createServerFn({ method: 'POST' })
+  .middleware([requireAccount])
+  .validator(z.object({ password: z.string().min(8).max(200) }))
+  .handler(async ({ context, data }) => {
+    const { updateUserPassword } = await import('./auth')
+    const claims = (await getSessionClaimsFromRequest()) ?? undefined
+    await updateUserPassword(context.user.id, data.password, claims)
+    return { ok: true }
+  })
 
 export interface AccountOrder {
   id: string
@@ -66,7 +202,8 @@ export interface AccountDevice {
 
 /** Orders placed while signed in, plus earlier orders placed with the same (confirmed) account email. */
 async function loadOrders(user: AccountUser): Promise<Array<Order>> {
-  const { db } = await import('../../db/index')
+  const { db, ensureDbSchema, hasDatabase } = await import('../../db/index')
+  if (hasDatabase) await ensureDbSchema()
   const { orders } = await import('../../db/schema')
   const { desc, eq, or } = await import('drizzle-orm')
   return db

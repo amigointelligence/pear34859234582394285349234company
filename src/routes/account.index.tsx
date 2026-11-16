@@ -11,10 +11,18 @@ import {
 } from 'lucide-react'
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { z } from 'zod'
-import { logout, updateUser } from '@netlify/identity'
 import { FtuNotice } from '@/components/FtuNotice'
 import { usd } from '@/data/catalog'
-import { getAccountOverview, getAccountUser, type AccountDevice, type AccountOrder } from '@/lib/account'
+import {
+  getAccountOverview,
+  getAccountUser,
+  signOutFn,
+  updateAccountPasswordFn,
+  updateAccountProfileFn,
+  type AccountDevice,
+  type AccountOrder,
+} from '@/lib/account'
+import { useIdentity } from '@/lib/identity'
 import { formatPriceCents, getService } from '@/data/subscriptions'
 import {
   cancelSubscriptionFn,
@@ -59,10 +67,12 @@ function AccountPage() {
   const { tab = 'overview' } = Route.useSearch()
   const router = useRouter()
   const navigate = Route.useNavigate()
+  const { setUser } = useIdentity()
 
   const signOut = async () => {
     try {
-      await logout()
+      await signOutFn()
+      setUser(null)
     } finally {
       await router.invalidate()
       await router.navigate({ to: '/account/sign-in', search: {} })
@@ -353,6 +363,7 @@ function Info({ k, v }: { k: string; v: ReactNode }) {
 
 function Personal({ name, email }: { name: string; email: string }) {
   const router = useRouter()
+  const { setUser } = useIdentity()
   const [state, setState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
   const save = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -360,7 +371,8 @@ function Personal({ name, email }: { name: string; email: string }) {
     if (!full) return
     setState('saving')
     try {
-      await updateUser({ data: { full_name: full } })
+      const res = await updateAccountProfileFn({ data: { name: full } })
+      setUser(res.user)
       await router.invalidate()
       setState('saved')
     } catch {
@@ -400,7 +412,7 @@ function Security() {
     if (pw !== String(f.get('confirm') ?? '')) return (setState('error'), setMsg('The passwords don’t match.'))
     setState('saving')
     try {
-      await updateUser({ password: pw })
+      await updateAccountPasswordFn({ data: { password: pw } })
       form.reset()
       setState('saved')
     } catch {

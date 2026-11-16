@@ -1,10 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "tanstack-start",
-  "rewrites": [
-    {
-      "source": "/.netlify/identity/:path*",
-      "destination": "https://pearcompany.netlify.app/.netlify/identity/:path*"
-    }
-  ]
+  "framework": "tanstack-start"
 }

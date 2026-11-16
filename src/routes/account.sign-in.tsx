@@ -2,9 +2,10 @@ import { Link, createFileRoute, useRouter } from '@tanstack/react-router'
 import { ArrowRight, Loader2 } from 'lucide-react'
 import { useRef, useState, type FormEvent } from 'react'
 import { z } from 'zod'
-import { AuthError, login, requestPasswordRecovery } from '@netlify/identity'
 import { FtuNotice } from '@/components/FtuNotice'
 import { Logo } from '@/components/Logo'
+import { requestPasswordRecoveryFn, signInFn } from '@/lib/account'
+import { useIdentity } from '@/lib/identity'
 
 export const Route = createFileRoute('/account/sign-in')({
   validateSearch: z.object({ redirect: z.string().optional() }),
@@ -17,6 +18,7 @@ const safeRedirect = (r?: string) => (r && r.startsWith('/') && !r.startsWith('/
 
 function SignIn() {
   const router = useRouter()
+  const { setUser } = useIdentity()
   const { redirect } = Route.useSearch()
   const [step, setStep] = useState<'email' | 'password' | 'forgot-sent'>('email')
   const [email, setEmail] = useState('')
@@ -37,18 +39,17 @@ function SignIn() {
     if (!password) return
     setBusy(true)
     try {
-      await login(email.trim(), password)
+      const res = await signInFn({ data: { email: email.trim(), password } })
+      if (!res.ok) {
+        setError(res.error)
+        setBusy(false)
+        return
+      }
+      setUser(res.user)
       await router.invalidate()
       await router.navigate({ href: safeRedirect(redirect) })
-    } catch (err) {
-      const status = err instanceof AuthError ? err.status : undefined
-      setError(
-        status === 400 || status === 401 || status === 422
-          ? 'Your Pear Account email or password was incorrect.'
-          : /confirm/i.test(err instanceof Error ? err.message : '')
-            ? 'Confirm your email first. Check your inbox for the link we sent.'
-            : 'We couldn’t sign you in right now. Try again in a moment.',
-      )
+    } catch {
+      setError('We couldn’t sign you in right now. Try again in a moment.')
       setBusy(false)
     }
   }
@@ -57,7 +58,7 @@ function SignIn() {
     if (!/^\S+@\S+\.\S+$/.test(email)) return setError('Enter your email address first.')
     setBusy(true)
     try {
-      await requestPasswordRecovery(email.trim())
+      await requestPasswordRecoveryFn({ data: { email: email.trim() } })
     } catch {
       /* Don't reveal whether the account exists */
     }

@@ -1,9 +1,9 @@
 import { Link, createFileRoute, useRouter } from '@tanstack/react-router'
-import { MailCheck } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
-import { AuthError, signup } from '@netlify/identity'
 import { FtuNotice } from '@/components/FtuNotice'
 import { Logo } from '@/components/Logo'
+import { signUpFn } from '@/lib/account'
+import { useIdentity } from '@/lib/identity'
 
 export const Route = createFileRoute('/account/create')({
   head: () => ({ meta: [{ title: 'Create Your Pear Account' }] }),
@@ -12,9 +12,9 @@ export const Route = createFileRoute('/account/create')({
 
 function CreateAccount() {
   const router = useRouter()
+  const { setUser } = useIdentity()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [sentTo, setSentTo] = useState<string | null>(null)
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -27,35 +27,27 @@ function CreateAccount() {
     if (!f.get('ftu')) return setError('Please confirm you understand that Pear is part of the Fictional Tech Universe.')
     setBusy(true)
     try {
-      const fullName = `${v('firstName')} ${v('lastName')}`.trim()
-      const user = await signup(v('email'), password, { full_name: fullName, first_name: v('firstName'), last_name: v('lastName'), ftu_acknowledged: true })
-      if (user.confirmedAt) {
-        await router.invalidate()
-        await router.navigate({ to: '/account' })
-      } else {
-        setSentTo(v('email'))
+      const res = await signUpFn({
+        data: {
+          firstName: v('firstName'),
+          lastName: v('lastName'),
+          email: v('email'),
+          password,
+          ftuAcknowledged: Boolean(f.get('ftu')),
+        },
+      })
+      if (!res.ok) {
+        setError(res.error)
+        return
       }
-    } catch (err) {
-      const msg = err instanceof AuthError ? err.message : ''
-      setError(/already|registered|exists/i.test(msg) ? 'A Pear Account already exists for this email. Try signing in.' : 'We couldn’t create your Pear Account. Check your details and try again.')
+      setUser(res.user)
+      await router.invalidate()
+      await router.navigate({ to: '/account' })
+    } catch {
+      setError('We couldn’t create your Pear Account. Check your details and try again.')
     } finally {
       setBusy(false)
     }
-  }
-
-  if (sentTo) {
-    return (
-      <div className="px-6 pt-20 pb-32 text-center">
-        <MailCheck className="mx-auto h-12 w-12 text-[#0071e3]" />
-        <h1 className="mt-5 text-[32px] font-semibold tracking-tight">Verify your email address.</h1>
-        <p className="mx-auto mt-3 max-w-md text-[17px] text-[#6e6e73]">
-          We sent a link to <span className="font-semibold text-[#1d1d1f]">{sentTo}</span>. Open it to finish creating your Pear Account, then sign in.
-        </p>
-        <Link to="/account/sign-in" className="mt-8 inline-block rounded-[12px] bg-[#0071e3] px-8 py-3.5 text-[17px] text-white hover:bg-[#0077ed]">
-          Go to Sign In
-        </Link>
-      </div>
-    )
   }
 
   return (
