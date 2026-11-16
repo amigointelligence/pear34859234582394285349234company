@@ -1,31 +1,22 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import {
   ArrowLeft,
-  BookOpen,
   Check,
   CheckCircle2,
-  Cloud,
   CreditCard,
-  Headphones,
   Info,
-  Layers,
   Lock,
-  Mail,
-  Music,
-  Newspaper,
-  ShieldCheck,
   Sparkles,
-  Tv,
 } from 'lucide-react'
 import { useState } from 'react'
 import { FtuNotice } from '@/components/FtuNotice'
+import { ServiceIcon } from '@/components/ServiceIcon'
 import {
   calculateAnnualDiscount,
   formatPriceCents,
   getService,
 } from '@/data/subscriptions'
 import { getAccountSubscriptions, subscribeServiceFn, type AccountSubscription } from '@/lib/subscriptions'
-import { cdn } from '@/lib/img'
 
 export const Route = createFileRoute('/subscribe/$serviceId')({
   loader: async ({ params }) => {
@@ -49,18 +40,6 @@ export const Route = createFileRoute('/subscribe/$serviceId')({
   component: ServiceSubscribePage,
 })
 
-const iconMap = {
-  Layers,
-  Music,
-  Tv,
-  Cloud,
-  Headphones,
-  Newspaper,
-  BookOpen,
-  Mail,
-  ShieldCheck,
-}
-
 function ServiceSubscribePage() {
   const { service, existing } = Route.useLoaderData()
 
@@ -78,7 +57,6 @@ function ServiceSubscribePage() {
   const selectedPlan = service.plans.find((p) => p.id === selectedPlanId) || defaultPlan
   const activePriceCents = term === 'annual' ? selectedPlan.annualPriceCents : selectedPlan.monthlyPriceCents
   const discount = calculateAnnualDiscount(selectedPlan.monthlyPriceCents, selectedPlan.annualPriceCents)
-  const Icon = iconMap[service.iconName] || Layers
 
   const handleSubscribe = async () => {
     setIsSubmitting(true)
@@ -127,7 +105,10 @@ function ServiceSubscribePage() {
           <div className="mt-8 rounded-[20px] bg-white p-6 text-left shadow-sm border border-black/5 space-y-4">
             <div className="flex items-center justify-between pb-4 border-b border-black/5">
               <span className="text-[14px] text-[#6e6e73]">Service</span>
-              <span className="font-semibold text-[15px]">{service.name}</span>
+              <span className="flex items-center gap-2 font-semibold text-[15px]">
+                <ServiceIcon serviceId={service.id} image={service.image} name={service.name} className="h-6 w-6" decorative />
+                {service.name}
+              </span>
             </div>
             <div className="flex items-center justify-between pb-4 border-b border-black/5">
               <span className="text-[14px] text-[#6e6e73]">Plan Tier</span>
@@ -182,7 +163,8 @@ function ServiceSubscribePage() {
           >
             <ArrowLeft className="h-4 w-4" /> All Subscriptions
           </Link>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
+            <ServiceIcon serviceId={service.id} image={service.image} name={service.name} className="h-6 w-6 ring-1 ring-black/10" decorative />
             <span className="text-[14px] font-semibold">{service.name}</span>
             <span className="text-[12px] text-[#6e6e73]">
               From {formatPriceCents(term === 'annual' ? defaultPlan.annualPriceCents : defaultPlan.monthlyPriceCents)}/
@@ -216,12 +198,13 @@ function ServiceSubscribePage() {
         {/* Hero Section */}
         <section className="grid gap-8 rounded-[24px] bg-white p-8 md:grid-cols-[1fr_1fr] md:p-12 shadow-sm border border-black/5 items-center">
           <div>
-            <div
-              className="inline-grid h-14 w-14 place-items-center rounded-[16px] text-white"
-              style={{ backgroundColor: service.accentColor }}
-            >
-              <Icon className="h-8 w-8" />
-            </div>
+            <ServiceIcon
+              serviceId={service.id}
+              image={service.image}
+              name={service.name}
+              className="h-14 w-14 shadow-sm ring-1 ring-black/5"
+              decorative
+            />
             <h1 className="mt-4 text-[34px] font-semibold tracking-tight md:text-[46px]">{service.name}</h1>
             <p className="mt-2 text-[18px] text-[#6e6e73] leading-relaxed">{service.tagline}</p>
             <p className="mt-4 text-[15px] text-[#6e6e73] leading-relaxed">{service.description}</p>
@@ -242,10 +225,11 @@ function ServiceSubscribePage() {
           </div>
 
           <div className="flex justify-center">
-            <img
-              src={cdn(service.image, 600)}
-              alt={service.name}
-              className="max-h-[320px] w-auto object-contain rounded-2xl drop-shadow-lg"
+            <ServiceIcon
+              serviceId={service.id}
+              image={service.image}
+              name={service.name}
+              className="h-52 w-52 md:h-64 md:w-64 shadow-xl ring-1 ring-black/5"
             />
           </div>
         </section>

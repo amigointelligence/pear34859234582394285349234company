@@ -1,27 +1,18 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import {
-  BookOpen,
   Check,
-  Cloud,
   CreditCard,
-  Headphones,
   HelpCircle,
-  Layers,
-  Mail,
-  Music,
-  Newspaper,
-  ShieldCheck,
   Sparkles,
-  Tv,
 } from 'lucide-react'
 import { useState } from 'react'
 import { FtuNotice } from '@/components/FtuNotice'
+import { ServiceIcon } from '@/components/ServiceIcon'
 import {
   calculateAnnualDiscount,
   formatPriceCents,
   getAllServices,
 } from '@/data/subscriptions'
-import { cdn } from '@/lib/img'
 
 export const Route = createFileRoute('/subscribe/')({
   head: () => ({
@@ -37,17 +28,14 @@ export const Route = createFileRoute('/subscribe/')({
   component: SubscriptionsCatalogPage,
 })
 
-const iconMap = {
-  Layers,
-  Music,
-  Tv,
-  Cloud,
-  Headphones,
-  Newspaper,
-  BookOpen,
-  Mail,
-  ShieldCheck,
-}
+const bundledServiceIds = [
+  'pear-music',
+  'peartv',
+  'pearcloud',
+  'pearpodcasts',
+  'pearnews',
+  'pearbooks',
+]
 
 function SubscriptionsCatalogPage() {
   const [term, setTerm] = useState<'monthly' | 'annual'>('monthly')
@@ -110,7 +98,16 @@ function SubscriptionsCatalogPage() {
               <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-[12px] font-semibold text-white/90 backdrop-blur-md">
                 <Sparkles className="h-3.5 w-3.5 text-[#0071e3]" /> The All-In-One Bundle
               </div>
-              <h2 className="mt-4 text-[32px] font-semibold tracking-tight md:text-[44px]">Pear One</h2>
+              <div className="mt-4 flex items-center gap-4">
+                <ServiceIcon
+                  serviceId={pearOne.id}
+                  image={pearOne.image}
+                  name={pearOne.name}
+                  className="h-14 w-14 shadow-lg ring-2 ring-white/15"
+                  decorative
+                />
+                <h2 className="text-[32px] font-semibold tracking-tight md:text-[44px]">Pear One</h2>
+              </div>
               <p className="mt-2 text-[17px] text-white/80 leading-relaxed">{pearOne.tagline}</p>
               <p className="mt-4 text-[14px] text-white/70">
                 Bundles Pear Music, PearTV+, PearPodcasts+, PearNews+, PearBooks+, and PearCloud storage into one simple
@@ -160,12 +157,35 @@ function SubscriptionsCatalogPage() {
               </div>
             </div>
 
-            <div className="flex justify-center">
-              <img
-                src={cdn(pearOne.image, 600)}
-                alt="Pear One Services"
-                className="max-h-[340px] w-auto object-contain rounded-2xl drop-shadow-2xl"
+            <div className="flex flex-col items-center justify-center gap-6">
+              <ServiceIcon
+                serviceId={pearOne.id}
+                image={pearOne.image}
+                name="Pear One"
+                className="h-44 w-44 md:h-52 md:w-52 shadow-2xl ring-4 ring-white/10"
               />
+              <div className="flex flex-wrap items-center justify-center gap-3 rounded-2xl bg-white/[0.06] px-4 py-3 border border-white/10">
+                {bundledServiceIds.map((id) => {
+                  const b = services.find((s) => s.id === id)
+                  if (!b) return null
+                  return (
+                    <Link
+                      key={id}
+                      to="/subscribe/$serviceId"
+                      params={{ serviceId: id }}
+                      title={b.name}
+                      className="transition hover:scale-110"
+                    >
+                      <ServiceIcon
+                        serviceId={b.id}
+                        image={b.image}
+                        name={b.name}
+                        className="h-9 w-9 shadow-md ring-1 ring-white/15"
+                      />
+                    </Link>
+                  )
+                })}
+              </div>
             </div>
           </div>
         </section>
@@ -190,7 +210,6 @@ function SubscriptionsCatalogPage() {
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {standalone.map((s) => {
-              const Icon = iconMap[s.iconName] || Layers
               const primaryPlan = s.plans.find((p) => p.popular) || s.plans[0]
               const price = term === 'annual' ? primaryPlan.annualPriceCents : primaryPlan.monthlyPriceCents
               const discount = calculateAnnualDiscount(primaryPlan.monthlyPriceCents, primaryPlan.annualPriceCents)
@@ -202,12 +221,13 @@ function SubscriptionsCatalogPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <div
-                        className="grid h-12 w-12 place-items-center rounded-[14px] text-white"
-                        style={{ backgroundColor: s.accentColor }}
-                      >
-                        <Icon className="h-6 w-6" />
-                      </div>
+                      <ServiceIcon
+                        serviceId={s.id}
+                        image={s.image}
+                        name={s.name}
+                        className="h-12 w-12 shadow-sm ring-1 ring-black/5"
+                        decorative
+                      />
                       {s.trialDays > 0 ? (
                         <span className="text-[12px] font-semibold text-[#0071e3] bg-[#eef5ff] px-2.5 py-1 rounded-full">
                           {s.trialDays}-day free trial

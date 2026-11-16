@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" width="720" height="720" role="img" aria-label="PearCare+ Protection">
+  <circle cx="360" cy="360" r="267" fill="#1d8e3e" />
+  <!-- Shield silhouette -->
+  <path
+    d="M360 206 L468 248 V348 C468 424, 419 484, 360 510 C301 484, 252 424, 252 348 V248 Z"
+    fill="#ffffff"
+  />
+  <!-- Green cross inside shield -->
+  <path
+    d="M346 294 H374 V334 H414 V362 H374 V402 H346 V362 H306 V334 H346 Z"
+    fill="#1d8e3e"
+  />
+</svg>

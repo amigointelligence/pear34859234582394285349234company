@@ -134,7 +134,7 @@ export const services: ServiceSubscription[] = [
     description: 'Immerse yourself in over 100 million songs in high-resolution lossless audio. Sing along with real-time lyrics, discover human-curated playlists, and download tracks for offline listening.',
     iconName: 'Music',
     image: '/img/pear/e04bfe729967.png',
-    accentColor: '#fa2d48',
+    accentColor: '#ff3131',
     trialDays: 30,
     bundledInPearOne: true,
     highlights: [
@@ -217,8 +217,8 @@ export const services: ServiceSubscription[] = [
     category: 'Entertainment',
     description: 'Watch critically acclaimed Pear Original series, blockbuster feature films, groundbreaking documentaries, and family entertainment in pristine 4K HDR with Spatial Audio.',
     iconName: 'Tv',
-    image: '/img/pear/sound-in-colour.png',
-    accentColor: '#1d1d1f',
+    image: '/img/pear/peartv-service.svg',
+    accentColor: '#111113',
     trialDays: 7,
     bundledInPearOne: true,
     highlights: [
@@ -285,7 +285,7 @@ export const services: ServiceSubscription[] = [
     description: 'Keep your photos, documents, notes, and full device backups secure and automatically updated across all your Pear devices. Built from the ground up with zero-knowledge end-to-end encryption.',
     iconName: 'Cloud',
     image: '/img/pear/86a1faed1e50.png',
-    accentColor: '#0071e3',
+    accentColor: '#38b6ff',
     trialDays: 30,
     bundledInPearOne: true,
     highlights: [
@@ -388,7 +388,7 @@ export const services: ServiceSubscription[] = [
     description: 'Experience premium podcast channels from top creators and newsrooms. Enjoy ad-free listening, subscriber-only bonus episodes, archive access, and early premieres.',
     iconName: 'Headphones',
     image: '/img/pear/6df5663264e8.png',
-    accentColor: '#b150e2',
+    accentColor: '#8c52ff',
     trialDays: 14,
     bundledInPearOne: true,
     highlights: [
@@ -451,7 +451,7 @@ export const services: ServiceSubscription[] = [
     description: 'Unlock full digital access to hundreds of leading newspapers and premier magazines. Read cover-to-cover issues, listen to professionally narrated audio articles, and track live updates.',
     iconName: 'Newspaper',
     image: '/img/pear/7a6a5be46cdb.png',
-    accentColor: '#e0284f',
+    accentColor: '#ff5757',
     trialDays: 30,
     bundledInPearOne: true,
     highlights: [
@@ -514,7 +514,7 @@ export const services: ServiceSubscription[] = [
     description: 'Dive into bestselling eBooks and captivating audiobooks in one place. Switch seamlessly between reading on your PearPad and listening on your AirBuds with WhisperSync.',
     iconName: 'BookOpen',
     image: '/img/pear/218cad33d216.png',
-    accentColor: '#e86a17',
+    accentColor: '#ff914d',
     trialDays: 14,
     bundledInPearOne: true,
     highlights: [
@@ -577,7 +577,7 @@ export const services: ServiceSubscription[] = [
     description: 'Deploy private, zero-tracking email servers on your custom domain. Engineered with quantum-resistant encryption, zero advertising surveillance, and lightning-fast pearOS sync.',
     iconName: 'Mail',
     image: '/img/pear/fe29e119e8fb.png',
-    accentColor: '#34a853',
+    accentColor: '#38b6ff',
     trialDays: 14,
     highlights: [
       'Custom domain support with automated DNS configuration',
@@ -642,7 +642,7 @@ export const services: ServiceSubscription[] = [
     category: 'Support & Security',
     description: 'Keep your Pear investments safeguarded against accidental drops, spills, and hardware failures. Enjoy unlimited incident repairs with zero service fee deductible on eligible screen repairs.',
     iconName: 'ShieldCheck',
-    image: '/img/pear/sound-in-colour.png',
+    image: '/img/pear/pearcare-service.svg',
     accentColor: '#1d8e3e',
     trialDays: 0,
     highlights: [

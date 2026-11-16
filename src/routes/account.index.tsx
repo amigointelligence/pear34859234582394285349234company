@@ -12,6 +12,7 @@ import {
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { z } from 'zod'
 import { FtuNotice } from '@/components/FtuNotice'
+import { ServiceIcon } from '@/components/ServiceIcon'
 import { usd } from '@/data/catalog'
 import {
   getAccountOverview,
@@ -183,14 +184,21 @@ function Overview({
           }
         >
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <p className="text-[17px] font-semibold text-[#1d1d1f]">
-                {getService(subscriptions[0].serviceId)?.name} ({subscriptions[0].planId})
-              </p>
-              <p className="text-[14px] text-[#6e6e73]">
-                {formatPriceCents(subscriptions[0].priceCents)} billed {subscriptions[0].term} · Next renewal{' '}
-                {fmtDate(new Date(subscriptions[0].renewsAt))}
-              </p>
+            <div className="flex items-center gap-3.5">
+              <ServiceIcon
+                serviceId={subscriptions[0].serviceId}
+                className="h-11 w-11 shadow-sm ring-1 ring-black/5"
+                decorative
+              />
+              <div>
+                <p className="text-[17px] font-semibold text-[#1d1d1f]">
+                  {getService(subscriptions[0].serviceId)?.name} ({subscriptions[0].planId})
+                </p>
+                <p className="text-[14px] text-[#6e6e73]">
+                  {formatPriceCents(subscriptions[0].priceCents)} billed {subscriptions[0].term} · Next renewal{' '}
+                  {fmtDate(new Date(subscriptions[0].renewsAt))}
+                </p>
+              </div>
             </div>
             <button
               onClick={() => go('subscriptions')}
@@ -557,10 +565,11 @@ function Subscriptions({ subscriptions }: { subscriptions: Array<AccountSubscrip
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className="flex items-start gap-4">
                       {service && (
-                        <img
-                          src={cdn(service.image, 160)}
-                          alt={service.name}
-                          className="h-14 w-14 rounded-[12px] object-contain bg-[#f5f5f7] p-1.5"
+                        <ServiceIcon
+                          serviceId={service.id}
+                          image={service.image}
+                          name={service.name}
+                          className="h-14 w-14 shadow-sm ring-1 ring-black/5"
                         />
                       )}
                       <div>
@@ -798,6 +807,12 @@ function Subscriptions({ subscriptions }: { subscriptions: Array<AccountSubscrip
               className="flex flex-col justify-between rounded-[16px] border border-[#d2d2d7] p-4 transition hover:border-[#0071e3] hover:shadow-sm"
             >
               <div>
+                <ServiceIcon
+                  serviceId={item.id}
+                  name={item.name}
+                  className="h-10 w-10 mb-3 shadow-sm ring-1 ring-black/5"
+                  decorative
+                />
                 <p className="text-[15px] font-semibold text-[#1d1d1f]">{item.name}</p>
                 <p className="text-[12px] text-[#6e6e73]">{item.tag}</p>
               </div>

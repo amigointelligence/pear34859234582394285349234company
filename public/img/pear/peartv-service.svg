@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" width="720" height="720" role="img" aria-label="PearTV+">
+  <circle cx="360" cy="360" r="267" fill="#111113" />
+  <!-- Pear silhouette (matches pearOS TV app icon) -->
+  <g transform="translate(178, 255) scale(1.02)" fill="#ffffff">
+    <!-- Stem -->
+    <path d="M58 24 C59 10, 68 2, 79 0 C81 0, 82 2, 80 4 C72 8, 67 16, 65 26 Z" />
+    <!-- Leaf -->
+    <path d="M67 22 C79 12, 99 14, 108 26 C95 34, 77 32, 67 22 Z" />
+    <!-- Body -->
+    <path d="M60 32 C41 32, 30 50, 28 74 C26 98, 8 118, 8 148 C8 182, 31 204, 62 204 C95 204, 116 180, 116 146 C116 116, 98 96, 94 72 C91 49, 79 32, 60 32 Z" />
+  </g>
+  <!-- TV+ wordmark -->
+  <text
+    x="312"
+    y="412"
+    fill="#ffffff"
+    font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif"
+    font-size="146"
+    font-weight="700"
+    letter-spacing="-5"
+  >TV</text>
+  <path d="M510 318 h16 v-16 h12 v16 h16 v12 h-16 v16 h-12 v-16 h-16 z" fill="#ffffff" />
+</svg>
