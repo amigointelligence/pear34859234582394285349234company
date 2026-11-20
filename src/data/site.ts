@@ -19,6 +19,7 @@ export interface Product {
   /** In-site buy page. Omitted for products no longer sold. */
   buy?: string
   buyLabel?: string
+  availability?: string
   image: string
   isNew?: boolean
 }
@@ -202,7 +203,8 @@ export const products: Array<Product> = [
     price: '$499',
     href: '/audio-home/pear-tv',
     buy: '/buy/pear-tv',
-    buyLabel: 'View Pricing',
+    buyLabel: 'Pre-order',
+    availability: 'Purchase starting November 30',
     image: '/img/pear/pear-tv-hero.png',
     isNew: true,
   },
@@ -214,7 +216,8 @@ export const products: Array<Product> = [
     price: '$499',
     href: '/audio-home/pearpod',
     buy: '/buy/pearpod',
-    buyLabel: 'View Pricing',
+    buyLabel: 'Pre-order',
+    availability: 'Purchase starting November 30',
     image: '/assets/aistudio/Cloud_10b22572.png',
     isNew: true,
   },
@@ -226,7 +229,8 @@ export const products: Array<Product> = [
     price: '$399',
     href: '/audio-home/airbuds',
     buy: '/buy/airbuds',
-    buyLabel: 'View Pricing',
+    buyLabel: 'Pre-order',
+    availability: 'Purchase starting November 30',
     image: '/assets/aistudio/Case_-_Group_f05c5bc7.png',
     isNew: true,
   },
@@ -246,7 +250,8 @@ export const products: Array<Product> = [
     tagline: 'Old disks. New life. Plug in and retrieve lost data.',
     price: '$79',
     buy: '/buy/universal-disk-drive',
-    buyLabel: 'View Pricing',
+    buyLabel: 'Pre-order',
+    availability: 'Purchase starting November 30',
     image: '/assets/aistudio/26_White_Front_d1d07533.png',
     isNew: true,
   },
@@ -431,9 +436,9 @@ export const nav: Array<NavItem> = [
       {
         title: 'Shop Audio & Home',
         links: [
-          { label: 'Pear TV Pricing', href: '/buy/pear-tv' },
-          { label: 'PearPod Pricing', href: '/buy/pearpod' },
-          { label: 'AirBuds Pricing', href: '/buy/airbuds' },
+          { label: 'Pre-order Pear TV', href: '/buy/pear-tv' },
+          { label: 'Pre-order PearPod', href: '/buy/pearpod' },
+          { label: 'Pre-order AirBuds', href: '/buy/airbuds' },
           { label: 'PearPod Headphones', href: '/buy/pearpod-headphones' },
         ],
       },
@@ -578,10 +583,10 @@ export const pageTitles: Record<string, string> = {
   'audio-home/pear-tv': 'Pear TV',
   'audio-home/pearpod': 'PearPod',
   'audio-home/airbuds': 'AirBuds',
-  'buy/pear-tv': 'Pear TV - View Pricing',
-  'buy/pearpod': 'PearPod - View Pricing',
-  'buy/airbuds': 'AirBuds - View Pricing',
-  'buy/universal-disk-drive': 'Pear Universal Disk Drive - View Pricing',
+  'buy/pear-tv': 'Pre-order Pear TV',
+  'buy/pearpod': 'Pre-order PearPod',
+  'buy/airbuds': 'Pre-order AirBuds',
+  'buy/universal-disk-drive': 'Pre-order Pear Universal Disk Drive',
 }
 
 /** Category landing pages generated for menus that had no page on the original site. */

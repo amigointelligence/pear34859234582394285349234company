@@ -11,6 +11,7 @@ export function ProductCard({ product: p }: { product: Product }) {
       <h3 className={`${p.isNew ? 'mt-1' : 'mt-6'} text-[24px] font-semibold tracking-tight`}>{p.name}</h3>
       <p className="mt-1 text-[15px] text-[#1d1d1f]/80">{p.tagline}</p>
       <p className="mt-3 min-h-[1.5em] text-[15px]">{p.price ?? (p.buy ? 'Buy now' : '')}</p>
+      {p.availability && <p className="mt-1 text-[12px] text-[#6e6e73]">{p.availability}</p>}
       <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
         {p.buy && (
           <SmartLink href={p.buy} className="rounded-full bg-[#0071e3] px-4 py-2 text-[14px] text-white transition-colors hover:bg-[#0077ed]">

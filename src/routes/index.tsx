@@ -15,8 +15,8 @@ export const Route = createFileRoute('/')({
 function Home() {
   const sections = getPage('')!.sections
   const ribbon = sections[0]
-  const heroes = sections.slice(1, 9)
-  const tiles = sections.slice(9)
+  const heroes = sections.slice(1, 8)
+  const tiles = sections.slice(8)
   const ribbonText = ribbon.blocks.find((b) => b.type === 'h' || b.type === 'p')
 
   return (
@@ -25,7 +25,7 @@ function Home() {
         <div className="bg-[#f5f5f7] px-6 py-4 text-center text-[14px] text-[#1d1d1f]">
           {ribbonText.text}.{' '}
           <SmartLink href="/audio-home" className="text-[#0066cc] hover:underline">
-            Shop now ›
+            Pre-order now ›
           </SmartLink>
         </div>
       )}

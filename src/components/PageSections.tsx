@@ -97,6 +97,7 @@ function Buttons({ items, dark }: { items: Array<Extract<Block, { type: 'button'
           (isExternal(b.href) && !b.href.startsWith('mailto:')) ||
           b.href.startsWith('/buy/') ||
           b.label === 'Buy' ||
+          b.label === 'Pre-order' ||
           b.label === 'View Pricing'
         const cls = isPrimary
           ? 'bg-[#0071e3] text-white hover:bg-[#0077ed]'
@@ -200,7 +201,7 @@ function Stack({ blocks, dark, compact, hero }: { blocks: Array<Block>; dark: bo
       )
     } else if (PRICE.test(t) && t.length < 60) {
       nodes.push(
-        <p key={key} className="mt-3 text-[17px] md:text-[21px] font-semibold text-[#1d1d1f]">
+        <p key={key} className={`mt-3 text-[17px] md:text-[21px] font-semibold ${dark ? 'text-white/90' : 'text-[#1d1d1f]'}`}>
           {text}
         </p>,
       )
