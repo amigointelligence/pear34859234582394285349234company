@@ -41,12 +41,12 @@ const currentReleases = [
 ]
 
 const betaReleases = [
-  { platform: 'PearPhone', build: 'pearOS 11.2 Beta 1', icon: Smartphone },
-  { platform: 'Pear', build: 'pearOS 11.2 Beta 1', icon: Laptop },
-  { platform: 'PearPad', build: 'pearOS 11.2 Beta 1', icon: Tablet },
-  { platform: 'Pear TV', build: 'pearOS TV 1.2 Beta 1', icon: Tv },
-  { platform: 'PearPod', build: 'PearPod Software 1.2 Beta 1', icon: Speaker },
-  { platform: 'AirBuds', build: 'AirBuds Software 1.2 Beta 1', icon: Headphones },
+  { platform: 'PearPhone', build: 'pearOS 11.2 Beta 2', icon: Smartphone },
+  { platform: 'Pear', build: 'pearOS 11.2 Beta 2', icon: Laptop },
+  { platform: 'PearPad', build: 'pearOS 11.2 Beta 2', icon: Tablet },
+  { platform: 'Pear TV', build: 'pearOS TV 1.2 Beta 2', icon: Tv },
+  { platform: 'PearPod', build: 'PearPod Software 1.2 Beta 2', icon: Speaker },
+  { platform: 'AirBuds', build: 'AirBuds Software 1.2 Beta 2', icon: Headphones },
 ]
 
 const betaSteps = [
