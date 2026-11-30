@@ -39,7 +39,7 @@
             },
             {
               "type": "p",
-              "text": "Pre-order now \u00b7 Purchase starting November 30 \u00b7 $499"
+              "text": "Available now \u00b7 $499"
             },
             {
               "type": "button",
@@ -48,7 +48,7 @@
             },
             {
               "type": "button",
-              "label": "Pre-order",
+              "label": "Buy",
               "href": "/buy/pear-tv"
             }
           ]
@@ -73,7 +73,7 @@
             },
             {
               "type": "p",
-              "text": "Pre-order now \u00b7 Purchase starting November 30 \u00b7 $499"
+              "text": "Available now \u00b7 $499"
             },
             {
               "type": "button",
@@ -82,7 +82,7 @@
             },
             {
               "type": "button",
-              "label": "Pre-order",
+              "label": "Buy",
               "href": "/buy/pearpod"
             }
           ]
@@ -107,7 +107,7 @@
             },
             {
               "type": "p",
-              "text": "Pre-order now \u00b7 Purchase starting November 30 \u00b7 $399"
+              "text": "Available now \u00b7 $399"
             },
             {
               "type": "button",
@@ -116,7 +116,7 @@
             },
             {
               "type": "button",
-              "label": "Pre-order",
+              "label": "Buy",
               "href": "/buy/airbuds"
             }
           ]
@@ -175,7 +175,7 @@
             },
             {
               "type": "p",
-              "text": "Pre-order now \u00b7 Purchase starting November 30"
+              "text": "Available now"
             },
             {
               "type": "p",
@@ -183,7 +183,7 @@
             },
             {
               "type": "button",
-              "label": "Pre-order",
+              "label": "Buy",
               "href": "/buy/pear-tv"
             }
           ]
@@ -233,7 +233,7 @@
             },
             {
               "type": "button",
-              "label": "Pre-order",
+              "label": "Buy",
               "href": "/buy/pear-tv"
             }
           ]
@@ -322,15 +322,15 @@
           "blocks": [
             {
               "type": "h",
-              "text": "Pre-order now"
+              "text": "Available now"
             },
             {
               "type": "p",
-              "text": "$499. Available for pre-order today \u2014 purchase starting November 30 in midnight black and twilight blue."
+              "text": "$499. Available in midnight black and twilight blue."
             },
             {
               "type": "button",
-              "label": "Pre-order",
+              "label": "Buy",
               "href": "/buy/pear-tv"
             }
           ]
@@ -543,7 +543,7 @@
           "blocks": [
             {
               "type": "h",
-              "text": "Pre-order our Home Collection with PearPod, Pear TV and AirBuds — purchase starting November 30"
+              "text": "Meet our Home Collection of products with PearPod, Pear TV and AirBuds — available now"
             }
           ]
         },
@@ -567,10 +567,6 @@
             },
             {
               "type": "p",
-              "text": "Pre-order now · Purchase starting November 30"
-            },
-            {
-              "type": "p",
               "text": "$499"
             },
             {
@@ -580,7 +576,7 @@
             },
             {
               "type": "button",
-              "label": "Pre-order",
+              "label": "Buy",
               "href": "/buy/pearpod"
             }
           ]
@@ -605,10 +601,6 @@
             },
             {
               "type": "p",
-              "text": "Pre-order now · Purchase starting November 30"
-            },
-            {
-              "type": "p",
               "text": "$499"
             },
             {
@@ -618,7 +610,7 @@
             },
             {
               "type": "button",
-              "label": "Pre-order",
+              "label": "Buy",
               "href": "/buy/pear-tv"
             }
           ]
@@ -643,10 +635,6 @@
             },
             {
               "type": "p",
-              "text": "Pre-order now · Purchase starting November 30"
-            },
-            {
-              "type": "p",
               "text": "$399"
             },
             {
@@ -656,7 +644,7 @@
             },
             {
               "type": "button",
-              "label": "Pre-order",
+              "label": "Buy",
               "href": "/buy/airbuds"
             }
           ]
@@ -878,15 +866,11 @@
             },
             {
               "type": "p",
-              "text": "Pre-order now \u00b7 Purchase starting November 30"
-            },
-            {
-              "type": "p",
               "text": "$79"
             },
             {
               "type": "button",
-              "label": "Pre-order",
+              "label": "Buy",
               "href": "/buy/universal-disk-drive"
             }
           ]
@@ -929,11 +913,11 @@
             },
             {
               "type": "p",
-              "text": "Pear today introduced the Pear Universal Disk Drive, an all-new accessory designed for your Pear computer, Orange computers, and Banana computers. Plug it in to read and retrieve lost data from vintage disks and CDs. Available in 26' White and 84' Beige starting at $79. Available for pre-order now with purchase starting November 30."
+              "text": "Pear today introduced the Pear Universal Disk Drive, an all-new accessory designed for your Pear computer, Orange computers, and Banana computers. Plug it in to read and retrieve lost data from vintage disks and CDs. Available now in 26' White and 84' Beige starting at $79."
             },
             {
               "type": "button",
-              "label": "Pre-order",
+              "label": "Buy",
               "href": "/buy/universal-disk-drive"
             }
           ]
@@ -6679,7 +6663,7 @@
             },
             {
               "type": "p",
-              "text": "Pre-order now \u00b7 Purchase starting November 30"
+              "text": "Available now"
             },
             {
               "type": "p",
@@ -6687,7 +6671,7 @@
             },
             {
               "type": "button",
-              "label": "Pre-order",
+              "label": "Buy",
               "href": "/buy/pearpod"
             }
           ]
@@ -6893,7 +6877,7 @@
             },
             {
               "type": "button",
-              "label": "Pre-order",
+              "label": "Buy",
               "href": "/buy/pearpod"
             },
             {
@@ -6923,15 +6907,15 @@
           "blocks": [
             {
               "type": "h",
-              "text": "Pre-order now"
+              "text": "Available now"
             },
             {
               "type": "p",
-              "text": "$499. Available for pre-order today \u2014 purchase starting November 30 in Forest, Mist, Bubble Gum, Midnight and Cloud."
+              "text": "$499. Available in Forest, Mist, Bubble Gum, Midnight and Cloud."
             },
             {
               "type": "button",
-              "label": "Pre-order",
+              "label": "Buy",
               "href": "/buy/pearpod"
             }
           ]
@@ -6961,7 +6945,7 @@
             },
             {
               "type": "p",
-              "text": "Pre-order now \u00b7 Purchase starting November 30"
+              "text": "Available now"
             },
             {
               "type": "p",
@@ -6969,7 +6953,7 @@
             },
             {
               "type": "button",
-              "label": "Pre-order",
+              "label": "Buy",
               "href": "/buy/airbuds"
             }
           ]

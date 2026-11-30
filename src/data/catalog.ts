@@ -434,8 +434,6 @@ export const buyProducts: Array<BuyProduct> = [
     learnMore: '/audio-home/pear-tv',
     care: 'Pear',
     isNew: true,
-    isPreorder: true,
-    releaseDate: 'November 30',
     gallery: [
       '/assets/aistudio/Pear_TV___5__eb613aa3.png',
       '/assets/aistudio/Pear_TV___6__a7cd8378.png',
@@ -492,8 +490,6 @@ export const buyProducts: Array<BuyProduct> = [
     learnMore: '/audio-home/pearpod',
     care: 'Pear',
     isNew: true,
-    isPreorder: true,
-    releaseDate: 'November 30',
     gallery: [
       '/assets/aistudio/Cloud_10b22572.png',
       '/assets/aistudio/Midnight_003d7609.png',
@@ -556,8 +552,6 @@ export const buyProducts: Array<BuyProduct> = [
     learnMore: '/audio-home/airbuds',
     care: 'Pear',
     isNew: true,
-    isPreorder: true,
-    releaseDate: 'November 30',
     gallery: [
       '/assets/aistudio/Case_-_Group_f05c5bc7.png',
       '/assets/aistudio/Case_3d4b2c79.png',
@@ -613,8 +607,6 @@ export const buyProducts: Array<BuyProduct> = [
     tagline: 'Retrieve lost data and old files from disks and CDs.',
     price: $(79),
     isNew: true,
-    isPreorder: true,
-    releaseDate: 'November 30',
     gallery: [
       '/assets/aistudio/26_White_Front_d1d07533.png',
       '/assets/aistudio/84_Beige_Front_f5ce1497.png',
