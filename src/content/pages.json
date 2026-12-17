@@ -543,109 +543,25 @@
           "blocks": [
             {
               "type": "h",
-              "text": "Meet our Home Collection of products with PearPod, Pear TV and AirBuds — available now"
+              "text": "Find gifts they’ll love this holiday — shop the latest from Pear"
             }
           ]
         },
         {
+          "layout": "poster",
+          "bg": {
+            "src": "/assets/aistudio/Product_Posters__5__93c09ca8.png",
+            "mean": 0.65
+          },
           "blocks": [
             {
-              "type": "img",
-              "src": "/assets/aistudio/unnamed_ddffd051.png",
-              "w": 1280,
-              "h": 720,
-              "tone": "light",
-              "alt": "PearPod"
-            },
-            {
               "type": "h",
-              "text": "PearPod"
-            },
-            {
-              "type": "p",
-              "text": "Sound in living colour."
-            },
-            {
-              "type": "p",
-              "text": "$499"
+              "text": "Find gifts they’ll love. Find their perfect match this holiday."
             },
             {
               "type": "button",
-              "label": "Learn More",
-              "href": "/audio-home/pearpod"
-            },
-            {
-              "type": "button",
-              "label": "Buy",
-              "href": "/buy/pearpod"
-            }
-          ]
-        },
-        {
-          "blocks": [
-            {
-              "type": "img",
-              "src": "/img/pear/pear-tv-hero.png",
-              "w": 1274,
-              "h": 720,
-              "tone": "dark",
-              "alt": "Pear TV"
-            },
-            {
-              "type": "h",
-              "text": "Pear TV"
-            },
-            {
-              "type": "p",
-              "text": "Stunningly Simple."
-            },
-            {
-              "type": "p",
-              "text": "$499"
-            },
-            {
-              "type": "button",
-              "label": "Learn More",
-              "href": "/audio-home/pear-tv"
-            },
-            {
-              "type": "button",
-              "label": "Buy",
-              "href": "/buy/pear-tv"
-            }
-          ]
-        },
-        {
-          "blocks": [
-            {
-              "type": "img",
-              "src": "/assets/aistudio/Case_-_Group_f05c5bc7.png",
-              "w": 1920,
-              "h": 1080,
-              "tone": "light",
-              "alt": "AirBuds"
-            },
-            {
-              "type": "h",
-              "text": "AirBuds"
-            },
-            {
-              "type": "p",
-              "text": "The best thing you’ve never heard."
-            },
-            {
-              "type": "p",
-              "text": "$399"
-            },
-            {
-              "type": "button",
-              "label": "Learn More",
-              "href": "/audio-home/airbuds"
-            },
-            {
-              "type": "button",
-              "label": "Buy",
-              "href": "/buy/airbuds"
+              "label": "Shop gifts",
+              "href": "/store"
             }
           ]
         },
@@ -716,6 +632,40 @@
         {
           "blocks": [
             {
+              "type": "img",
+              "src": "/assets/aistudio/unnamed_ddffd051.png",
+              "w": 1280,
+              "h": 720,
+              "tone": "light",
+              "alt": "PearPod"
+            },
+            {
+              "type": "h",
+              "text": "PearPod"
+            },
+            {
+              "type": "p",
+              "text": "Sound in living colour."
+            },
+            {
+              "type": "p",
+              "text": "$499"
+            },
+            {
+              "type": "button",
+              "label": "Learn More",
+              "href": "/audio-home/pearpod"
+            },
+            {
+              "type": "button",
+              "label": "Buy",
+              "href": "/buy/pearpod"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
               "type": "p",
               "text": "Hello, Mini"
             },
@@ -740,6 +690,40 @@
               "h": 720,
               "tone": "clear",
               "alt": ""
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "img",
+              "src": "/assets/aistudio/Case_-_Group_f05c5bc7.png",
+              "w": 1920,
+              "h": 1080,
+              "tone": "light",
+              "alt": "AirBuds"
+            },
+            {
+              "type": "h",
+              "text": "AirBuds"
+            },
+            {
+              "type": "p",
+              "text": "The best thing you’ve never heard."
+            },
+            {
+              "type": "p",
+              "text": "$399"
+            },
+            {
+              "type": "button",
+              "label": "Learn More",
+              "href": "/audio-home/airbuds"
+            },
+            {
+              "type": "button",
+              "label": "Buy",
+              "href": "/buy/airbuds"
             }
           ]
         },
@@ -777,26 +761,6 @@
           "blocks": [
             {
               "type": "img",
-              "src": "/img/pear/f5c68a19d82e.png",
-              "w": 1280,
-              "h": 719,
-              "tone": "dark",
-              "alt": ""
-            },
-            {
-              "type": "h",
-              "text": "Introducing ChatNeo. Helpful AI right where you need it."
-            },
-            {
-              "type": "p",
-              "text": "Experience now with pearOS 11"
-            }
-          ]
-        },
-        {
-          "blocks": [
-            {
-              "type": "img",
               "src": "/img/pear/3fa1647c2d85.png",
               "w": 1125,
               "h": 720,
@@ -819,6 +783,60 @@
               "type": "button",
               "label": "Buy",
               "href": "/buy/pro-display"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "img",
+              "src": "/img/pear/pear-tv-hero.png",
+              "w": 1274,
+              "h": 720,
+              "tone": "dark",
+              "alt": "Pear TV"
+            },
+            {
+              "type": "h",
+              "text": "Pear TV"
+            },
+            {
+              "type": "p",
+              "text": "Stunningly Simple."
+            },
+            {
+              "type": "p",
+              "text": "$499"
+            },
+            {
+              "type": "button",
+              "label": "Learn More",
+              "href": "/audio-home/pear-tv"
+            },
+            {
+              "type": "button",
+              "label": "Buy",
+              "href": "/buy/pear-tv"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "img",
+              "src": "/img/pear/f5c68a19d82e.png",
+              "w": 1280,
+              "h": 719,
+              "tone": "dark",
+              "alt": ""
+            },
+            {
+              "type": "h",
+              "text": "Introducing ChatNeo. Helpful AI right where you need it."
+            },
+            {
+              "type": "p",
+              "text": "Experience now with pearOS 11"
             }
           ]
         },

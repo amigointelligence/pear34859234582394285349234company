@@ -22,8 +22,8 @@ export type Block =
 
 export interface Section {
   bg?: { src: string; mean: number }
-  /** 'event': full-bleed artwork with the text set over it (home page event hero). */
-  layout?: 'event'
+  /** 'event': full-bleed artwork with the text set over it; 'poster': full-bleed artwork with baked-in text and CTA button below it. */
+  layout?: 'event' | 'poster'
   blocks: Array<Block>
 }
 

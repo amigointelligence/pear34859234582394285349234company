@@ -15,8 +15,8 @@ export const Route = createFileRoute('/')({
 function Home() {
   const sections = getPage('')!.sections
   const ribbon = sections[0]
-  const heroes = sections.slice(1, 8)
-  const tiles = sections.slice(8)
+  const heroes = sections.slice(1, 7)
+  const tiles = sections.slice(7)
   const ribbonText = ribbon.blocks.find((b) => b.type === 'h' || b.type === 'p')
 
   return (
@@ -24,7 +24,7 @@ function Home() {
       {ribbonText && 'text' in ribbonText && (
         <div className="bg-[#f5f5f7] px-6 py-4 text-center text-[14px] text-[#1d1d1f]">
           {ribbonText.text}.{' '}
-          <SmartLink href="/audio-home" className="text-[#0066cc] hover:underline">
+          <SmartLink href="/store" className="text-[#0066cc] hover:underline">
             Shop now ›
           </SmartLink>
         </div>
@@ -32,7 +32,13 @@ function Home() {
 
       <div className="space-y-3">
         {heroes.map((s, i) =>
-          s.layout === 'event' ? <EventHero key={i} section={s} /> : <PageSection key={i} section={s} index={i + 1} hero />,
+          s.layout === 'poster' ? (
+            <PosterHero key={i} section={s} />
+          ) : s.layout === 'event' ? (
+            <EventHero key={i} section={s} />
+          ) : (
+            <PageSection key={i} section={s} index={i + 1} hero />
+          ),
         )}
       </div>
 
@@ -44,6 +50,38 @@ function Home() {
 
       <LatestShelf />
     </div>
+  )
+}
+
+/** Full-bleed poster artwork with baked-in copy and an overlay CTA button below the text. */
+function PosterHero({ section }: { section: Section }) {
+  const title = section.blocks.find((b) => b.type === 'h')
+  const buttons = section.blocks.filter((b) => b.type === 'button')
+  const bg = section.bg!
+  return (
+    <section className="relative aspect-[16/9] w-full overflow-hidden bg-[#a7c8e6]">
+      <img
+        src={cdn(bg.src, 2000)}
+        srcSet={cdnSet(bg.src, [800, 1400, 2000, 2800])}
+        sizes="100vw"
+        alt={title && 'text' in title ? title.text : ''}
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      {title && 'text' in title && <h1 className="sr-only">{title.text}</h1>}
+      {buttons.length > 0 && (
+        <div className="absolute inset-x-0 top-[79%] flex flex-wrap items-center justify-center gap-3 px-6">
+          {buttons.map((b, i) => b.type === 'button' && (
+            <SmartLink
+              key={i}
+              href={b.href}
+              className="rounded-full bg-[#0071e3] px-[18px] py-[8px] text-[14px] leading-none text-white shadow-sm transition-colors hover:bg-[#0077ed] sm:px-[22px] sm:py-[11px] sm:text-[17px]"
+            >
+              {b.label}
+            </SmartLink>
+          ))}
+        </div>
+      )}
+    </section>
   )
 }
 
