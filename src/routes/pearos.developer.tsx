@@ -32,21 +32,21 @@ const DEVICE_FRAMES_URL =
   'https://drive.google.com/drive/folders/1PhK0RozEf3s7fTFWrw4DVDRDYAz5mySj?usp=sharing'
 
 const currentReleases = [
-  { platform: 'PearPhone', build: 'pearOS 11.1', icon: Smartphone },
-  { platform: 'Pear', build: 'pearOS 11.1', icon: Laptop },
-  { platform: 'PearPad', build: 'pearOS 11.1', icon: Tablet },
-  { platform: 'Pear TV', build: 'pearOS TV 1.1', icon: Tv },
-  { platform: 'PearPod', build: 'PearPod Software 1.1', icon: Speaker },
-  { platform: 'AirBuds', build: 'AirBuds Software 1.1', icon: Headphones },
+  { platform: 'PearPhone', build: 'pearOS 11.2', icon: Smartphone },
+  { platform: 'Pear', build: 'pearOS 11.2', icon: Laptop },
+  { platform: 'PearPad', build: 'pearOS 11.2', icon: Tablet },
+  { platform: 'Pear TV', build: 'pearOS TV 1.2', icon: Tv },
+  { platform: 'PearPod', build: 'PearPod Software 1.2', icon: Speaker },
+  { platform: 'AirBuds', build: 'AirBuds Software 1.2', icon: Headphones },
 ]
 
 const betaReleases = [
-  { platform: 'PearPhone', build: 'pearOS 11.2 Beta 2', icon: Smartphone },
-  { platform: 'Pear', build: 'pearOS 11.2 Beta 2', icon: Laptop },
-  { platform: 'PearPad', build: 'pearOS 11.2 Beta 2', icon: Tablet },
-  { platform: 'Pear TV', build: 'pearOS TV 1.2 Beta 2', icon: Tv },
-  { platform: 'PearPod', build: 'PearPod Software 1.2 Beta 2', icon: Speaker },
-  { platform: 'AirBuds', build: 'AirBuds Software 1.2 Beta 2', icon: Headphones },
+  { platform: 'PearPhone', build: 'pearOS 11.2 RC', icon: Smartphone },
+  { platform: 'Pear', build: 'pearOS 11.2 RC', icon: Laptop },
+  { platform: 'PearPad', build: 'pearOS 11.2 RC', icon: Tablet },
+  { platform: 'Pear TV', build: 'pearOS TV 1.2 RC', icon: Tv },
+  { platform: 'PearPod', build: 'PearPod Software 1.2 RC', icon: Speaker },
+  { platform: 'AirBuds', build: 'AirBuds Software 1.2 RC', icon: Headphones },
 ]
 
 const betaSteps = [
@@ -99,9 +99,9 @@ function DeveloperPage() {
           </p>
           <div className="mx-auto mt-8 grid max-w-[820px] gap-4 text-left md:grid-cols-2">
             <div className="rounded-[24px] bg-[#f5f5f7] p-7">
-              <p className="text-[13px] font-semibold tracking-wide text-[#0071e3] uppercase">Swipe 2.0</p>
+              <p className="text-[13px] font-semibold tracking-wide text-[#0071e3] uppercase">Swipe 3</p>
               <p className="mt-2 text-[17px] leading-relaxed font-medium text-[#1d1d1f]">
-                Swipe 2.0 is currently compatible with pearOS, orangeOS and PeelOS
+                Swipe 3 is currently compatible with pearOS, orangeOS and PeelOS
               </p>
             </div>
             <div className="rounded-[24px] bg-[#f5f5f7] p-7">
@@ -274,7 +274,7 @@ function DeveloperPage() {
                 Current Release
               </h3>
               <p className="mt-2 text-[28px] font-semibold tracking-tight text-[#1d1d1f] md:text-[32px]">
-                ChatNeo 1.1
+                ChatNeo 1.2
               </p>
             </div>
             <div className="rounded-[24px] bg-[#1d1d1f] p-8 text-white shadow-[0_2px_16px_rgba(0,0,0,0.12)]">
@@ -282,7 +282,7 @@ function DeveloperPage() {
                 Beta Release
               </h3>
               <p className="mt-2 text-[28px] font-semibold tracking-tight text-white md:text-[32px]">
-                ChatNeo Beta 1.2
+                ChatNeo 1.2 RC
               </p>
             </div>
           </div>
