@@ -1,11 +1,15 @@
 import { Link, createFileRoute, useRouter } from '@tanstack/react-router'
 import { useState, type FormEvent } from 'react'
+import { z } from 'zod'
 import { FtuNotice } from '@/components/FtuNotice'
 import { Logo } from '@/components/Logo'
 import { signUpFn } from '@/lib/account'
 import { useIdentity } from '@/lib/identity'
 
+const safeRedirect = (r?: string) => (r && r.startsWith('/') && !r.startsWith('//') ? r : '/account')
+
 export const Route = createFileRoute('/account/create')({
+  validateSearch: z.object({ redirect: z.string().optional() }),
   head: () => ({ meta: [{ title: 'Create Your Pear Account' }] }),
   component: CreateAccount,
 })
@@ -13,6 +17,7 @@ export const Route = createFileRoute('/account/create')({
 function CreateAccount() {
   const router = useRouter()
   const { setUser } = useIdentity()
+  const { redirect } = Route.useSearch()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -42,7 +47,7 @@ function CreateAccount() {
       }
       setUser(res.user)
       await router.invalidate()
-      await router.navigate({ to: '/account' })
+      await router.navigate({ href: safeRedirect(redirect) })
     } catch {
       setError('We couldn’t create your Pear Account. Check your details and try again.')
     } finally {
@@ -59,7 +64,7 @@ function CreateAccount() {
           <p className="mt-2 text-[17px] text-[#6e6e73]">One Pear Account is all you need to shop the Pear Store, track orders and see your devices.</p>
           <p className="mt-3 text-[14px]">
             Already have a Pear Account?{' '}
-            <Link to="/account/sign-in" className="text-[#0066cc] hover:underline">
+            <Link to="/account/sign-in" search={{ redirect }} className="text-[#0066cc] hover:underline">
               Sign in ›
             </Link>
           </p>

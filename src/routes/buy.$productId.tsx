@@ -213,8 +213,22 @@ function BuyPage() {
                     </OptionCard>
                   ))}
                   <OptionCard selected={care === 'none'} onClick={() => setCare('none')} disabled={firstOpen !== -1}>
-                    <span className="text-[17px] font-semibold">No PearCare coverage</span>
+                    <span className="flex items-center justify-between gap-4">
+                      <span>
+                        <span className="block text-[17px] font-semibold">No PearCare coverage</span>
+                        <span className="block text-[14px] text-[#6e6e73]">Includes 1-year limited warranty.</span>
+                      </span>
+                      <span className="shrink-0 text-[14px]">$0.00</span>
+                    </span>
                   </OptionCard>
+                </div>
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[13px]">
+                  <Link to="/pearcare" className="text-[#0066cc] hover:underline">
+                    Learn more about PearCare ›
+                  </Link>
+                  <Link to="/buy/pearcare" search={{ target: 'existing' }} className="text-[#0066cc] hover:underline">
+                    Add PearCare to an existing device ›
+                  </Link>
                 </div>
               </section>
             )}
@@ -250,7 +264,11 @@ function BuyPage() {
               {complete && optionSummary(product, selection).length > 0 && (
                 <p className="mt-4 text-[15px] text-[#1d1d1f]">{optionSummary(product, selection).join(' · ')}</p>
               )}
-              {care && care !== 'none' && <p className="mt-1 text-[15px]">{pearCarePlans.find((p) => p.id === care)?.label}</p>}
+              {care && care !== 'none' && (
+                <p className="mt-1 text-[15px]">
+                  {pearCarePlans.find((p) => p.id === care)?.label} ({usd(pearCarePrice(care))})
+                </p>
+              )}
               <p className="mt-6 text-[28px] font-semibold">{usd(unit)}</p>
               <div className="mt-6 space-y-3 text-[14px]">
                 {product.isPreorder ? (

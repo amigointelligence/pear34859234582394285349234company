@@ -343,7 +343,16 @@ function Devices({ devices }: { devices: Array<AccountDevice> }) {
                     <ShieldCheck className="h-4 w-4 text-[#1d8e3e]" /> {selected.care.plan} until {fmtDate(addYears(selected.orderedAt, selected.care.years))}
                   </span>
                 ) : (
-                  'Limited Warranty (1 year)'
+                  <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span>Limited Warranty (1 year)</span>
+                    <Link
+                      to="/buy/pearcare"
+                      search={{ target: 'existing', serial: selected.serial }}
+                      className="text-[13px] font-medium text-[#0066cc] hover:underline"
+                    >
+                      Add PearCare ›
+                    </Link>
+                  </span>
                 )
               }
             />

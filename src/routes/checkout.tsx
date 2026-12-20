@@ -1,7 +1,7 @@
 import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { CreditCard, Gift, Lock, Smartphone } from 'lucide-react'
 import { useState, type FormEvent, type ReactNode } from 'react'
-import { deliveryMethods, displayName, getBuyProduct, imageFor, optionSummary, shippingCountries, usd, type CountryId, type DeliveryId } from '@/data/catalog'
+import { deliveryMethods, displayName, getBuyProduct, imageFor, optionSummary, pearCarePlans, shippingCountries, usd, type CountryId, type DeliveryId } from '@/data/catalog'
 import { linePrice, useBag } from '@/lib/bag'
 import { cdn } from '@/lib/img'
 import { placeOrder } from '@/lib/orders'
@@ -249,7 +249,10 @@ function Checkout() {
                     <div className="min-w-0 flex-1 text-[14px]">
                       <p className="font-semibold">{displayName(p, l.selection)}</p>
                       <p className="text-[12px] text-[#6e6e73]">{optionSummary(p, l.selection).join(' · ')}</p>
-                      {l.care && <p className="text-[12px] text-[#6e6e73]">+ PearCare</p>}
+                      {l.care && (() => {
+                        const plan = pearCarePlans.find((x) => x.id === l.care)
+                        return <p className="text-[12px] text-[#6e6e73]">+ {plan ? `${plan.label} (${usd(plan.price)})` : 'PearCare'}</p>
+                      })()}
                       <p className="mt-1 text-[12px] text-[#6e6e73]">Qty {l.quantity}</p>
                     </div>
                     <p className="text-[14px]">{usd(linePrice(l) * l.quantity)}</p>

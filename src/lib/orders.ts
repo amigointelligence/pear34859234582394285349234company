@@ -94,6 +94,75 @@ export const placeOrder = createServerFn({ method: 'POST' })
     return { id: row.id }
   })
 
+const pearCareOrderInput = z.object({
+  planId: z.enum(['lite', 'extended', 'max']),
+  email: z.string().trim().toLowerCase().email().max(200),
+  paymentMethod: z.enum(['pearpay', 'card', 'giftcard']),
+  deviceName: text(120),
+  deviceSerial: z.string().trim().max(40).optional(),
+  firstName: z.string().trim().max(60).optional(),
+  lastName: z.string().trim().max(60).optional(),
+})
+
+export function buildPearCareOrderLine(data: {
+  planId: 'lite' | 'extended' | 'max'
+  deviceName: string
+  deviceSerial?: string
+}): OrderLine {
+  const plan = pearCarePlans.find((p) => p.id === data.planId)!
+  const summary: Array<string> = [plan.term]
+  if (data.deviceSerial) summary.push(`Serial: ${data.deviceSerial}`)
+  return {
+    productId: `pearcare-${plan.id}`,
+    name: `${plan.label} for ${data.deviceName}`,
+    summary,
+    image: '/img/pearcare/pearcare-logo-red.png',
+    quantity: 1,
+    unitPrice: plan.price,
+  }
+}
+
+export const placePearCareOrder = createServerFn({ method: 'POST' })
+  .validator(pearCareOrderInput)
+  .handler(async ({ data }) => {
+    const { db, ensureDbSchema, hasDatabase } = await import('../../db/index')
+    if (hasDatabase) await ensureDbSchema()
+    const { orders } = await import('../../db/schema')
+    const { getAccountUser } = await import('./account')
+    const user = await getAccountUser().catch(() => null)
+    const item = buildPearCareOrderLine({
+      planId: data.planId,
+      deviceName: data.deviceName,
+      deviceSerial: data.deviceSerial || undefined,
+    })
+    const nameParts = (user?.name || '').trim().split(/\s+/)
+    const [row] = await db
+      .insert(orders)
+      .values({
+        id: newOrderId(),
+        userId: user?.id ?? null,
+        email: data.email,
+        shipping: {
+          firstName: data.firstName || nameParts[0] || 'Pear',
+          lastName: data.lastName || nameParts.slice(1).join(' ') || 'Member',
+          street: 'Digital Coverage Plan',
+          city: 'Cupertino',
+          region: 'CA',
+          postalCode: '95014',
+          country: 'US',
+          phone: 'N/A',
+        },
+        items: [item],
+        deliveryMethod: 'standard',
+        paymentMethod: data.paymentMethod,
+        subtotal: item.unitPrice,
+        shippingCost: 0,
+        total: item.unitPrice,
+      })
+      .returning({ id: orders.id })
+    return { id: row.id }
+  })
+
 /** What the order page may show to anyone holding the order number: no street, phone or full email. */
 export type PublicOrder = Omit<Order, 'createdAt' | 'email' | 'shipping' | 'userId'> & {
   createdAt: string

@@ -126,7 +126,7 @@ function SignIn() {
             </p>
             <p>
               Don’t have a Pear Account?{' '}
-              <Link to="/account/create" className="text-[#0066cc] hover:underline">
+              <Link to="/account/create" search={{ redirect }} className="text-[#0066cc] hover:underline">
                 Create yours now. ↗
               </Link>
             </p>

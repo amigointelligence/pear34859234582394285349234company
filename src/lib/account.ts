@@ -240,19 +240,41 @@ export const getAccountOverview = createServerFn({ method: 'GET' })
       items: o.items,
       city: o.shipping.city,
     }))
+    // Index standalone PearCare coverage orders by device serial number
+    const careBySerial = new Map<string, { plan: string; years: number; purchasedAt: string }>()
+    for (const o of rows) {
+      for (const item of o.items) {
+        if (!item.productId.startsWith('pearcare-')) continue
+        const serialEntry = item.summary.find((s) => s.startsWith('Serial: '))
+        if (!serialEntry) continue
+        const serial = serialEntry.slice('Serial: '.length).trim()
+        const planId = item.productId.slice('pearcare-'.length)
+        if (serial && !careBySerial.has(serial)) {
+          careBySerial.set(serial, {
+            plan: item.name.split(' for ')[0],
+            years: CARE_YEARS[planId] ?? 2,
+            purchasedAt: o.createdAt.toISOString(),
+          })
+        }
+      }
+    }
+
     const devices: Array<AccountDevice> = []
     for (const o of rows) {
       o.items.forEach((item, li) => {
+        if (item.productId.startsWith('pearcare-')) return
         const product = getBuyProduct(item.productId)
         if (!product || product.kind === 'accessory') {
           if (item.productId !== 'pro-display') return
         }
-        // PearCare lines are stored right after the device they cover
+        // PearCare lines bundled with a hardware order are stored right after the device they cover
         const next = o.items[li + 1]
-        const planId = next?.productId.startsWith('pearcare-') ? next.productId.slice('pearcare-'.length) : undefined
+        const bundledPlanId = next?.productId.startsWith('pearcare-') ? next.productId.slice('pearcare-'.length) : undefined
         for (let u = 0; u < item.quantity; u++) {
+          const serial = serialFor(o.id, li, u)
+          const standaloneCare = careBySerial.get(serial)
           devices.push({
-            serial: serialFor(o.id, li, u),
+            serial,
             productId: item.productId,
             name: item.name,
             kind: product?.kind ?? 'accessory',
@@ -261,7 +283,11 @@ export const getAccountOverview = createServerFn({ method: 'GET' })
             orderId: o.id,
             orderedAt: o.createdAt.toISOString(),
             deliveryMethod: o.deliveryMethod,
-            care: planId ? { plan: next!.name.split(' for ')[0], years: CARE_YEARS[planId] ?? 2 } : undefined,
+            care: bundledPlanId
+              ? { plan: next!.name.split(' for ')[0], years: CARE_YEARS[bundledPlanId] ?? 2 }
+              : standaloneCare
+                ? { plan: standaloneCare.plan, years: standaloneCare.years }
+                : undefined,
           })
         }
       })

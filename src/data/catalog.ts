@@ -320,6 +320,7 @@ export const buyProducts: Array<BuyProduct> = [
     tagline: 'A new display built for your Pear Computer.',
     price: $(1599),
     learnMore: '/pear/explore-all-pear',
+    care: 'Pear',
     isNew: true,
     gallery: ['/img/pear/3fa1647c2d85.png', '/img/pear/4f20b9710118.png', '/img/pear/44c0460c1c25.png'],
     groups: [
@@ -341,6 +342,7 @@ export const buyProducts: Array<BuyProduct> = [
     tagline: "What's lost is now sound.",
     price: $(29),
     learnMore: '/accessories/peartag',
+    care: 'Pear',
     gallery: ['/img/pear/ab36f1c0eacb.png', '/img/pear/8ccb6b1d1f56.png', '/img/pear/fa167721e460.png'],
     inBox: ['PearTag (1st Gen)', 'Manual', '2 Extra Batteries'],
     groups: [
@@ -362,6 +364,7 @@ export const buyProducts: Array<BuyProduct> = [
     tagline: 'MagStyle. Magnetic Attraction.',
     price: $(29),
     learnMore: '/phone/explore-pearphone',
+    care: 'Pear',
     gallery: ['/img/pear/07fd9cc990d4.png'],
     groups: [
       {
@@ -382,6 +385,7 @@ export const buyProducts: Array<BuyProduct> = [
     tagline: 'MagStyle. Magnetic Attraction.',
     price: $(29),
     learnMore: '/phone/explore-pearphone',
+    care: 'Pear',
     gallery: ['/img/pear/8911a393486b.png'],
     groups: [
       {
@@ -402,6 +406,7 @@ export const buyProducts: Array<BuyProduct> = [
     tagline: 'Made for iPear and Spatial Touch.',
     price: $(199),
     learnMore: '/pear/ipear',
+    care: 'Pear',
     gallery: ['/img/pear/72f1322d5b10.png'],
     groups: [],
   },
@@ -412,6 +417,7 @@ export const buyProducts: Array<BuyProduct> = [
     tagline: 'Wired sound for every Pear.',
     price: $(39),
     learnMore: '/pear/ipear',
+    care: 'Pear',
     gallery: ['/img/pear/e1fe2fc6259a.png'],
     groups: [],
   },
@@ -422,6 +428,7 @@ export const buyProducts: Array<BuyProduct> = [
     tagline: 'Snap on. Power up.',
     price: $(39),
     learnMore: '/pear/ipear',
+    care: 'Pear',
     gallery: ['/img/pear/d69c87effc48.png'],
     groups: [],
   },
@@ -606,6 +613,7 @@ export const buyProducts: Array<BuyProduct> = [
     kind: 'accessory',
     tagline: 'Retrieve lost data and old files from disks and CDs.',
     price: $(79),
+    care: 'Pear',
     isNew: true,
     gallery: [
       '/assets/aistudio/26_White_Front_d1d07533.png',
@@ -701,7 +709,7 @@ export const payhipToBuy: Record<string, string> = {
   OltXd: '/buy/peartag',
   cxmVz: '/buy/pearphone-11-pro-clear-case',
   QwlqE: '/buy/pearphone-11-clear-case',
-  '28GXl': '/store#pearcare',
+  '28GXl': '/pearcare',
 }
 
 /** Rewrite Payhip store/product URLs to the in-site store and buy flow. */

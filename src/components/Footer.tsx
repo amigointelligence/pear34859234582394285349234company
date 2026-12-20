@@ -23,6 +23,7 @@ const extra = [
       { label: 'Bag', href: '/bag' },
       { label: 'Order Status', href: '/orders' },
       { label: 'Pear Account', href: '/account' },
+      { label: 'PearCare', href: '/pearcare' },
       { label: 'Setup your Pear', href: '/pear/setup-your-pear' },
       { label: 'Support', href: '/support' },
     ],
