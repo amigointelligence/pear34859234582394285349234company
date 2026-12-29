@@ -22,6 +22,9 @@ export default defineConfig(({ command }) => ({
       prerender: {
         routes: ['/'],
       },
+      devServer: {
+        accessControl: false,
+      },
     }),
     ...(command === 'serve' ? [viteReact()] : []),
   ],

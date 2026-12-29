@@ -543,24 +543,28 @@
           "blocks": [
             {
               "type": "h",
-              "text": "Find gifts they’ll love this holiday — shop the latest from Pear"
+              "text": "Ring in the New Year — shop the latest from Pear"
             }
           ]
         },
         {
           "layout": "poster",
           "bg": {
-            "src": "/assets/aistudio/Product_Posters__5__93c09ca8.png",
-            "mean": 0.65
+            "src": "/assets/aistudio/Untitled_Design__3__6ffdb73b.png",
+            "mean": 0.25
           },
           "blocks": [
             {
               "type": "h",
-              "text": "Find gifts they’ll love. Find their perfect match this holiday."
+              "text": "Gifts for the Season"
+            },
+            {
+              "type": "p",
+              "text": "Ring in the New Year with something new from Pear"
             },
             {
               "type": "button",
-              "label": "Shop gifts",
+              "label": "Shop now",
               "href": "/store"
             }
           ]

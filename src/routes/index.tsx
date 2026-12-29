@@ -53,34 +53,53 @@ function Home() {
   )
 }
 
-/** Full-bleed poster artwork with baked-in copy and an overlay CTA button below the text. */
+/** Full-bleed front hero artwork with visible headline and CTA button below the centerpiece. */
 function PosterHero({ section }: { section: Section }) {
   const title = section.blocks.find((b) => b.type === 'h')
+  const lines = section.blocks.filter((b) => b.type === 'p')
   const buttons = section.blocks.filter((b) => b.type === 'button')
   const bg = section.bg!
   return (
-    <section className="relative aspect-[16/9] w-full overflow-hidden bg-[#a7c8e6]">
+    <section className="relative min-h-[480px] w-full overflow-hidden bg-black sm:min-h-[540px] md:aspect-[16/9] md:min-h-0">
       <img
         src={cdn(bg.src, 2000)}
         srcSet={cdnSet(bg.src, [800, 1400, 2000, 2800])}
         sizes="100vw"
         alt={title && 'text' in title ? title.text : ''}
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover object-center"
       />
-      {title && 'text' in title && <h1 className="sr-only">{title.text}</h1>}
-      {buttons.length > 0 && (
-        <div className="absolute inset-x-0 top-[79%] flex flex-wrap items-center justify-center gap-3 px-6">
-          {buttons.map((b, i) => b.type === 'button' && (
-            <SmartLink
-              key={i}
-              href={b.href}
-              className="rounded-full bg-[#0071e3] px-[18px] py-[8px] text-[14px] leading-none text-white shadow-sm transition-colors hover:bg-[#0077ed] sm:px-[22px] sm:py-[11px] sm:text-[17px]"
-            >
-              {b.label}
-            </SmartLink>
-          ))}
-        </div>
-      )}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-black/85 via-black/45 to-transparent"
+      />
+      <div className="absolute inset-x-0 bottom-0 px-6 pb-7 text-center md:pb-[3.5%]">
+        {title && 'text' in title && (
+          <h1 className="mx-auto max-w-[780px] text-[30px] leading-[1.08] font-semibold tracking-[-0.015em] text-balance text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.7)] sm:text-[38px] md:text-[50px] lg:text-[56px]">
+            {title.text}
+          </h1>
+        )}
+        {lines.map((b, i) => 'text' in b && (
+          <p
+            key={i}
+            className="mx-auto mt-2 max-w-[680px] text-[16px] leading-[1.3] font-normal text-balance text-white/95 drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)] sm:text-[19px] md:mt-2.5 md:text-[24px]"
+          >
+            {b.text}
+          </p>
+        ))}
+        {buttons.length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3 md:mt-5">
+            {buttons.map((b, i) => b.type === 'button' && (
+              <SmartLink
+                key={i}
+                href={b.href}
+                className="rounded-full bg-[#0071e3] px-[22px] py-[10px] text-[15px] leading-none font-medium text-white shadow-sm transition-colors hover:bg-[#0077ed] sm:text-[17px] sm:py-[11px]"
+              >
+                {b.label}
+              </SmartLink>
+            ))}
+          </div>
+        )}
+      </div>
     </section>
   )
 }
