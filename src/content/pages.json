@@ -918,6 +918,31 @@
           "blocks": [
             {
               "type": "img",
+              "src": "/assets/aistudio/7929d9f4-12ee-4acd-bd83-db407a50f739_7ebe65a2.PNG",
+              "w": 1920,
+              "h": 1080,
+              "tone": "mixed",
+              "alt": "Pear Research Update"
+            },
+            {
+              "type": "h",
+              "text": "Pear Research Update",
+              "size": "xl"
+            },
+            {
+              "type": "p",
+              "text": "December 29, 2026"
+            },
+            {
+              "type": "p",
+              "text": "Today Pear is introducing new research to resurrect prehistoric animals for unique pharmaceutical and health properties to improve life for everyone. This will allow us to find cures for diseases a long with updating and improving our hardware, software and services to make them the best possible for health tracking. We are working to recreate and house several species and are dreaming up ideas to push these spesies out to for the entire world to enjoy in the near future"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "img",
               "src": "/assets/aistudio/26_White_Front_d1d07533.png",
               "w": 1920,
               "h": 1080,
