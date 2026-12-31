@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, ShoppingBag } from 'lucide-react'
+import { ChevronLeft, ChevronRight, ShoppingBag, Signal } from 'lucide-react'
 import { useRef, type ReactNode } from 'react'
 import type { Section } from '@/content'
 import { PageSections } from './PageSections'
@@ -14,6 +14,7 @@ const bleed = 'px-6 md:px-[max(1.5rem,calc((100vw-1180px)/2+1.5rem))]'
 export interface ExploreExtraLink {
   label: string
   href: string
+  icon?: 'bag' | 'plans'
 }
 
 /**
@@ -26,12 +27,16 @@ export function ExploreLayout({
   items,
   extras = [],
   sections = [],
+  showLineup = true,
+  footer,
 }: {
   title: string
   tagline?: string
   items: Array<Product>
   extras?: Array<ExploreExtraLink>
   sections?: Array<Section>
+  showLineup?: boolean
+  footer?: ReactNode
 }) {
   return (
     <div className="bg-white">
@@ -48,7 +53,7 @@ export function ExploreLayout({
         ))}
       </Carousel>
 
-      {items.length > 1 && (
+      {showLineup && items.length > 1 && (
         <section className="bg-[#f5f5f7] py-16 md:py-20">
           <h2 className={`${container} text-[32px] font-semibold tracking-tight md:text-[48px]`}>Explore the lineup.</h2>
           <div className={`${container} mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3`}>
@@ -60,6 +65,7 @@ export function ExploreLayout({
       )}
 
       {sections.length > 0 && <PageSections sections={sections} />}
+      {footer}
     </div>
   )
 }
@@ -82,14 +88,17 @@ function PreviewStrip({ items, extras }: { items: Array<Product>; extras: Array<
             {p.isNew && <span className="mt-0.5 text-[12px] text-[#bf4800]">New</span>}
           </SmartLink>
         ))}
-        {extras.map((x) => (
-          <SmartLink key={x.href} href={x.href} className="group flex w-[118px] shrink-0 flex-col items-center text-center">
-            <span className="grid h-[64px] w-[64px] place-items-center rounded-full bg-[#f5f5f7] transition group-hover:scale-[1.06]">
-              <ShoppingBag className="h-7 w-7 text-[#1d1d1f]" strokeWidth={1.5} />
-            </span>
-            <span className="mt-3 text-[14px] leading-tight font-medium text-[#1d1d1f] group-hover:text-[#0066cc]">{x.label}</span>
-          </SmartLink>
-        ))}
+        {extras.map((x) => {
+          const Icon = x.icon === 'plans' ? Signal : ShoppingBag
+          return (
+            <SmartLink key={x.href} href={x.href} className="group flex w-[118px] shrink-0 flex-col items-center text-center">
+              <span className="grid h-[64px] w-[64px] place-items-center rounded-full bg-[#f5f5f7] transition group-hover:scale-[1.06]">
+                <Icon className="h-7 w-7 text-[#1d1d1f]" strokeWidth={1.5} />
+              </span>
+              <span className="mt-3 text-[14px] leading-tight font-medium text-[#1d1d1f] group-hover:text-[#0066cc]">{x.label}</span>
+            </SmartLink>
+          )
+        })}
       </div>
       {items.length + extras.length > 8 && (
         <button
@@ -168,7 +177,7 @@ function LandscapeCard({ product: p }: { product: Product }) {
           alt={p.name}
           loading="lazy"
           decoding="async"
-          className="h-[260px] w-full object-contain md:h-[420px]"
+          className="h-[260px] w-full object-contain mix-blend-multiply md:h-[420px]"
         />
       </div>
     </article>

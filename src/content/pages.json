@@ -698,6 +698,33 @@
           ]
         },
         {
+          "layout": "cellular",
+          "bg": {
+            "src": "/assets/aistudio/Pear_Cellular_Posters__2__86e8c919.png",
+            "mean": 0.36
+          },
+          "blocks": [
+            {
+              "type": "h",
+              "text": "Introducing Pear Cellular"
+            },
+            {
+              "type": "p",
+              "text": "No Contract. No Pain. The Simplest Carrier Ever."
+            },
+            {
+              "type": "button",
+              "label": "Learn More",
+              "href": "/cellular"
+            },
+            {
+              "type": "button",
+              "label": "Shop Phones",
+              "href": "/cellular/phones"
+            }
+          ]
+        },
+        {
           "blocks": [
             {
               "type": "img",

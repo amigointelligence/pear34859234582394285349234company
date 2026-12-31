@@ -1,4 +1,5 @@
-import { HeadContent, Link, Scripts, createRootRoute } from '@tanstack/react-router'
+import { HeadContent, Link, Scripts, createRootRoute, type ErrorComponentProps } from '@tanstack/react-router'
+import { useEffect } from 'react'
 
 import '../styles.css'
 import { Nav } from '@/components/Nav'
@@ -10,6 +11,28 @@ import { AuthCallbacks } from '@/components/AuthCallbacks'
 const siteName = 'Pear'
 const siteDescription =
   'Discover the innovative world of Pear and shop PearPhone 11 Pro, PearPhone 11, PearPhone Mini, PearBook, PearPad, iPear, PearTag and more.'
+
+const CHUNK_RELOAD_KEY = 'pear-chunk-reload-attempted'
+
+function isChunkLoadError(error: unknown): boolean {
+  const msg = error instanceof Error ? `${error.name}: ${error.message}` : String(error ?? '')
+  return /importing a module script failed|failed to fetch dynamically imported module|chunkloaderror|error loading dynamically imported module|load failed/i.test(
+    msg,
+  )
+}
+
+function tryRecoverChunkReload(): boolean {
+  if (typeof window === 'undefined') return false
+  try {
+    const key = `${CHUNK_RELOAD_KEY}:${window.location.pathname}`
+    if (window.sessionStorage.getItem(key)) return false
+    window.sessionStorage.setItem(key, '1')
+    window.location.reload()
+    return true
+  } catch {
+    return false
+  }
+}
 
 export const Route = createRootRoute({
   head: () => ({
@@ -37,7 +60,58 @@ export const Route = createRootRoute({
   }),
   shellComponent: RootDocument,
   notFoundComponent: NotFound,
+  errorComponent: RouteError,
 })
+
+function RouteError({ error, reset }: ErrorComponentProps) {
+  const chunkError = isChunkLoadError(error)
+
+  useEffect(() => {
+    if (chunkError) {
+      tryRecoverChunkReload()
+    }
+  }, [chunkError])
+
+  return (
+    <div className="px-6 py-36 text-center">
+      <h1 className="text-[36px] font-semibold tracking-tight md:text-[52px]">
+        {chunkError ? 'Updating the page…' : 'Something went wrong.'}
+      </h1>
+      <p className="mx-auto mt-3 max-w-md text-[17px] text-[#6e6e73]">
+        {chunkError
+          ? 'A newer version of this page is available. Reload to continue.'
+          : 'Please reload the page or return home.'}
+      </p>
+      <div className="mt-8 flex flex-wrap justify-center gap-4">
+        <button
+          type="button"
+          onClick={() => {
+            if (typeof window !== 'undefined') {
+              try {
+                window.sessionStorage.removeItem(`${CHUNK_RELOAD_KEY}:${window.location.pathname}`)
+              } catch {
+                /* ignore storage errors */
+              }
+              window.location.reload()
+            } else {
+              reset()
+            }
+          }}
+          className="rounded-full bg-[#0071e3] px-7 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[#0077ed]"
+        >
+          Reload page
+        </button>
+        <Link
+          to="/"
+          onClick={() => reset()}
+          className="rounded-full border border-[#d2d2d7] px-7 py-3 text-[15px] font-medium text-[#1d1d1f] transition-colors hover:border-[#86868b]"
+        >
+          Go to Pear home
+        </Link>
+      </div>
+    </div>
+  )
+}
 
 function NotFound() {
   return (
@@ -53,6 +127,16 @@ function NotFound() {
 }
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  useEffect(() => {
+    const onPreloadError = (event: Event) => {
+      if (tryRecoverChunkReload()) {
+        event.preventDefault()
+      }
+    }
+    window.addEventListener('vite:preloadError', onPreloadError)
+    return () => window.removeEventListener('vite:preloadError', onPreloadError)
+  }, [])
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>

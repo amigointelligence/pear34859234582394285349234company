@@ -6,13 +6,16 @@ import {
   LogOut,
   Package,
   ShieldCheck,
+  Signal,
   Smartphone,
   User as UserIcon,
 } from 'lucide-react'
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { z } from 'zod'
+import { AccountDevicePlanPanel } from '@/components/AccountDevicePlanPanel'
 import { FtuNotice } from '@/components/FtuNotice'
 import { ServiceIcon } from '@/components/ServiceIcon'
+import { formatMonthly, getCellularPlan } from '@/data/cellular'
 import { usd } from '@/data/catalog'
 import {
   getAccountOverview,
@@ -39,7 +42,10 @@ const tabs = ['overview', 'orders', 'subscriptions', 'devices', 'personal', 'sec
 type Tab = (typeof tabs)[number]
 
 export const Route = createFileRoute('/account/')({
-  validateSearch: z.object({ tab: z.enum(tabs).optional() }),
+  validateSearch: z.object({
+    tab: z.enum(tabs).optional(),
+    serial: z.string().optional(),
+  }),
   beforeLoad: async () => {
     const user = await getAccountUser()
     if (!user) throw redirect({ to: '/account/sign-in', search: { redirect: '/account' } })
@@ -65,7 +71,7 @@ function initials(name: string, email: string) {
 
 function AccountPage() {
   const { user, orders, devices, subscriptions = [] } = Route.useLoaderData()
-  const { tab = 'overview' } = Route.useSearch()
+  const { tab = 'overview', serial } = Route.useSearch()
   const router = useRouter()
   const navigate = Route.useNavigate()
   const { setUser } = useIdentity()
@@ -120,12 +126,14 @@ function AccountPage() {
               orders={orders}
               devices={devices}
               subscriptions={subscriptions}
-              go={(t) => navigate({ search: { tab: t }, replace: true })}
+              go={(t, targetSerial) =>
+                navigate({ search: targetSerial ? { tab: t, serial: targetSerial } : { tab: t }, replace: true })
+              }
             />
           )}
           {tab === 'orders' && <Orders orders={orders} />}
           {tab === 'subscriptions' && <Subscriptions subscriptions={subscriptions} />}
-          {tab === 'devices' && <Devices devices={devices} />}
+          {tab === 'devices' && <Devices devices={devices} initialSerial={serial} />}
           {tab === 'personal' && <Personal name={user.name} email={user.email} />}
           {tab === 'security' && <Security />}
           <FtuNotice className="mt-10" />
@@ -161,10 +169,11 @@ function Overview({
   orders: Array<AccountOrder>
   devices: Array<AccountDevice>
   subscriptions: Array<AccountSubscription>
-  go: (t: Tab) => void
+  go: (t: Tab, serial?: string) => void
 }) {
   const first = name.split(' ')[0]
   const activeSubs = subscriptions.filter((s) => s.status === 'active')
+  const cellularDevices = devices.filter((d) => d.supportsCellular)
   return (
     <div className="space-y-6">
       <h1 className="text-[32px] font-semibold tracking-tight md:text-[40px]">{first ? `Hi, ${first}.` : 'Welcome.'}</h1>
@@ -173,6 +182,47 @@ function Overview({
         <Tile icon={CreditCard} title="Subscriptions" value={activeSubs.length ? `${activeSubs.length} active service${activeSubs.length > 1 ? 's' : ''}` : 'No subscriptions'} onClick={() => go('subscriptions')} />
         <Tile icon={Smartphone} title="Devices" value={devices.length ? `${devices.length} device${devices.length > 1 ? 's' : ''}` : 'No devices yet'} onClick={() => go('devices')} />
       </div>
+      {cellularDevices.length > 0 && (
+        <Card
+          title="Pear Cellular"
+          subtitle="Add, change, or remove cellular service on your compatible phones."
+          action={
+            <button onClick={() => go('devices', cellularDevices[0].serial)} className="shrink-0 text-[14px] text-[#0066cc] hover:underline">
+              Manage ›
+            </button>
+          }
+        >
+          <ul className="divide-y divide-black/10">
+            {cellularDevices.map((d) => {
+              const plan = getCellularPlan(d.cellularPlan?.planId)
+              return (
+                <li key={d.serial} className="flex flex-wrap items-center justify-between gap-4 py-3 first:pt-0 last:pb-0">
+                  <div className="flex items-center gap-3.5">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#e8f8ea] text-[#158a24]">
+                      <Signal className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="text-[15px] font-semibold text-[#1d1d1f]">{d.name}</p>
+                      <p className="text-[13px] text-[#6e6e73]">
+                        {plan
+                          ? `Pear Cellular ${plan.name} · ${plan.network} · ${formatMonthly(plan.monthlyCents)}`
+                          : 'No Pear Cellular plan active'}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => go('devices', d.serial)}
+                    className="rounded-full bg-[#0071e3] px-4 py-1.5 text-[13px] font-medium text-white transition-colors hover:bg-[#0077ed]"
+                  >
+                    {plan ? 'Manage Plan' : 'Add Plan'}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </Card>
+      )}
       {subscriptions[0] && (
         <Card
           title="Active subscription"
@@ -294,8 +344,11 @@ function Orders({ orders }: { orders: Array<AccountOrder> }) {
   )
 }
 
-function Devices({ devices }: { devices: Array<AccountDevice> }) {
-  const [open, setOpen] = useState<string | null>(null)
+function Devices({ devices, initialSerial }: { devices: Array<AccountDevice>; initialSerial?: string }) {
+  const [open, setOpen] = useState<string | null>(() => {
+    if (initialSerial && devices.some((d) => d.serial === initialSerial)) return initialSerial
+    return devices.find((d) => d.supportsCellular)?.serial ?? null
+  })
   if (devices.length === 0) {
     return (
       <Card title="Devices" subtitle="Pear devices you buy with this Pear Account will appear here.">
@@ -306,11 +359,13 @@ function Devices({ devices }: { devices: Array<AccountDevice> }) {
     )
   }
   const selected = devices.find((d) => d.serial === open)
+  const selectedPlan = getCellularPlan(selected?.cellularPlan?.planId)
   return (
     <Card title="Devices" subtitle="Your Pear devices from orders on this Pear Account.">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {devices.map((d) => {
           const delivered = currentStage(stagesFor(d.orderedAt, d.deliveryMethod)).id === 'delivered'
+          const plan = getCellularPlan(d.cellularPlan?.planId)
           return (
             <button
               key={d.serial}
@@ -323,6 +378,11 @@ function Devices({ devices }: { devices: Array<AccountDevice> }) {
               <span className={`mt-2 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${delivered ? 'bg-[#e8f5ec] text-[#1d8e3e]' : 'bg-[#eef5ff] text-[#0066cc]'}`}>
                 {delivered ? 'Active' : `Arriving ${fmtDate(deliveryDate(new Date(d.orderedAt), d.deliveryMethod))}`}
               </span>
+              {d.supportsCellular && (
+                <span className={`mt-1.5 text-[11px] font-medium ${plan ? 'text-[#158a24]' : 'text-[#6e6e73]'}`}>
+                  {plan ? `Pear Cellular ${plan.name} · ${formatMonthly(plan.monthlyCents)}` : 'No cellular plan'}
+                </span>
+              )}
             </button>
           )
         })}
@@ -335,6 +395,16 @@ function Devices({ devices }: { devices: Array<AccountDevice> }) {
             <Info k="Configuration" v={selected.summary.join(' · ') || '—'} />
             <Info k="Order" v={<Link to="/order/$orderId" params={{ orderId: selected.orderId }} className="text-[#0066cc] hover:underline">{selected.orderId}</Link>} />
             <Info k="Purchased" v={fmtDate(new Date(selected.orderedAt))} />
+            {selected.supportsCellular && (
+              <Info
+                k="Pear Cellular Plan"
+                v={
+                  selectedPlan
+                    ? `${selectedPlan.name} (${selectedPlan.network} · ${formatMonthly(selectedPlan.monthlyCents)})`
+                    : 'No active plan'
+                }
+              />
+            )}
             <Info
               k="Coverage"
               v={
@@ -357,6 +427,7 @@ function Devices({ devices }: { devices: Array<AccountDevice> }) {
               }
             />
           </dl>
+          {selected.supportsCellular && <AccountDevicePlanPanel device={selected} />}
         </div>
       )}
     </Card>

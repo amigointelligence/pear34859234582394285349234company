@@ -116,6 +116,7 @@ export function Nav() {
   const { user } = useIdentity()
 
   const close = () => {
+    clearTimeout(timer.current)
     setPanel(null)
     setMobileOpen(false)
     setMobileSub(null)

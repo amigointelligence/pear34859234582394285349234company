@@ -14,13 +14,18 @@ import { Route as SplatRouteImport } from './routes/$'
 import { Route as BagRouteImport } from './routes/bag'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as OrdersRouteImport } from './routes/orders'
+import { Route as PearcareRouteImport } from './routes/pearcare'
 import { Route as StoreRouteImport } from './routes/store'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as AccountIndexRouteImport } from './routes/account.index'
 import { Route as AccountCreateRouteImport } from './routes/account.create'
 import { Route as AccountSignInRouteImport } from './routes/account.sign-in'
 import { Route as BuyProductIdRouteImport } from './routes/buy.$productId'
+import { Route as BuyPearcareRouteImport } from './routes/buy.pearcare'
 import { Route as OrderOrderIdRouteImport } from './routes/order.$orderId'
+import { Route as PearosDeveloperRouteImport } from './routes/pearos.developer'
+import { Route as SubscribeIndexRouteImport } from './routes/subscribe.index'
+import { Route as SubscribeServiceIdRouteImport } from './routes/subscribe.$serviceId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -45,6 +50,11 @@ const CheckoutRoute = CheckoutRouteImport.update({
 const OrdersRoute = OrdersRouteImport.update({
   id: '/orders',
   path: '/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PearcareRoute = PearcareRouteImport.update({
+  id: '/pearcare',
+  path: '/pearcare',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StoreRoute = StoreRouteImport.update({
@@ -77,9 +87,29 @@ const BuyProductIdRoute = BuyProductIdRouteImport.update({
   path: '/buy/$productId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BuyPearcareRoute = BuyPearcareRouteImport.update({
+  id: '/buy/pearcare',
+  path: '/buy/pearcare',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OrderOrderIdRoute = OrderOrderIdRouteImport.update({
   id: '/order/$orderId',
   path: '/order/$orderId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PearosDeveloperRoute = PearosDeveloperRouteImport.update({
+  id: '/pearos/developer',
+  path: '/pearos/developer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SubscribeIndexRoute = SubscribeIndexRouteImport.update({
+  id: '/subscribe/',
+  path: '/subscribe/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SubscribeServiceIdRoute = SubscribeServiceIdRouteImport.update({
+  id: '/subscribe/$serviceId',
+  path: '/subscribe/$serviceId',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -89,13 +119,18 @@ export interface FileRoutesByFullPath {
   '/bag': typeof BagRoute
   '/checkout': typeof CheckoutRoute
   '/orders': typeof OrdersRoute
+  '/pearcare': typeof PearcareRoute
   '/store': typeof StoreRoute
   '/support': typeof SupportRoute
   '/account/create': typeof AccountCreateRoute
   '/account/sign-in': typeof AccountSignInRoute
   '/buy/$productId': typeof BuyProductIdRoute
+  '/buy/pearcare': typeof BuyPearcareRoute
   '/order/$orderId': typeof OrderOrderIdRoute
+  '/pearos/developer': typeof PearosDeveloperRoute
+  '/subscribe/$serviceId': typeof SubscribeServiceIdRoute
   '/account/': typeof AccountIndexRoute
+  '/subscribe/': typeof SubscribeIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -103,13 +138,18 @@ export interface FileRoutesByTo {
   '/bag': typeof BagRoute
   '/checkout': typeof CheckoutRoute
   '/orders': typeof OrdersRoute
+  '/pearcare': typeof PearcareRoute
   '/store': typeof StoreRoute
   '/support': typeof SupportRoute
   '/account/create': typeof AccountCreateRoute
   '/account/sign-in': typeof AccountSignInRoute
   '/buy/$productId': typeof BuyProductIdRoute
+  '/buy/pearcare': typeof BuyPearcareRoute
   '/order/$orderId': typeof OrderOrderIdRoute
+  '/pearos/developer': typeof PearosDeveloperRoute
+  '/subscribe/$serviceId': typeof SubscribeServiceIdRoute
   '/account': typeof AccountIndexRoute
+  '/subscribe': typeof SubscribeIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -118,13 +158,18 @@ export interface FileRoutesById {
   '/bag': typeof BagRoute
   '/checkout': typeof CheckoutRoute
   '/orders': typeof OrdersRoute
+  '/pearcare': typeof PearcareRoute
   '/store': typeof StoreRoute
   '/support': typeof SupportRoute
   '/account/create': typeof AccountCreateRoute
   '/account/sign-in': typeof AccountSignInRoute
   '/buy/$productId': typeof BuyProductIdRoute
+  '/buy/pearcare': typeof BuyPearcareRoute
   '/order/$orderId': typeof OrderOrderIdRoute
+  '/pearos/developer': typeof PearosDeveloperRoute
+  '/subscribe/$serviceId': typeof SubscribeServiceIdRoute
   '/account/': typeof AccountIndexRoute
+  '/subscribe/': typeof SubscribeIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -134,13 +179,18 @@ export interface FileRouteTypes {
     | '/bag'
     | '/checkout'
     | '/orders'
+    | '/pearcare'
     | '/store'
     | '/support'
     | '/account/create'
     | '/account/sign-in'
     | '/buy/$productId'
+    | '/buy/pearcare'
     | '/order/$orderId'
+    | '/pearos/developer'
+    | '/subscribe/$serviceId'
     | '/account/'
+    | '/subscribe/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -148,13 +198,18 @@ export interface FileRouteTypes {
     | '/bag'
     | '/checkout'
     | '/orders'
+    | '/pearcare'
     | '/store'
     | '/support'
     | '/account/create'
     | '/account/sign-in'
     | '/buy/$productId'
+    | '/buy/pearcare'
     | '/order/$orderId'
+    | '/pearos/developer'
+    | '/subscribe/$serviceId'
     | '/account'
+    | '/subscribe'
   id:
     | '__root__'
     | '/'
@@ -162,13 +217,18 @@ export interface FileRouteTypes {
     | '/bag'
     | '/checkout'
     | '/orders'
+    | '/pearcare'
     | '/store'
     | '/support'
     | '/account/create'
     | '/account/sign-in'
     | '/buy/$productId'
+    | '/buy/pearcare'
     | '/order/$orderId'
+    | '/pearos/developer'
+    | '/subscribe/$serviceId'
     | '/account/'
+    | '/subscribe/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -177,13 +237,18 @@ export interface RootRouteChildren {
   BagRoute: typeof BagRoute
   CheckoutRoute: typeof CheckoutRoute
   OrdersRoute: typeof OrdersRoute
+  PearcareRoute: typeof PearcareRoute
   StoreRoute: typeof StoreRoute
   SupportRoute: typeof SupportRoute
   AccountCreateRoute: typeof AccountCreateRoute
   AccountSignInRoute: typeof AccountSignInRoute
   BuyProductIdRoute: typeof BuyProductIdRoute
+  BuyPearcareRoute: typeof BuyPearcareRoute
   OrderOrderIdRoute: typeof OrderOrderIdRoute
+  PearosDeveloperRoute: typeof PearosDeveloperRoute
+  SubscribeServiceIdRoute: typeof SubscribeServiceIdRoute
   AccountIndexRoute: typeof AccountIndexRoute
+  SubscribeIndexRoute: typeof SubscribeIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -221,6 +286,13 @@ declare module '@tanstack/react-router' {
       path: '/orders'
       fullPath: '/orders'
       preLoaderRoute: typeof OrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pearcare': {
+      id: '/pearcare'
+      path: '/pearcare'
+      fullPath: '/pearcare'
+      preLoaderRoute: typeof PearcareRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/store': {
@@ -265,11 +337,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BuyProductIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/buy/pearcare': {
+      id: '/buy/pearcare'
+      path: '/buy/pearcare'
+      fullPath: '/buy/pearcare'
+      preLoaderRoute: typeof BuyPearcareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/order/$orderId': {
       id: '/order/$orderId'
       path: '/order/$orderId'
       fullPath: '/order/$orderId'
       preLoaderRoute: typeof OrderOrderIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pearos/developer': {
+      id: '/pearos/developer'
+      path: '/pearos/developer'
+      fullPath: '/pearos/developer'
+      preLoaderRoute: typeof PearosDeveloperRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/subscribe/': {
+      id: '/subscribe/'
+      path: '/subscribe'
+      fullPath: '/subscribe/'
+      preLoaderRoute: typeof SubscribeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/subscribe/$serviceId': {
+      id: '/subscribe/$serviceId'
+      path: '/subscribe/$serviceId'
+      fullPath: '/subscribe/$serviceId'
+      preLoaderRoute: typeof SubscribeServiceIdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -281,13 +381,18 @@ const rootRouteChildren: RootRouteChildren = {
   BagRoute: BagRoute,
   CheckoutRoute: CheckoutRoute,
   OrdersRoute: OrdersRoute,
+  PearcareRoute: PearcareRoute,
   StoreRoute: StoreRoute,
   SupportRoute: SupportRoute,
   AccountCreateRoute: AccountCreateRoute,
   AccountSignInRoute: AccountSignInRoute,
   BuyProductIdRoute: BuyProductIdRoute,
+  BuyPearcareRoute: BuyPearcareRoute,
   OrderOrderIdRoute: OrderOrderIdRoute,
+  PearosDeveloperRoute: PearosDeveloperRoute,
+  SubscribeServiceIdRoute: SubscribeServiceIdRoute,
   AccountIndexRoute: AccountIndexRoute,
+  SubscribeIndexRoute: SubscribeIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

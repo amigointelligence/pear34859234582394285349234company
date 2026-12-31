@@ -1,10 +1,10 @@
 import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { CreditCard, Gift, Lock, Smartphone } from 'lucide-react'
 import { useState, type FormEvent, type ReactNode } from 'react'
-import { deliveryMethods, displayName, getBuyProduct, imageFor, optionSummary, pearCarePlans, shippingCountries, usd, type CountryId, type DeliveryId } from '@/data/catalog'
+import { deliveryMethods, displayName, getBuyProduct, imageFilterFor, imageFor, optionSummary, pearCarePlans, shippingCountries, usd, type CountryId, type DeliveryId } from '@/data/catalog'
 import { linePrice, useBag } from '@/lib/bag'
 import { cdn } from '@/lib/img'
-import { placeOrder } from '@/lib/orders'
+import { buildLines, newOrderId, placeOrder } from '@/lib/orders'
 import { useIdentity } from '@/lib/identity'
 import { FtuNotice } from '@/components/FtuNotice'
 import { deliveryDate, fmtDate } from '@/lib/orderStatus'
@@ -82,7 +82,6 @@ function Checkout() {
     } catch (serverErr) {
       console.warn('Server order placement failed, applying client-side fallback:', serverErr)
       try {
-        const { buildLines, newOrderId } = await import('@/lib/orders')
         const items = buildLines(orderData.lines)
         const subtotalAmount = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0)
         const fallbackId = newOrderId()
@@ -245,7 +244,12 @@ function Checkout() {
                 const p = getBuyProduct(l.productId)!
                 return (
                   <li key={l.key} className="flex gap-4">
-                    <img src={cdn(imageFor(p, l.selection), 200)} alt="" className="h-16 w-16 shrink-0 object-contain" />
+                    <img
+                      src={cdn(imageFor(p, l.selection), 200)}
+                      alt=""
+                      style={imageFilterFor(p, l.selection) ? { filter: imageFilterFor(p, l.selection) } : undefined}
+                      className="h-16 w-16 shrink-0 object-contain mix-blend-multiply"
+                    />
                     <div className="min-w-0 flex-1 text-[14px]">
                       <p className="font-semibold">{displayName(p, l.selection)}</p>
                       <p className="text-[12px] text-[#6e6e73]">{optionSummary(p, l.selection).join(' · ')}</p>

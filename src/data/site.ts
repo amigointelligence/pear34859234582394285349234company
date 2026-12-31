@@ -5,7 +5,7 @@
 
 export const CONTACT_EMAIL = 'pearllcoffical@gmail.com'
 
-export type CategoryId = 'pear' | 'phone' | 'pad' | 'accessories' | 'audio-home'
+export type CategoryId = 'pear' | 'phone' | 'pad' | 'accessories' | 'audio-home' | 'cellular'
 
 export interface Product {
   id: string
@@ -245,6 +245,46 @@ export const products: Array<Product> = [
     price: '$79',
     buy: '/buy/universal-disk-drive',
     image: '/assets/aistudio/26_White_Front_d1d07533.png',
+    isNew: true,
+  },
+  {
+    id: 'ophone-14-pro',
+    name: 'oPhone 14 Pro',
+    category: 'cellular',
+    tagline: 'Quad camera. Pro and Pro Max.',
+    price: 'From $1,299',
+    buy: '/buy/ophone-14-pro',
+    image: '/assets/aistudio/Sunset_6de798d1.png',
+    isNew: true,
+  },
+  {
+    id: 'ophone-14',
+    name: 'oPhone 14',
+    category: 'cellular',
+    tagline: 'Six bold colours. Pure Orange.',
+    price: 'From $899',
+    buy: '/buy/ophone-14',
+    image: '/assets/aistudio/Coral_f350843f.png',
+    isNew: true,
+  },
+  {
+    id: 'banana-13-pro',
+    name: 'Banana 13 Pro',
+    category: 'cellular',
+    tagline: 'Six bold finishes. 6.3-inch and 6.9-inch.',
+    price: 'From $999',
+    buy: '/buy/banana-13-pro',
+    image: '/assets/aistudio/Banana13Pro_cfd437fb.png',
+    isNew: true,
+  },
+  {
+    id: 'banana-13',
+    name: 'Banana 13',
+    category: 'cellular',
+    tagline: 'Small wonder. Giant leap.',
+    price: 'From $699',
+    buy: '/buy/banana-13',
+    image: '/assets/aistudio/Banana13_68f1cbf7.png',
     isNew: true,
   },
 ]
@@ -497,6 +537,31 @@ export const nav: Array<NavItem> = [
     ],
   },
   {
+    id: 'cellular',
+    label: 'Cellular',
+    href: '/cellular',
+    groups: [
+      {
+        title: 'Explore Cellular',
+        primary: true,
+        links: [
+          { label: 'Shop All Cellular', href: '/cellular' },
+          { label: 'Shop All Phones', href: '/cellular/phones' },
+          { label: 'Shop Plans', href: '/cellular/plans' },
+        ],
+      },
+      {
+        title: 'More Cellular',
+        links: [
+          { label: 'Coverage', href: '/cellular/coverage' },
+          { label: 'Switch & Activate', href: '/cellular/switch' },
+          { label: 'Compare Plans', href: '/cellular/plans#compare' },
+          { label: 'Cellular Support', href: '/cellular/support' },
+        ],
+      },
+    ],
+  },
+  {
     id: 'about',
     label: 'About',
     href: '/about-pear',
@@ -579,6 +644,18 @@ export const pageTitles: Record<string, string> = {
   'buy/pearpod': 'Buy PearPod',
   'buy/airbuds': 'Buy AirBuds',
   'buy/universal-disk-drive': 'Buy Pear Universal Disk Drive',
+  cellular: 'Pear Cellular',
+  'cellular/phones': 'Shop All Phones',
+  'cellular/plans': 'Cellular Plans',
+  'cellular/coverage': 'Coverage',
+  'cellular/switch': 'Switch to Pear Cellular',
+  'cellular/support': 'Cellular Support',
+  'cellular/ophone': 'Explore oPhone',
+  'cellular/banana': 'Explore Banana',
+  'buy/ophone-14-pro': 'Buy oPhone 14 Pro',
+  'buy/ophone-14': 'Buy oPhone 14',
+  'buy/banana-13-pro': 'Buy Banana 13 Pro',
+  'buy/banana-13': 'Buy Banana 13',
 }
 
 /** Category landing pages generated for menus that had no page on the original site. */

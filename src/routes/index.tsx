@@ -15,8 +15,8 @@ export const Route = createFileRoute('/')({
 function Home() {
   const sections = getPage('')!.sections
   const ribbon = sections[0]
-  const heroes = sections.slice(1, 7)
-  const tiles = sections.slice(7)
+  const heroes = sections.slice(1, 8)
+  const tiles = sections.slice(8)
   const ribbonText = ribbon.blocks.find((b) => b.type === 'h' || b.type === 'p')
 
   return (
@@ -36,6 +36,8 @@ function Home() {
             <PosterHero key={i} section={s} />
           ) : s.layout === 'event' ? (
             <EventHero key={i} section={s} />
+          ) : s.layout === 'cellular' ? (
+            <CellularHero key={i} section={s} />
           ) : (
             <PageSection key={i} section={s} index={i + 1} hero />
           ),
@@ -99,6 +101,64 @@ function PosterHero({ section }: { section: Section }) {
             ))}
           </div>
         )}
+      </div>
+    </section>
+  )
+}
+
+/** Full-bleed Pear Cellular promo banner matched to the PearPhone Mini hero scale. */
+function CellularHero({ section }: { section: Section }) {
+  const title = section.blocks.find((b) => b.type === 'h')
+  const lines = section.blocks.filter((b) => b.type === 'p')
+  const buttons = section.blocks.filter((b) => b.type === 'button')
+  const bg = section.bg!
+  return (
+    <section className="relative overflow-hidden bg-[#1fbb2a] px-6 pt-12 pb-16 text-center text-[#0c230f] md:pt-16 md:pb-20">
+      <div className="relative mx-auto max-w-[1160px]">
+        <div className="relative mx-auto aspect-[16/7] w-full overflow-hidden">
+          <img
+            src={cdn(bg.src, 2000)}
+            srcSet={cdnSet(bg.src, [800, 1400, 2000, 2800])}
+            sizes="(min-width: 1160px) 1160px, 100vw"
+            alt="Pear Cellular"
+            loading="lazy"
+            decoding="async"
+            className="pointer-events-none absolute top-1/2 left-1/2 h-auto w-full max-w-none origin-[47.42%_47.92%] -translate-x-[47.42%] -translate-y-[47.92%] scale-[1.5] select-none"
+          />
+        </div>
+        <div className="relative mt-4 md:mt-6">
+          {title && 'text' in title && (
+            <h2 className="text-[40px] leading-[1.08] font-semibold tracking-tight md:text-[56px]">
+              {title.text}
+            </h2>
+          )}
+          {lines.map((b, i) => 'text' in b && (
+            <p key={i} className="mx-auto mt-2 max-w-[680px] text-[19px] leading-[1.35] font-normal text-[#0c230f]/90 md:text-[24px]">
+              {b.text}
+            </p>
+          ))}
+          {buttons.length > 0 && (
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              {buttons.map((b, i) => {
+                if (b.type !== 'button') return null
+                const isShop = b.label === 'Shop Phones'
+                return (
+                  <SmartLink
+                    key={i}
+                    href={b.href}
+                    className={`rounded-full px-[22px] py-[11px] text-[17px] leading-none font-medium transition-colors ${
+                      isShop
+                        ? 'bg-[#0071e3] text-white hover:bg-[#0077ed]'
+                        : 'border border-[#0071e3] bg-white text-[#0071e3] hover:bg-[#0071e3] hover:text-white'
+                    }`}
+                  >
+                    {b.label}
+                  </SmartLink>
+                )
+              })}
+            </div>
+          )}
+        </div>
       </div>
     </section>
   )

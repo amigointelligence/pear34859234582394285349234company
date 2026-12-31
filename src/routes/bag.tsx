@@ -1,7 +1,7 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { CheckCircle2, ShieldCheck, Truck } from 'lucide-react'
 import { z } from 'zod'
-import { displayName, getBuyProduct, imageFor, optionSummary, pearCarePlans, usd } from '@/data/catalog'
+import { displayName, getBuyProduct, imageFilterFor, imageFor, optionSummary, pearCarePlans, usd } from '@/data/catalog'
 import { linePrice, useBag } from '@/lib/bag'
 import { cdn } from '@/lib/img'
 import { FtuNotice } from '@/components/FtuNotice'
@@ -66,7 +66,12 @@ function BagPage() {
           return (
             <li key={l.key} className="grid grid-cols-[96px_minmax(0,1fr)] gap-6 border-b border-[#d2d2d7] py-10 md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
               <Link to="/buy/$productId" params={{ productId: p.id }} className="flex items-start justify-center">
-                <img src={cdn(imageFor(p, l.selection), 400)} alt={name} className="max-h-[160px] w-auto object-contain" />
+                <img
+                  src={cdn(imageFor(p, l.selection), 400)}
+                  alt={name}
+                  style={imageFilterFor(p, l.selection) ? { filter: imageFilterFor(p, l.selection) } : undefined}
+                  className="max-h-[160px] w-auto object-contain mix-blend-multiply"
+                />
               </Link>
               <div>
                 <div className="flex flex-col justify-between gap-4 md:flex-row">

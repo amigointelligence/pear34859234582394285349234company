@@ -1,7 +1,7 @@
 import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
 import type { Order, OrderLine } from '../../db/schema'
-import { deliveryMethods, displayName, getBuyProduct, imageFor, optionSummary, pearCarePlans, priceFor } from '@/data/catalog'
+import { activeGroups, deliveryMethods, displayName, getBuyProduct, imageFor, optionSummary, pearCarePlans, priceFor } from '@/data/catalog'
 
 const lineInput = z.object({
   productId: z.string().min(1).max(60),
@@ -42,10 +42,11 @@ export function buildLines(lines: z.infer<typeof lineInput>[]): Array<OrderLine>
   for (const l of lines) {
     const product = getBuyProduct(l.productId)
     if (!product) throw new Error('One of the items in your bag is no longer available.')
-    for (const g of product.groups) {
+    const required = activeGroups(product, l.selection)
+    for (const g of required) {
       if (!g.options.some((o) => o.id === l.selection[g.id])) throw new Error(`Please choose a ${g.title.replace('.', '').toLowerCase()} for ${product.name}.`)
     }
-    const selection = Object.fromEntries(product.groups.map((g) => [g.id, l.selection[g.id]]))
+    const selection = Object.fromEntries(required.map((g) => [g.id, l.selection[g.id]]))
     const name = displayName(product, selection)
     const summary = optionSummary(product, selection)
     out.push({ productId: product.id, name, summary, image: imageFor(product, selection), quantity: l.quantity, unitPrice: priceFor(product, selection) })

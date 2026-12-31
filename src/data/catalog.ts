@@ -9,7 +9,7 @@
  * This module is shared by the browser and the server. The server always recomputes prices from it.
  */
 
-export type GroupId = 'model' | 'colour' | 'storage' | 'memory' | 'carrier' | 'sim' | 'glass' | 'pack' | 'tint' | 'compatibility'
+export type GroupId = 'model' | 'colour' | 'storage' | 'memory' | 'carrier' | 'plan' | 'sim' | 'glass' | 'pack' | 'tint' | 'compatibility'
 
 export interface Option {
   id: string
@@ -24,6 +24,8 @@ export interface Option {
   swatch?: string
   /** Image to show when this option is selected */
   image?: string
+  /** Optional CSS filter applied to the preview image when this option is selected */
+  imageFilter?: string
   link?: { label: string; href: string }
 }
 
@@ -34,6 +36,8 @@ export interface OptionGroup {
   /** Grey second half of the step heading, e.g. "Pick your favourite." */
   subtitle: string
   options: Array<Option>
+  /** Optional dependency: only shown and required when another group matches this value */
+  showWhen?: { group: GroupId; value: string }
   /** Optional help link under the step */
   help?: { title: string; body: string }
   /** Optional footnote under the options */
@@ -67,11 +71,11 @@ const $ = (dollars: number) => Math.round(dollars * 100)
 /** Each upgrade tier above the base adds $100 */
 export const UPGRADE_STEP = $(100)
 
-const phoneStorage = (sizes: Array<string>): OptionGroup => ({
+const phoneStorage = (sizes: Array<string>, step: number = UPGRADE_STEP): OptionGroup => ({
   id: 'storage',
   title: 'Storage.',
   subtitle: 'How much space do you need?',
-  options: sizes.map((s, i) => ({ id: s.toLowerCase(), label: s, upcharge: i * UPGRADE_STEP })),
+  options: sizes.map((s, i) => ({ id: s.toLowerCase(), label: s, upcharge: i * step })),
   help: {
     title: 'How much storage is right for you?',
     body: 'Storage holds your photos, videos, apps and files. If you shoot a lot of video or keep big libraries offline, choose more. Everything can also be kept in PearCloud.',
@@ -83,9 +87,28 @@ const carrier: OptionGroup = {
   title: 'Carrier.',
   subtitle: 'Choose a carrier.',
   options: [
-    { id: 'verwire', label: 'Verwire', detail: 'The exclusive cellular partner for PearPhone.' },
+    { id: 'pear-cellular', label: 'Pear Cellular', detail: 'Lite, Plus, and Max plans. 13G+ to 14G+.' },
+    { id: 'verwire', label: 'Verwire', detail: 'Partner carrier with 14G connectivity.' },
     { id: 'unlocked', label: 'Unlocked', detail: 'Connect to the carrier of your choice.' },
   ],
+}
+
+const cellularPlanGroup: OptionGroup = {
+  id: 'plan',
+  title: 'Plan.',
+  subtitle: 'Pick your Pear Cellular plan.',
+  showWhen: { group: 'carrier', value: 'pear-cellular' },
+  options: [
+    { id: 'lite', label: 'Lite', detail: '13G+ · $9.99/mo' },
+    { id: 'plus', label: 'Plus', detail: '14G · $15.99/mo' },
+    { id: 'max', label: 'Max', detail: '14G+ · $30.99/mo' },
+  ],
+  footnote: 'Monthly plan billed separately after activation.',
+}
+
+const pearCellularPlanGroup: OptionGroup = {
+  ...cellularPlanGroup,
+  showWhen: undefined,
 }
 
 const sim: OptionGroup = {
@@ -163,6 +186,7 @@ export const buyProducts: Array<BuyProduct> = [
       },
       phoneStorage(['256GB', '512GB', '1TB', '2TB']),
       carrier,
+      cellularPlanGroup,
       sim,
     ],
   },
@@ -190,6 +214,7 @@ export const buyProducts: Array<BuyProduct> = [
       },
       phoneStorage(['256GB', '512GB', '1TB', '2TB']),
       carrier,
+      cellularPlanGroup,
       sim,
     ],
   },
@@ -217,6 +242,161 @@ export const buyProducts: Array<BuyProduct> = [
       },
       phoneStorage(['256GB', '512GB']),
       carrier,
+      cellularPlanGroup,
+      sim,
+    ],
+  },
+  {
+    id: 'ophone-14-pro',
+    name: 'oPhone 14 Pro',
+    kind: 'phone',
+    tagline: 'Quad camera. Pure Orange.',
+    price: $(1299),
+    learnMore: '/cellular/ophone',
+    isNew: true,
+    gallery: [
+      '/assets/aistudio/Sunset_6de798d1.png',
+      '/assets/aistudio/Cream_98978d76.png',
+      '/assets/aistudio/RoseGray_3468fcc2.png',
+      '/assets/aistudio/Ocean_blue_2559cb48.png',
+      '/assets/aistudio/Foliage_8bcbf4ed.png',
+      '/assets/aistudio/Strawberry_19e41850.png',
+    ],
+    groups: [
+      {
+        id: 'model',
+        title: 'Size.',
+        subtitle: 'Choose Pro or Pro Max.',
+        options: [
+          { id: 'pro', label: 'oPhone 14 Pro', detail: '6.6-inch display', price: $(1299) },
+          { id: 'pro-max', label: 'oPhone 14 Pro Max', detail: '7-inch display', price: $(1399) },
+        ],
+      },
+      {
+        id: 'colour',
+        title: 'Colour.',
+        subtitle: 'Pick your finish.',
+        options: [
+          { id: 'sunset', label: 'Sunset', swatch: '#c16823', image: '/assets/aistudio/Sunset_6de798d1.png' },
+          { id: 'cream', label: 'Cream', swatch: '#e5e4d6', image: '/assets/aistudio/Cream_98978d76.png' },
+          { id: 'rose-gray', label: 'Rose Gray', swatch: '#8c756f', image: '/assets/aistudio/RoseGray_3468fcc2.png' },
+          { id: 'ocean-blue', label: 'Ocean Blue', swatch: '#0e5e70', image: '/assets/aistudio/Ocean_blue_2559cb48.png' },
+          { id: 'foliage', label: 'Foliage', swatch: '#d8bd0a', image: '/assets/aistudio/Foliage_8bcbf4ed.png' },
+          { id: 'strawberry', label: 'Strawberry', swatch: '#ce1c2c', image: '/assets/aistudio/Strawberry_19e41850.png' },
+        ],
+      },
+      phoneStorage(['256GB', '512GB', '1TB', '2TB', '4TB'], $(200)),
+      pearCellularPlanGroup,
+      sim,
+    ],
+  },
+  {
+    id: 'ophone-14',
+    name: 'oPhone 14',
+    kind: 'phone',
+    tagline: 'Six bold colours. Pure Orange.',
+    price: $(899),
+    learnMore: '/cellular/ophone',
+    isNew: true,
+    gallery: [
+      '/assets/aistudio/Coral_f350843f.png',
+      '/assets/aistudio/Glacier_4f014522.png',
+      '/assets/aistudio/Plum_94a5692c.png',
+      '/assets/aistudio/Maple_3602cce7.png',
+      '/assets/aistudio/Neon_3ecffd16.png',
+      '/assets/aistudio/Jade_277436aa.png',
+    ],
+    groups: [
+      {
+        id: 'colour',
+        title: 'Colour.',
+        subtitle: 'Pick your finish.',
+        options: [
+          { id: 'coral', label: 'Coral', swatch: '#e5724c', image: '/assets/aistudio/Coral_f350843f.png' },
+          { id: 'glacier', label: 'Glacier', swatch: '#b7c4c9', image: '/assets/aistudio/Glacier_4f014522.png' },
+          { id: 'plum', label: 'Plum', swatch: '#4f052c', image: '/assets/aistudio/Plum_94a5692c.png' },
+          { id: 'maple', label: 'Maple', swatch: '#8b4011', image: '/assets/aistudio/Maple_3602cce7.png' },
+          { id: 'neon', label: 'Neon', swatch: '#b8e800', image: '/assets/aistudio/Neon_3ecffd16.png' },
+          { id: 'jade', label: 'Jade', swatch: '#0b7e49', image: '/assets/aistudio/Jade_277436aa.png' },
+        ],
+      },
+      phoneStorage(['256GB', '512GB', '1TB'], $(200)),
+      pearCellularPlanGroup,
+      sim,
+    ],
+  },
+  {
+    id: 'banana-13-pro',
+    name: 'Banana 13 Pro',
+    kind: 'phone',
+    tagline: 'Six bold finishes. Circular quad camera.',
+    price: $(999),
+    learnMore: '/cellular/banana',
+    isNew: true,
+    gallery: ['/assets/aistudio/Banana13Pro_cfd437fb.png'],
+    groups: [
+      {
+        id: 'model',
+        title: 'Size.',
+        subtitle: 'Choose your size.',
+        options: [
+          { id: '6.3', label: '6.3-inch display', detail: 'Banana 13 Pro', price: $(999) },
+          { id: '6.9', label: '6.9-inch display', detail: 'Banana 13 Pro', price: $(1099) },
+        ],
+      },
+      {
+        id: 'colour',
+        title: 'Colour.',
+        subtitle: 'Pick your finish.',
+        options: [
+          { id: 'silver', label: 'Silver', swatch: '#ececef' },
+          { id: 'jet-black', label: 'Jet Black', swatch: '#1b1b1c' },
+          { id: 'gold', label: 'Gold', swatch: '#e0cfa3' },
+          { id: 'blue', label: 'Blue', swatch: '#6db5f5' },
+          { id: 'red', label: 'Red', swatch: '#df2324' },
+          { id: 'orange', label: 'Orange', swatch: '#f27f2a' },
+        ],
+      },
+      phoneStorage(['256GB', '512GB', '1TB', '2TB']),
+      pearCellularPlanGroup,
+      sim,
+    ],
+  },
+  {
+    id: 'banana-13',
+    name: 'Banana 13',
+    kind: 'phone',
+    tagline: 'Small wonder. Giant leap.',
+    price: $(699),
+    learnMore: '/cellular/banana',
+    isNew: true,
+    gallery: ['/assets/aistudio/Banana13_68f1cbf7.png'],
+    groups: [
+      {
+        id: 'model',
+        title: 'Size.',
+        subtitle: 'Choose Banana 13 or Banana 13 mini.',
+        options: [
+          { id: '13', label: 'Banana 13', detail: '6.3-inch display', price: $(799) },
+          { id: '13-mini', label: 'Banana 13 mini', detail: '5.6-inch display', price: $(699) },
+        ],
+      },
+      {
+        id: 'colour',
+        title: 'Colour.',
+        subtitle: 'Pick your finish.',
+        options: [
+          { id: 'silver', label: 'Silver', swatch: '#ececef' },
+          { id: 'pink', label: 'Pink', swatch: '#f38ec8' },
+          { id: 'jet-black', label: 'Jet Black', swatch: '#1b1b1c' },
+          { id: 'blue', label: 'Blue', swatch: '#5fa8de' },
+          { id: 'yellow', label: 'Yellow', swatch: '#f6d64a' },
+          { id: 'coral', label: 'Coral', swatch: '#e5724c' },
+          { id: 'purple', label: 'Purple', swatch: '#8b5cf6' },
+        ],
+      },
+      phoneStorage(['256GB', '512GB', '1TB', '2TB'], $(50)),
+      pearCellularPlanGroup,
       sim,
     ],
   },
@@ -777,26 +957,35 @@ export function priceWith(product: BuyProduct, selection: Selection, group: Opti
   return priceFor(product, { ...selection, [group.id]: optionId })
 }
 
-/** True when every option group has a valid choice. */
-export function isComplete(product: BuyProduct, selection: Selection): boolean {
-  return product.groups.every((g) => g.options.some((o) => o.id === selection[g.id]))
+/** Groups that are currently active given the user's selections. */
+export function activeGroups(product: BuyProduct, selection: Selection): Array<OptionGroup> {
+  return product.groups.filter((g) => !g.showWhen || selection[g.showWhen.group] === g.showWhen.value)
 }
 
-/** Display name: model options replace the product name (e.g. "PearPad Pro"). */
+/** True when every active option group has a valid choice. */
+export function isComplete(product: BuyProduct, selection: Selection): boolean {
+  return activeGroups(product, selection).every((g) => g.options.some((o) => o.id === selection[g.id]))
+}
+
+/** Display name: model options replace the product name for multi-size phones and PearPad. */
 export function displayName(product: BuyProduct, selection: Selection): string {
   const model = product.groups.find((g) => g.id === 'model')?.options.find((o) => o.id === selection.model)
-  if (model && product.id === 'pearpad') return model.label
+  if (model && (product.id === 'pearpad' || product.id === 'ophone-14-pro' || product.id === 'banana-13')) {
+    return model.label
+  }
   return product.name
 }
 
-/** Human-readable option labels in step order, e.g. ["Sunset", "512GB", "Unlocked", "eSIM"]. */
+/** Human-readable option labels in step order, e.g. ["Sunset", "512GB storage", "Pear Cellular", "Plus (14G · $15.99/mo)", "eSIM"]. */
 export function optionSummary(product: BuyProduct, selection: Selection): Array<string> {
   const out: Array<string> = []
-  for (const g of product.groups) {
+  for (const g of activeGroups(product, selection)) {
     const o = g.options.find((x) => x.id === selection[g.id])
-    if (!o || (g.id === 'model' && product.id === 'pearpad')) continue
+    if (!o) continue
+    if (g.id === 'model' && (product.id === 'pearpad' || product.id === 'ophone-14-pro' || product.id === 'banana-13')) continue
     if (g.id === 'memory') out.push(`${o.label} unified memory`)
     else if (g.id === 'storage') out.push(`${o.label} storage`)
+    else if (g.id === 'plan') out.push(`${o.label} Plan${o.detail ? ` (${o.detail})` : ''}`)
     else if (g.id === 'compatibility') out.push(`For ${o.label}`)
     else out.push(o.label)
   }
@@ -805,11 +994,20 @@ export function optionSummary(product: BuyProduct, selection: Selection): Array<
 
 /** Main image for the current selection. */
 export function imageFor(product: BuyProduct, selection: Selection): string {
-  for (const g of product.groups) {
+  for (const g of activeGroups(product, selection)) {
     const o = g.options.find((x) => x.id === selection[g.id])
     if (o?.image) return o.image
   }
   return product.gallery[0]
+}
+
+/** Optional CSS filter matching the selected colour preview. */
+export function imageFilterFor(product: BuyProduct, selection: Selection): string | undefined {
+  for (const g of activeGroups(product, selection)) {
+    const o = g.options.find((x) => x.id === selection[g.id])
+    if (o?.imageFilter) return o.imageFilter
+  }
+  return undefined
 }
 
 export function usd(cents: number): string {

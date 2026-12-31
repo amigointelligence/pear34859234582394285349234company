@@ -19,7 +19,7 @@ import { getAccountOverview, type AccountDevice } from '@/lib/account'
 import { useIdentity } from '@/lib/identity'
 import { cdn } from '@/lib/img'
 import { fmtDate } from '@/lib/orderStatus'
-import { placePearCareOrder } from '@/lib/orders'
+import { buildPearCareOrderLine, newOrderId, placePearCareOrder } from '@/lib/orders'
 import { subscribeServiceFn } from '@/lib/subscriptions'
 
 const planIds = ['lite', 'extended', 'max', 'single', 'unlimited'] as const
@@ -160,7 +160,6 @@ function BuyPearCarePage() {
           if (res?.id) orderId = res.id
         } catch (serverErr) {
           console.warn('Server PearCare order failed, applying client-side fallback:', serverErr)
-          const { buildPearCareOrderLine, newOrderId } = await import('@/lib/orders')
           const item = buildPearCareOrderLine({
             planId,
             deviceName: payload.deviceName,

@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process'
-import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -11,9 +11,10 @@ const distDir = join(rootDir, 'dist')
 async function run() {
   console.log('Preparing build artifacts for deployment...')
 
-  if (!existsSync(distDir)) {
-    mkdirSync(distDir, { recursive: true })
+  if (existsSync(distDir)) {
+    rmSync(distDir, { recursive: true, force: true })
   }
+  mkdirSync(distDir, { recursive: true })
 
   // 1. Copy all static client bundles and media into dist/
   if (existsSync(outputPublicDir)) {
@@ -68,6 +69,12 @@ async function run() {
     '/account',
     '/account/create',
     '/account/sign-in',
+    '/cellular',
+    '/cellular/phones',
+    '/cellular/plans',
+    '/cellular/coverage',
+    '/cellular/switch',
+    '/cellular/support',
   ])
 
   // Add content pages
@@ -91,6 +98,8 @@ async function run() {
     'pearphone-11-pro',
     'pearphone-11',
     'pearphone-mini',
+    'ophone-14-pro',
+    'banana-13-pro',
     'pearbook-pro',
     'pearbook-air',
     'pearbook',
