@@ -27,6 +27,9 @@ export interface Option {
   /** Optional CSS filter applied to the preview image when this option is selected */
   imageFilter?: string
   link?: { label: string; href: string }
+  /** Option-specific pre-order override (e.g. a single finish launching later) */
+  isPreorder?: boolean
+  releaseDate?: string
 }
 
 export interface OptionGroup {
@@ -199,7 +202,7 @@ export const buyProducts: Array<BuyProduct> = [
     learnMore: '/phone/pearphone-11',
     care: 'PearPhone',
     isNew: true,
-    gallery: ['/img/pear/colours/11-cloud-pink.png', '/img/pear/32ea05ffc8d4.png', '/img/pear/176712ed99f3.png', '/img/pear/05dc98f98931.png', '/img/pear/70f7515b4871.png'],
+    gallery: ['/img/pear/colours/11-cloud-pink.png', '/assets/aistudio/PearPhone_11_-_Lemon_90e3bc6a.png', '/assets/aistudio/PearPhone_11_Poster_e18cf2d9.png', '/img/pear/176712ed99f3.png', '/img/pear/05dc98f98931.png', '/img/pear/70f7515b4871.png'],
     groups: [
       {
         id: 'colour',
@@ -210,6 +213,7 @@ export const buyProducts: Array<BuyProduct> = [
           { id: 'mint-green', label: 'Mint Green', swatch: '#bfe5c9', image: '/img/pear/colours/11-mint-green.png' },
           { id: 'navy', label: 'Navy', swatch: '#1e2d5c', image: '/img/pear/colours/11-navy.png' },
           { id: 'space-grey', label: 'Space Grey', swatch: '#55575c', image: '/img/pear/colours/11-space-grey.png' },
+          { id: 'lemon', label: 'Lemon', swatch: '#ffd978', image: '/assets/aistudio/PearPhone_11_-_Lemon_90e3bc6a.png', isPreorder: true, releaseDate: 'January 8' },
         ],
       },
       phoneStorage(['256GB', '512GB', '1TB', '2TB']),
@@ -1019,4 +1023,18 @@ export function fromPrice(product: BuyProduct): number {
   const model = product.groups.find((g) => g.id === 'model')
   const prices = model?.options.map((o) => o.price ?? product.price) ?? [product.price]
   return Math.min(...prices)
+}
+
+/** Whether the current product + option selection requires a pre-order, and when it becomes available. */
+export function preorderInfo(product: BuyProduct, selection: Selection): { isPreorder: boolean; releaseDate?: string } {
+  for (const g of activeGroups(product, selection)) {
+    const o = g.options.find((x) => x.id === selection[g.id])
+    if (o?.isPreorder) {
+      return { isPreorder: true, releaseDate: o.releaseDate ?? product.releaseDate }
+    }
+  }
+  if (product.isPreorder) {
+    return { isPreorder: true, releaseDate: product.releaseDate }
+  }
+  return { isPreorder: false }
 }

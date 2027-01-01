@@ -16,6 +16,7 @@ import {
   optionSummary,
   pearCarePlans,
   pearCarePrice,
+  preorderInfo,
   priceFor,
   priceWith,
   usd,
@@ -79,6 +80,8 @@ function BuyPage() {
   const complete = isComplete(product, selection) && care !== undefined
   const unit = priceFor(product, selection) + pearCarePrice(care)
   const name = displayName(product, selection)
+  const preorder = useMemo(() => preorderInfo(product, selection), [product, selection])
+  const releaseDate = preorder.releaseDate ?? 'November 30'
   const hasCarrierGroup = product.groups.some((g) => g.id === 'carrier')
   const activePlan = (!hasCarrierGroup || selection.carrier === 'pear-cellular') ? getCellularPlan(selection.plan) : undefined
   const activeImageFilter = imageFilterFor(product, selection)
@@ -138,11 +141,11 @@ function BuyPage() {
       <div className="mx-auto max-w-[1180px] px-5 pt-10 md:pt-14">
         {product.isNew && <p className="text-[17px] font-semibold text-[#bf4800]">New</p>}
         <h1 className="text-[32px] leading-[1.1] font-semibold tracking-tight md:text-[48px]">
-          {product.isPreorder ? `Pre-order ${name}` : `Buy ${name}`}
+          {preorder.isPreorder ? `Pre-order ${name}` : `Buy ${name}`}
         </h1>
-        {product.isPreorder && (
+        {preorder.isPreorder && (
           <p className="mt-1 text-[17px] font-medium text-[#0066cc]">
-            Available for pre-order now. Purchase starting {product.releaseDate ?? 'November 30'}.
+            Available for pre-order now. Purchase starting {releaseDate}.
           </p>
         )}
         <p className="mt-2 text-[17px] text-[#1d1d1f]">
@@ -307,17 +310,17 @@ function BuyPage() {
                 </p>
               )}
               <div className="mt-6 space-y-3 text-[14px]">
-                {product.isPreorder ? (
+                {preorder.isPreorder ? (
                   <>
                     <p className="flex items-start gap-3">
                       <Truck className="mt-0.5 h-5 w-5 shrink-0 text-[#0066cc]" />
                       <span>
-                        <span className="font-semibold text-[#1d1d1f]">Pre-order:</span> Order today — ships starting {product.releaseDate ?? 'November 30'}. Free standard delivery.
+                        <span className="font-semibold text-[#1d1d1f]">Pre-order:</span> Order today — ships starting {releaseDate}. Free standard delivery.
                       </span>
                     </p>
                     <p className="flex items-start gap-3">
                       <Package className="mt-0.5 h-5 w-5 shrink-0 text-[#6e6e73]" />
-                      <span>Purchase starting {product.releaseDate ?? 'November 30'} in the USA, Canada and UK.</span>
+                      <span>Purchase starting {releaseDate} in the USA, Canada and UK.</span>
                     </p>
                   </>
                 ) : (
@@ -340,7 +343,7 @@ function BuyPage() {
                 disabled={!complete}
                 className="mt-8 w-full rounded-[12px] bg-[#0071e3] px-6 py-4 text-[17px] text-white transition-colors hover:bg-[#0077ed] disabled:cursor-not-allowed disabled:bg-[#0071e3]/40 md:w-auto md:min-w-[280px]"
               >
-                {product.isPreorder ? 'Pre-order' : 'Add to Bag'}
+                {preorder.isPreorder ? 'Pre-order' : 'Add to Bag'}
               </button>
               {!complete && <p className="mt-3 text-[12px] text-[#6e6e73]">Make a selection for every option above to continue.</p>}
             </div>
@@ -373,7 +376,7 @@ function BuyPage() {
             tabIndex={showBar ? 0 : -1}
             className="shrink-0 rounded-full bg-[#0071e3] px-5 py-2 text-[14px] text-white hover:bg-[#0077ed]"
           >
-            {complete ? (product.isPreorder ? 'Pre-order' : 'Add to Bag') : 'Review'}
+            {complete ? (preorder.isPreorder ? 'Pre-order' : 'Add to Bag') : 'Review'}
           </button>
         </div>
       </div>
@@ -401,8 +404,8 @@ function Step({ group: g, disabled, value, onChoose, priceOf }: { group: OptionG
                 key={o.id}
                 role="radio"
                 aria-checked={value === o.id}
-                aria-label={o.label}
-                title={o.label}
+                aria-label={o.isPreorder ? `${o.label} (Pre-order)` : o.label}
+                title={o.isPreorder ? `${o.label} – Pre-order, available ${o.releaseDate ?? 'soon'}` : o.label}
                 disabled={disabled}
                 onClick={() => onChoose(o.id)}
                 className={`grid h-11 w-11 place-items-center rounded-full transition ${value === o.id ? 'ring-2 ring-[#0071e3] ring-offset-2' : 'hover:ring-2 hover:ring-[#86868b] hover:ring-offset-2'}`}
@@ -411,6 +414,15 @@ function Step({ group: g, disabled, value, onChoose, priceOf }: { group: OptionG
               </button>
             ))}
           </div>
+          {chosen?.isPreorder ? (
+            <p className="mt-3 text-[13px] font-medium text-[#0066cc]">
+              Pre-order now. {chosen.label} becomes available for purchase {chosen.releaseDate ?? 'soon'}.
+            </p>
+          ) : g.options.some((o) => o.isPreorder) ? (
+            <p className="mt-3 text-[13px] text-[#6e6e73]">
+              {g.options.filter((o) => o.isPreorder).map((o) => `${o.label} is available for pre-order (purchase starting ${o.releaseDate ?? 'soon'}).`).join(' ')} All other colours are available now.
+            </p>
+          ) : null}
         </div>
       ) : (
         <div className="mt-5 space-y-3" role="radiogroup" aria-label={g.title.replace('.', '')}>

@@ -1,7 +1,7 @@
 import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { CreditCard, Gift, Lock, Smartphone } from 'lucide-react'
 import { useState, type FormEvent, type ReactNode } from 'react'
-import { deliveryMethods, displayName, getBuyProduct, imageFilterFor, imageFor, optionSummary, pearCarePlans, shippingCountries, usd, type CountryId, type DeliveryId } from '@/data/catalog'
+import { deliveryMethods, displayName, getBuyProduct, imageFilterFor, imageFor, optionSummary, pearCarePlans, preorderInfo, shippingCountries, usd, type CountryId, type DeliveryId } from '@/data/catalog'
 import { linePrice, useBag } from '@/lib/bag'
 import { cdn } from '@/lib/img'
 import { buildLines, newOrderId, placeOrder } from '@/lib/orders'
@@ -35,6 +35,16 @@ function Checkout() {
   const method = deliveryMethods.find((d) => d.id === delivery)!
   const total = subtotal + method.price
   const c = shippingCountries.find((x) => x.id === country)!
+  const preorderDate = lines
+    .map((l) => {
+      const p = getBuyProduct(l.productId)
+      return p ? preorderInfo(p, l.selection) : { isPreorder: false }
+    })
+    .find((info) => info.isPreorder)?.releaseDate
+  const hasPreorder = lines.some((l) => {
+    const p = getBuyProduct(l.productId)
+    return p ? preorderInfo(p, l.selection).isPreorder : false
+  })
 
   if (!ready) return <div className="min-h-[60vh]" />
   if (lines.length === 0) {
@@ -156,7 +166,9 @@ function Checkout() {
                     <span>
                       <span className="block text-[17px] font-semibold">{d.label}</span>
                       <span className="block text-[14px] text-[#6e6e73]">
-                        {d.detail}. Arrives by {fmtDate(deliveryDate(new Date(), d.id))}.
+                        {hasPreorder
+                          ? `${d.detail}. Pre-order items ship starting ${preorderDate ?? 'release day'}.`
+                          : `${d.detail}. Arrives by ${fmtDate(deliveryDate(new Date(), d.id))}.`}
                       </span>
                     </span>
                     <span className="shrink-0 text-[14px]">{d.price ? usd(d.price) : 'FREE'}</span>
@@ -253,6 +265,12 @@ function Checkout() {
                     <div className="min-w-0 flex-1 text-[14px]">
                       <p className="font-semibold">{displayName(p, l.selection)}</p>
                       <p className="text-[12px] text-[#6e6e73]">{optionSummary(p, l.selection).join(' · ')}</p>
+                      {(() => {
+                        const pre = preorderInfo(p, l.selection)
+                        return pre.isPreorder ? (
+                          <p className="mt-0.5 text-[12px] font-medium text-[#0066cc]">Pre-order · Ships starting {pre.releaseDate ?? 'soon'}</p>
+                        ) : null
+                      })()}
                       {l.care && (() => {
                         const plan = pearCarePlans.find((x) => x.id === l.care)
                         return <p className="text-[12px] text-[#6e6e73]">+ {plan ? `${plan.label} (${usd(plan.price)})` : 'PearCare'}</p>

@@ -3,7 +3,7 @@ import type { Block, InlineLink, Section } from '@/content'
 import { SmartLink } from './SmartLink'
 import { cdn, cdnSet } from '@/lib/img'
 import { isExternal } from '@/data/site'
-import { PhoneColourPicker } from './PhoneColourPicker'
+import { PEARPHONE_11_COLOURS, PhoneColourPicker } from './PhoneColourPicker'
 
 type Theme = 'light' | 'paper' | 'dark' | 'bg-dark' | 'bg-light'
 type ImgBlock = Extract<Block, { type: 'img' }>
@@ -352,10 +352,28 @@ export function PageSections({ sections, pageSlug: _pageSlug }: { sections: Arra
               b.text.toLowerCase().includes('orange you special')),
         )
 
+        const isPearPhone11FinishesSection = s.blocks.some(
+          (b) =>
+            'text' in b &&
+            typeof b.text === 'string' &&
+            b.text.toLowerCase().includes('pearphone 11 in 5 stunning finishes'),
+        )
+
         return (
           <div key={i}>
             <PageSection section={s} index={i} hero={i === 0} />
             {isOrangeSection && <PhoneColourPicker />}
+            {isPearPhone11FinishesSection && (
+              <PhoneColourPicker
+                colours={PEARPHONE_11_COLOURS}
+                modelName="PearPhone 11"
+                eyebrow="Now in Lemon"
+                heading="Five vibrant finishes."
+                subtitle="Meet the newest addition to the PearPhone 11 lineup alongside Cloud Pink, Mint Green, Navy, and Space Grey."
+                materials={['Aerospace-grade aluminum', 'Private Display', 'Forcefield glass']}
+                initialId="lemon"
+              />
+            )}
           </div>
         )
       })}

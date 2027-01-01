@@ -7,6 +7,7 @@ export interface ColourOption {
   swatch: string
   image: string
   description: string
+  note?: string
 }
 
 export const PEARPHONE_11_PRO_COLOURS: Array<ColourOption> = [
@@ -36,25 +37,85 @@ export const PEARPHONE_11_PRO_COLOURS: Array<ColourOption> = [
   },
 ]
 
-export function PhoneColourPicker() {
-  const [selectedId, setSelectedId] = useState<string>('sunset')
-  const current = PEARPHONE_11_PRO_COLOURS.find((c) => c.id === selectedId) ?? PEARPHONE_11_PRO_COLOURS[0]
+export const PEARPHONE_11_COLOURS: Array<ColourOption> = [
+  {
+    id: 'lemon',
+    label: 'Lemon',
+    swatch: '#ffd978',
+    image: '/assets/aistudio/PearPhone_11_-_Lemon_90e3bc6a.png',
+    description:
+      'Sunlit, vibrant, and effortlessly bright. A soft citrus-tinted finish framed by aerospace-grade aluminum that gives PearPhone 11 a fresh pop of personality.',
+    note: 'Pre-order now · Available for purchase January 8',
+  },
+  {
+    id: 'cloud-pink',
+    label: 'Cloud Pink',
+    swatch: '#f3c3d6',
+    image: '/img/pear/colours/11-cloud-pink.png',
+    description:
+      'Soft pastel warmth with a smooth, inviting finish designed to catch gentle everyday light.',
+  },
+  {
+    id: 'mint-green',
+    label: 'Mint Green',
+    swatch: '#bfe5c9',
+    image: '/img/pear/colours/11-mint-green.png',
+    description:
+      'Crisp, breezy pastel green paired with matching contoured edges for a light, modern look.',
+  },
+  {
+    id: 'navy',
+    label: 'Navy',
+    swatch: '#1e2d5c',
+    image: '/img/pear/colours/11-navy.png',
+    description:
+      'Deep classic blue with rich colour depth that feels polished in any setting.',
+  },
+  {
+    id: 'space-grey',
+    label: 'Space Grey',
+    swatch: '#55575c',
+    image: '/img/pear/colours/11-space-grey.png',
+    description:
+      'Understated charcoal precision with a sleek, timeless matte feel.',
+  },
+]
+
+export function PhoneColourPicker({
+  colours = PEARPHONE_11_PRO_COLOURS,
+  modelName = 'PearPhone 11 Pro',
+  eyebrow = 'Signature Finishes',
+  heading = 'Explore the colours of Pro.',
+  subtitle = 'Three distinct personalities forged from custom-formulated textured matte glass and surgical-grade stainless steel.',
+  materials = ['Matte textured glass', 'Stainless steel band', 'Ceramic shield'],
+  initialId,
+}: {
+  colours?: Array<ColourOption>
+  modelName?: string
+  eyebrow?: string
+  heading?: string
+  subtitle?: string
+  materials?: Array<string>
+  initialId?: string
+} = {}) {
+  const [selectedId, setSelectedId] = useState<string>(initialId ?? colours[0]?.id ?? '')
+  const current = colours.find((c) => c.id === selectedId) ?? colours[0]
 
   return (
     <section
-      aria-label="PearPhone 11 Pro Colour Showcase"
+      aria-label={`${modelName} Colour Showcase`}
       className="relative overflow-hidden bg-[#f5f5f7] py-16 text-[#1d1d1f] md:py-24"
     >
       <div className="mx-auto max-w-[1180px] px-6">
         <div className="mb-10 text-center lg:mb-14">
           <p className="text-[14px] font-semibold tracking-wider text-[#bf4800] uppercase">
-            Signature Finishes
+            {eyebrow}
           </p>
           <h2 className="mt-2 text-[32px] leading-tight font-semibold tracking-tight md:text-[44px]">
-            Explore the colours of Pro.
+            {heading}
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-[17px] text-[#6e6e73] md:text-[19px]">
-            Three distinct personalities forged from custom-formulated textured matte glass and surgical-grade stainless steel.
+            {subtitle}
           </p>
         </div>
 
@@ -65,13 +126,13 @@ export function PhoneColourPicker() {
               <img
                 key={current.id}
                 src={cdn(current.image, 1400)}
-                alt={`PearPhone 11 Pro in ${current.label}`}
+                alt={`${modelName} in ${current.label}`}
                 loading="eager"
                 className="max-h-full max-w-full object-contain transition-all duration-300 ease-out animate-in fade-in zoom-in-95"
               />
             </div>
             <p className="mt-4 text-[14px] text-[#6e6e73]">
-              PearPhone 11 Pro shown in <span className="font-medium text-[#1d1d1f]">{current.label}</span>
+              {modelName} shown in <span className="font-medium text-[#1d1d1f]">{current.label}</span>
             </p>
           </div>
 
@@ -84,14 +145,17 @@ export function PhoneColourPicker() {
               <p className="text-[17px] text-[#1d1d1f]">
                 Colour <span className="font-semibold text-[#1d1d1f]">– {current.label}</span>
               </p>
+              {current.note && (
+                <p className="text-[14px] font-medium text-[#0066cc]">{current.note}</p>
+              )}
 
               {/* Exact Store Swatch Buttons */}
               <div
                 className="flex flex-wrap items-center gap-4 pt-2"
                 role="radiogroup"
-                aria-label="PearPhone 11 Pro Colour Selection"
+                aria-label={`${modelName} Colour Selection`}
               >
-                {PEARPHONE_11_PRO_COLOURS.map((option) => {
+                {colours.map((option) => {
                   const isSelected = selectedId === option.id
                   return (
                     <button
@@ -123,11 +187,12 @@ export function PhoneColourPicker() {
                   {current.description}
                 </p>
                 <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-[#6e6e73]">
-                  <span>Matte textured glass</span>
-                  <span>·</span>
-                  <span>Stainless steel band</span>
-                  <span>·</span>
-                  <span>Ceramic shield</span>
+                  {materials.map((m, i) => (
+                    <span key={m} className="inline-flex items-center gap-6">
+                      {i > 0 && <span aria-hidden="true">·</span>}
+                      <span>{m}</span>
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>

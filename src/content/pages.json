@@ -572,6 +572,36 @@
         {
           "blocks": [
             {
+              "type": "h",
+              "text": "Reintroducing PearPhone 11, now in Lemon"
+            },
+            {
+              "type": "h",
+              "text": "Powerfuly Private. Endlessly Personal."
+            },
+            {
+              "type": "button",
+              "label": "Buy",
+              "href": "/buy/pearphone-11"
+            },
+            {
+              "type": "button",
+              "label": "Learn More",
+              "href": "/phone/pearphone-11"
+            },
+            {
+              "type": "img",
+              "src": "/assets/aistudio/PearPhone_11_Poster_e18cf2d9.png",
+              "w": 960,
+              "h": 720,
+              "tone": "clear",
+              "alt": "PearPhone 11 in Cloud Pink, Lemon, Mint Green, Space Grey and Navy"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
               "type": "img",
               "src": "/img/pear/92944fdce4c0.png",
               "w": 1280,
@@ -602,36 +632,6 @@
             "src": "/img/pear/e8d025210320.jpg",
             "mean": 0.01
           }
-        },
-        {
-          "blocks": [
-            {
-              "type": "h",
-              "text": "Meet PearPhone 11"
-            },
-            {
-              "type": "h",
-              "text": "Powerfuly Private. Endlessly Personal."
-            },
-            {
-              "type": "button",
-              "label": "Buy",
-              "href": "/buy/pearphone-11"
-            },
-            {
-              "type": "button",
-              "label": "Learn More",
-              "href": "/phone/pearphone-11"
-            },
-            {
-              "type": "img",
-              "src": "/img/pear/32ea05ffc8d4.png",
-              "w": 908,
-              "h": 720,
-              "tone": "clear",
-              "alt": ""
-            }
-          ]
         },
         {
           "blocks": [
@@ -4710,7 +4710,7 @@
             },
             {
               "type": "p",
-              "text": "Colours: Cloud Pink, Mint Green, Navy, Space Grey"
+              "text": "Colours: Cloud Pink, Mint Green, Navy, Space Grey, Lemon"
             },
             {
               "type": "p",
@@ -4859,11 +4859,11 @@
             },
             {
               "type": "img",
-              "src": "/img/pear/32ea05ffc8d4.png",
-              "w": 908,
+              "src": "/assets/aistudio/PearPhone_11_Poster_e18cf2d9.png",
+              "w": 960,
               "h": 720,
               "tone": "clear",
-              "alt": ""
+              "alt": "PearPhone 11 in Cloud Pink, Lemon, Mint Green, Space Grey and Navy"
             }
           ]
         },
@@ -4871,11 +4871,11 @@
           "blocks": [
             {
               "type": "h",
-              "text": "Meet the new PearPhone 11 in 4 stunning finishes."
+              "text": "Meet the new PearPhone 11 in 5 stunning finishes."
             },
             {
               "type": "p",
-              "text": "Cloud Pink, Mint Green, Navy and Space Grey"
+              "text": "Cloud Pink, Mint Green, Navy, Space Grey and Lemon"
             }
           ]
         },

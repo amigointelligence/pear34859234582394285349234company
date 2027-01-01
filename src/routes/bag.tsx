@@ -1,7 +1,7 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { CheckCircle2, ShieldCheck, Truck } from 'lucide-react'
 import { z } from 'zod'
-import { displayName, getBuyProduct, imageFilterFor, imageFor, optionSummary, pearCarePlans, usd } from '@/data/catalog'
+import { displayName, getBuyProduct, imageFilterFor, imageFor, optionSummary, pearCarePlans, preorderInfo, usd } from '@/data/catalog'
 import { linePrice, useBag } from '@/lib/bag'
 import { cdn } from '@/lib/img'
 import { FtuNotice } from '@/components/FtuNotice'
@@ -63,6 +63,7 @@ function BagPage() {
           const p = getBuyProduct(l.productId)!
           const name = displayName(p, l.selection)
           const plan = pearCarePlans.find((x) => x.id === l.care)
+          const preorder = preorderInfo(p, l.selection)
           return (
             <li key={l.key} className="grid grid-cols-[96px_minmax(0,1fr)] gap-6 border-b border-[#d2d2d7] py-10 md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
               <Link to="/buy/$productId" params={{ productId: p.id }} className="flex items-start justify-center">
@@ -108,9 +109,16 @@ function BagPage() {
                     <ShieldCheck className="h-4 w-4 text-[#6e6e73]" /> {plan.label} ({plan.term}) included
                   </p>
                 )}
-                <p className="mt-5 flex items-center gap-2 border-t border-[#d2d2d7] pt-5 text-[14px]">
-                  <Truck className="h-4 w-4 text-[#6e6e73]" /> Free delivery to the USA, Canada and UK
-                </p>
+                {preorder.isPreorder ? (
+                  <p className="mt-5 flex items-center gap-2 border-t border-[#d2d2d7] pt-5 text-[14px] text-[#0066cc]">
+                    <Truck className="h-4 w-4 shrink-0" />
+                    <span>Pre-order · Available for purchase {preorder.releaseDate ?? 'soon'}. Free delivery to the USA, Canada and UK.</span>
+                  </p>
+                ) : (
+                  <p className="mt-5 flex items-center gap-2 border-t border-[#d2d2d7] pt-5 text-[14px]">
+                    <Truck className="h-4 w-4 text-[#6e6e73]" /> Free delivery to the USA, Canada and UK
+                  </p>
+                )}
               </div>
             </li>
           )
