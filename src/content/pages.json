@@ -548,28 +548,6 @@
           ]
         },
         {
-          "layout": "poster",
-          "bg": {
-            "src": "/assets/aistudio/Untitled_Design__3__6ffdb73b.png",
-            "mean": 0.25
-          },
-          "blocks": [
-            {
-              "type": "h",
-              "text": "Gifts for the Season"
-            },
-            {
-              "type": "p",
-              "text": "Ring in the New Year with something new from Pear"
-            },
-            {
-              "type": "button",
-              "label": "Shop now",
-              "href": "/store"
-            }
-          ]
-        },
-        {
           "blocks": [
             {
               "type": "h",

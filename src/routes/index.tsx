@@ -15,8 +15,8 @@ export const Route = createFileRoute('/')({
 function Home() {
   const sections = getPage('')!.sections
   const ribbon = sections[0]
-  const heroes = sections.slice(1, 8)
-  const tiles = sections.slice(8)
+  const heroes = sections.slice(1, 7)
+  const tiles = sections.slice(7)
   const ribbonText = ribbon.blocks.find((b) => b.type === 'h' || b.type === 'p')
 
   return (
